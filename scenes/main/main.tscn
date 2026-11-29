@@ -66,6 +66,7 @@ position = Vector3(2.5, 0, 0)
 script = ExtResource("8_boss_ui_controller")
 boss_health_path = NodePath("../DummyBossEnemy/HealthComponent")
 boss_health_bar_path = NodePath("../HUDLayer/BossHealthBar")
+boss_display_name = "Ancient Warden"
 
 [node name="CombatUITestDriver" type="Node" parent="."]
 script = ExtResource("6_test_driver")
