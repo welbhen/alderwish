@@ -28,26 +28,26 @@ func _ready() -> void:
 
 
 func _build_hud() -> void:
-	var layout := VBoxContainer.new()
-	layout.anchor_left = 0.0
-	layout.anchor_top = 1.0
-	layout.anchor_right = 0.0
-	layout.anchor_bottom = 1.0
-	layout.offset_left = 28.0
-	layout.offset_top = -240.0
-	layout.offset_right = 590.0
-	layout.offset_bottom = -24.0
-	layout.add_theme_constant_override("separation", 12)
-	add_child(layout)
+	var status_layout := HBoxContainer.new()
+	status_layout.anchor_left = 0.0
+	status_layout.anchor_top = 1.0
+	status_layout.anchor_right = 0.0
+	status_layout.anchor_bottom = 1.0
+	status_layout.offset_left = 28.0
+	status_layout.offset_top = -176.0
+	status_layout.offset_right = 510.0
+	status_layout.offset_bottom = -24.0
+	status_layout.add_theme_constant_override("separation", 14)
+	add_child(status_layout)
 
-	var status_row := HBoxContainer.new()
-	status_row.add_theme_constant_override("separation", 14)
-	layout.add_child(status_row)
+	var portrait_column := VBoxContainer.new()
+	portrait_column.add_theme_constant_override("separation", 5)
+	status_layout.add_child(portrait_column)
 
 	var portrait := PanelContainer.new()
 	portrait.custom_minimum_size = Vector2(112, 112)
-	portrait.add_theme_stylebox_override("panel", _make_panel_style(Color("#58413A"), GOLD_COLOR, 28))
-	status_row.add_child(portrait)
+	portrait.add_theme_stylebox_override("panel", _make_panel_style(Color("#58413A"), GOLD_COLOR, 18))
+	portrait_column.add_child(portrait)
 
 	var portrait_label := Label.new()
 	portrait_label.text = "HERO"
@@ -57,26 +57,53 @@ func _build_hud() -> void:
 	portrait_label.add_theme_color_override("font_color", Color("#E9E2CC"))
 	portrait.add_child(portrait_label)
 
+	var level_badge := PanelContainer.new()
+	level_badge.custom_minimum_size = Vector2(38, 24)
+	level_badge.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	level_badge.add_theme_stylebox_override("panel", _make_panel_style(Color("#34262A"), GOLD_COLOR, 9))
+	portrait_column.add_child(level_badge)
+
+	var level_label := Label.new()
+	level_label.text = "1"
+	level_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	level_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	level_label.add_theme_font_size_override("font_size", 14)
+	level_label.add_theme_color_override("font_color", Color("#F0D9A8"))
+	level_badge.add_child(level_label)
+
 	var resources := VBoxContainer.new()
 	resources.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	resources.add_theme_constant_override("separation", 5)
-	status_row.add_child(resources)
+	resources.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	resources.add_theme_constant_override("separation", 8)
+	status_layout.add_child(resources)
 
 	_health_bar = ResourceBarScript.new()
-	_health_bar.configure("HEALTH", HEALTH_COLOR, 100.0, 100.0)
+	_health_bar.configure(HEALTH_COLOR, 100.0, 100.0)
 	resources.add_child(_health_bar)
 
 	_mana_bar = ResourceBarScript.new()
-	_mana_bar.configure("MANA · PLACEHOLDER", MANA_COLOR, 100.0, 100.0)
+	_mana_bar.configure(MANA_COLOR, 100.0, 100.0)
 	resources.add_child(_mana_bar)
 
 	_energy_bar = ResourceBarScript.new()
-	_energy_bar.configure("ENERGY · PLACEHOLDER", ENERGY_COLOR, 100.0, 100.0)
+	_energy_bar.configure(ENERGY_COLOR, 100.0, 100.0)
 	resources.add_child(_energy_bar)
 
+	_build_hotbar()
+
+
+func _build_hotbar() -> void:
 	var hotbar := HBoxContainer.new()
+	hotbar.anchor_left = 0.5
+	hotbar.anchor_top = 1.0
+	hotbar.anchor_right = 0.5
+	hotbar.anchor_bottom = 1.0
+	hotbar.offset_left = -250.0
+	hotbar.offset_top = -92.0
+	hotbar.offset_right = 250.0
+	hotbar.offset_bottom = -24.0
 	hotbar.add_theme_constant_override("separation", 9)
-	layout.add_child(hotbar)
+	add_child(hotbar)
 
 	var skill_accents: Array[Color] = [
 		Color("#DB80B5"), Color("#65B9E8"), Color("#8BCB83"),
