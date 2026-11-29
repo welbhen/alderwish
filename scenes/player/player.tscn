@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_controller"]
+[ext_resource type="Script" path="res://scripts/player/player_aim_controller.gd" id="2_aim"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_placeholder"]
+radius = 0.35
+height = 1.8
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_controller")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape_player")
+position = Vector3(0, 0.9, 0)
+
+[node name="VisualRoot" type="Node3D" parent="."]
+position = Vector3(0, 0.9, 0)
+script = ExtResource("2_aim")
+
+[node name="Placeholder" type="MeshInstance3D" parent="VisualRoot"]
+mesh = SubResource("CapsuleMesh_placeholder")
