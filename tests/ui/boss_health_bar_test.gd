@@ -20,6 +20,7 @@ func _run() -> void:
 	_test_encounter_visibility()
 	_test_health_presentation()
 	_test_independence_from_regular_enemy_preference()
+	_test_boss_name_updates()
 
 	if _failures == 0:
 		print("Boss health bar tests passed.")
@@ -56,8 +57,8 @@ func _test_layout() -> void:
 	_expect(is_equal_approx(bar.anchor_right, 0.5), "bar keeps both horizontal anchors centered")
 	_expect(is_equal_approx(bar.offset_left, -320.0), "bar begins 320 px left of center")
 	_expect(is_equal_approx(bar.offset_right, 320.0), "bar ends 320 px right of center")
-	_expect(is_equal_approx(bar.offset_top, 56.0), "bar top edge is 56 px below viewport top")
-	_expect(is_equal_approx(bar.offset_bottom, 80.0), "bar total height is 24 px")
+	_expect(is_equal_approx(bar.offset_top, 36.0), "name label starts 36 px below viewport top")
+	_expect(is_equal_approx(bar.offset_bottom, 80.0), "name plus bar total height is 44 px")
 	bar.free()
 
 
@@ -103,5 +104,19 @@ func _test_independence_from_regular_enemy_preference() -> void:
 	_expect(bar.visible, "active boss bar is visible without a regular enemy preference")
 	bar.set_encounter_active(false)
 	_expect(not bar.visible, "boss encounter state alone controls boss-bar visibility")
+	bar.queue_free()
+	health.queue_free()
+
+
+func _test_boss_name_updates() -> void:
+	var health := _make_health()
+	var bar := _make_bar(health)
+	bar.set_display_name("Ancient Warden")
+	_expect(bar._name_label.text == "Ancient Warden", "boss bar displays its supplied name")
+	_expect(bar._name_label.visible, "non-empty boss name label is visible")
+	bar.set_display_name("Forest Colossus")
+	_expect(bar._name_label.text == "Forest Colossus", "boss name changes update the existing label")
+	bar.set_display_name("")
+	_expect(not bar._name_label.visible, "empty boss names hide the label")
 	bar.queue_free()
 	health.queue_free()
