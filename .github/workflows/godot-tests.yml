@@ -45,3 +45,6 @@ jobs:
 
       - name: Run health and damage tests
         run: godot --headless --path . --script res://tests/combat/health_component_test.gd
+
+      - name: Run game settings tests
+        run: godot --headless --path . --script res://tests/core/game_settings_test.gd

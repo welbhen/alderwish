@@ -23,6 +23,7 @@ This document tracks implementation progress across the project's development ph
 - [x] Health & Damage foundation implemented, automated tests added, and CI validated.
 - [x] Player HealthComponent integrated with the gameplay HUD health display.
 - [x] Initial gameplay HUD prototype implemented and visually reviewed in Godot.
+- [x] Implement and validate the persistent GameSettings service and its automated tests.
 - [ ] First combat prototype implemented.
 - [ ] First complete gameplay loop implemented.
 - [ ] First vertical slice completed.
