@@ -13,6 +13,11 @@ const MANA_COLOR := Color("#397FA6")
 const ENERGY_COLOR := Color("#9066C7")
 const GOLD_COLOR := Color("#F0D9A8")
 
+const HUD_BOTTOM_MARGIN := 24.0
+const STATUS_GROUP_HEIGHT := 136.0
+const PORTRAIT_SIZE := Vector2(112.0, 112.0)
+const PORTRAIT_TOP_OFFSET := STATUS_GROUP_HEIGHT - PORTRAIT_SIZE.y
+
 @export var player_path: NodePath = ^"../../Player"
 
 var _health_bar: HUDResourceBar
@@ -29,24 +34,27 @@ func _ready() -> void:
 
 func _build_hud() -> void:
 	var status_layout := HBoxContainer.new()
+	status_layout.name = "StatusLayout"
 	status_layout.anchor_left = 0.0
 	status_layout.anchor_top = 1.0
 	status_layout.anchor_right = 0.0
 	status_layout.anchor_bottom = 1.0
 	status_layout.offset_left = 28.0
-	status_layout.offset_top = -176.0
+	status_layout.offset_top = -(HUD_BOTTOM_MARGIN + STATUS_GROUP_HEIGHT)
 	status_layout.offset_right = 510.0
-	status_layout.offset_bottom = -24.0
+	status_layout.offset_bottom = -HUD_BOTTOM_MARGIN
 	status_layout.add_theme_constant_override("separation", 14)
 	add_child(status_layout)
 
 	var portrait_column := Control.new()
-	portrait_column.custom_minimum_size = Vector2(112, 136)
+	portrait_column.name = "PortraitColumn"
+	portrait_column.custom_minimum_size = Vector2(112.0, STATUS_GROUP_HEIGHT)
 	status_layout.add_child(portrait_column)
 
 	var portrait := PanelContainer.new()
-	portrait.position = Vector2(0.0, 0.0)
-	portrait.size = Vector2(112.0, 112.0)
+	portrait.name = "Portrait"
+	portrait.position = Vector2(0.0, PORTRAIT_TOP_OFFSET)
+	portrait.size = PORTRAIT_SIZE
 	portrait.add_theme_stylebox_override("panel", _make_panel_style(Color("#58413A"), GOLD_COLOR, 18))
 	portrait_column.add_child(portrait)
 
@@ -60,7 +68,8 @@ func _build_hud() -> void:
 
 	# Overlay the badge across the portrait's bottom edge, centered horizontally.
 	var level_badge := PanelContainer.new()
-	level_badge.position = Vector2(37.0, 100.0)
+	level_badge.name = "LevelBadge"
+	level_badge.position = Vector2(37.0, PORTRAIT_TOP_OFFSET + 100.0)
 	level_badge.size = Vector2(38.0, 24.0)
 	level_badge.add_theme_stylebox_override("panel", _make_panel_style(Color("#34262A"), GOLD_COLOR, 9))
 	portrait_column.add_child(level_badge)
@@ -74,8 +83,10 @@ func _build_hud() -> void:
 	level_badge.add_child(level_label)
 
 	var resources := VBoxContainer.new()
+	resources.name = "Resources"
 	resources.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	resources.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	resources.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	resources.alignment = BoxContainer.ALIGNMENT_END
 	resources.add_theme_constant_override("separation", 8)
 	status_layout.add_child(resources)
 
@@ -96,6 +107,7 @@ func _build_hud() -> void:
 
 func _build_hotbar() -> void:
 	var hotbar := HBoxContainer.new()
+	hotbar.name = "Hotbar"
 	hotbar.anchor_left = 0.5
 	hotbar.anchor_top = 1.0
 	hotbar.anchor_right = 0.5
@@ -103,7 +115,7 @@ func _build_hotbar() -> void:
 	hotbar.offset_left = -250.0
 	hotbar.offset_top = -92.0
 	hotbar.offset_right = 250.0
-	hotbar.offset_bottom = -24.0
+	hotbar.offset_bottom = -HUD_BOTTOM_MARGIN
 	hotbar.add_theme_constant_override("separation", 9)
 	add_child(hotbar)
 
@@ -125,7 +137,6 @@ func _build_hotbar() -> void:
 func _connect_health_component() -> void:
 	var player := get_node_or_null(player_path)
 	if player == null:
-		push_warning("PlayerHUD could not find its configured player node.")
 		return
 
 	_health_component = player.get_node_or_null("HealthComponent") as HealthComponent

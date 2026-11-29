@@ -5,7 +5,10 @@
 extends Node3D
 class_name EnemyHealthBar
 
-const BAR_SIZE := Vector2i(112, 10)
+const VIEWPORT_SIZE := Vector2i(160, 30)
+const BAR_SIZE := Vector2(112.0, 10.0)
+const BAR_POSITION := Vector2(24.0, 18.0)
+const NAME_COLOR := Color("#F0D9A8")
 const FILL_COLOR := Color("#C94B4B")
 const FRAME_COLOR := Color("#B18A55")
 const BACKGROUND_COLOR := Color("#30251F")
@@ -14,6 +17,10 @@ const BACKGROUND_COLOR := Color("#30251F")
 @export_range(0.0, 1.0, 0.01) var health_transition_duration: float = 0.2
 @export_range(1.0, 100.0, 0.1) var fallback_orthographic_size: float = 12.0
 @export var health_component_path: NodePath
+@export var display_name: String = "":
+	set(value):
+		display_name = value
+		_update_display_name()
 
 var _health_component: HealthComponent
 var _settings_source: Node
@@ -21,6 +28,7 @@ var _has_taken_damage: bool = false
 var _last_health: float = 0.0
 var _health_viewport: SubViewport
 var _health_fill: ProgressBar
+var _name_label: Label
 var _billboard: Sprite3D
 var _health_tween: Tween
 
@@ -39,6 +47,17 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	_update_billboard_pixel_size()
+
+
+## Bind an actor's authoritative health and presentation name. Rebinding disconnects old signals.
+func bind_enemy(component: HealthComponent, enemy_name: String) -> void:
+	set_display_name(enemy_name)
+	_bind_health_component(component)
+
+
+## Update only when the owning actor's display name changes; no per-frame lookup is required.
+func set_display_name(enemy_name: String) -> void:
+	display_name = enemy_name
 
 
 ## Bind an actor's authoritative health component. Rebinding disconnects old signals.
@@ -100,7 +119,7 @@ func _bind_settings_source(settings: Node) -> void:
 func _create_visual() -> void:
 	_health_viewport = SubViewport.new()
 	_health_viewport.name = "HealthBarViewport"
-	_health_viewport.size = BAR_SIZE
+	_health_viewport.size = VIEWPORT_SIZE
 	_health_viewport.transparent_bg = true
 	_health_viewport.disable_3d = true
 	_health_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
@@ -109,12 +128,27 @@ func _create_visual() -> void:
 	var canvas := Control.new()
 	canvas.name = "HealthBarCanvas"
 	canvas.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	canvas.custom_minimum_size = Vector2(BAR_SIZE)
+	canvas.custom_minimum_size = Vector2(VIEWPORT_SIZE)
 	canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_health_viewport.add_child(canvas)
 
+	_name_label = Label.new()
+	_name_label.name = "EnemyName"
+	_name_label.position = Vector2.ZERO
+	_name_label.size = Vector2(VIEWPORT_SIZE.x, 16.0)
+	_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_name_label.add_theme_color_override("font_color", NAME_COLOR)
+	_name_label.add_theme_color_override("font_outline_color", BACKGROUND_COLOR)
+	_name_label.add_theme_constant_override("outline_size", 2)
+	_name_label.add_theme_font_size_override("font_size", 12)
+	_name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	canvas.add_child(_name_label)
+	_update_display_name()
+
 	var frame := Panel.new()
-	frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	frame.position = BAR_POSITION
+	frame.size = BAR_SIZE
 	var frame_style := StyleBoxFlat.new()
 	frame_style.bg_color = BACKGROUND_COLOR
 	frame_style.border_color = FRAME_COLOR
@@ -125,8 +159,8 @@ func _create_visual() -> void:
 	canvas.add_child(frame)
 
 	_health_fill = ProgressBar.new()
-	_health_fill.position = Vector2(1.0, 1.0)
-	_health_fill.size = Vector2(BAR_SIZE) - Vector2(2.0, 2.0)
+	_health_fill.position = BAR_POSITION + Vector2(1.0, 1.0)
+	_health_fill.size = BAR_SIZE - Vector2(2.0, 2.0)
 	_health_fill.min_value = 0.0
 	_health_fill.max_value = 1.0
 	_health_fill.value = 1.0
@@ -153,6 +187,12 @@ func _create_visual() -> void:
 	_update_billboard_pixel_size()
 
 
+func _update_display_name() -> void:
+	if is_instance_valid(_name_label):
+		_name_label.text = display_name
+		_name_label.visible = not display_name.strip_edges().is_empty()
+
+
 func _update_billboard_pixel_size() -> void:
 	if not is_instance_valid(_billboard):
 		return
@@ -167,7 +207,7 @@ func _update_billboard_pixel_size() -> void:
 		orthographic_size = camera.size
 
 	# Camera3D.size is the vertical world-space span for an orthographic camera.
-	# This keeps the 112 x 10 texture at the approved 1080p pixel dimensions.
+	# This keeps the health-bar viewport at its intended pixel dimensions.
 	_billboard.pixel_size = orthographic_size / viewport_height
 
 
