@@ -296,6 +296,8 @@ func _test_invalid_numeric_inputs_are_rejected() -> void:
 	component.advance_time(NAN)
 	component.advance_time(INF)
 	_expect(is_equal_approx(component.current_health, initial_health), "invalid time deltas do not advance effects")
+	component.advance_time(1.0)
+	_expect(is_equal_approx(component.current_health, initial_health - 1.0), "valid time still produces exactly the first effect tick")
 
 	var invalid_effect := _make_effect(
 		&"invalid_magnitude",
