@@ -3,7 +3,7 @@
 **Project:** ALDERWISH  
 **Document:** Development Progress Tracker  
 **Status:** Active Development  
-**Engine:** Godot 4.x / GDScript  
+**Engine:** Godot 4.7.2 Standard / GDScript  
 **Target Platform:** Windows PC
 
 This document tracks implementation progress across the project's development phases.
@@ -19,7 +19,7 @@ Tasks should only be marked complete after implementation and appropriate valida
 - [x] Initial player movement prototype implemented and merged.
 - [x] Isometric camera implemented.
 - [x] Mouse-directed aiming implemented.
-- [x] Initial movement prototype validated in Godot.
+- [x] Initial movement prototype validated in Godot 4.7.2 (runtime validation reported by the project owner).
 - [x] GDScript static typing issue in the aiming controller fixed.
 - [ ] First combat prototype implemented.
 - [ ] First complete gameplay loop implemented.
@@ -34,7 +34,7 @@ Tasks should only be marked complete after implementation and appropriate valida
 
 **Goal:** Establish a playable technical foundation.
 
-**Status:** Initial movement foundation validated; remaining asset work is pending.
+**Status:** Initial movement foundation implemented and validated; production asset work remains pending.
 
 - [x] Create GitHub repository.
 - [x] Configure Godot project.
@@ -183,6 +183,7 @@ Apply these standards throughout development.
 - [ ] Keep documentation synchronized with implementation.
 - [ ] Review Git diffs before committing.
 - [ ] Use meaningful commit messages.
+- [ ] Investigate and establish a reliable write-capable GitHub workflow for repository changes and pull request creation.
 
 ---
 
@@ -199,5 +200,5 @@ Apply these standards throughout development.
 
 ---
 
-**Last update:** 2026-11-28  
+**Last update:** 2026-11-29  
 **Project status:** Active Development
