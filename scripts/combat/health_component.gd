@@ -112,7 +112,7 @@ func heal(amount: float) -> void:
 
 func set_damage_modifier(damage_type: StringName, modifier_percent: float) -> bool:
 	if not DamageTypes.is_valid(damage_type):
-		push_error("HealthComponent rejected an unknown damage category.")
+		push_warning("HealthComponent rejected an unknown damage category.")
 		return false
 	if not is_finite(modifier_percent) or modifier_percent < -100.0:
 		push_warning("HealthComponent rejected an invalid damage modifier.")
