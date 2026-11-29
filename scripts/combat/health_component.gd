@@ -68,10 +68,10 @@ func receive_damage(base_damage: float, damage_type: StringName) -> void:
 	if is_dead:
 		return
 	if not is_finite(base_damage) or base_damage < 0.0:
-		push_error("HealthComponent rejected invalid base damage.")
+		push_warning("HealthComponent rejected invalid base damage.")
 		return
 	if not DamageTypes.is_valid(damage_type):
-		push_error("HealthComponent rejected an unknown damage category.")
+		push_warning("HealthComponent rejected an unknown damage category.")
 		return
 
 	var modifier := float(_damage_modifiers.get(damage_type, 0.0))
@@ -91,7 +91,7 @@ func heal(amount: float) -> void:
 	if is_dead:
 		return
 	if not is_finite(amount) or amount <= 0.0:
-		push_error("HealthComponent rejected invalid healing.")
+		push_warning("HealthComponent rejected invalid healing.")
 		return
 
 	var normalized_amount := CombatMath.round_to_tenth(amount)
@@ -115,7 +115,7 @@ func set_damage_modifier(damage_type: StringName, modifier_percent: float) -> bo
 		push_error("HealthComponent rejected an unknown damage category.")
 		return false
 	if not is_finite(modifier_percent) or modifier_percent < -100.0:
-		push_error("HealthComponent rejected an invalid damage modifier.")
+		push_warning("HealthComponent rejected an invalid damage modifier.")
 		return false
 
 	_damage_modifiers[damage_type] = modifier_percent
@@ -126,7 +126,7 @@ func apply_effect(effect: StatusEffectData) -> bool:
 	if is_dead:
 		return false
 	if effect == null or not effect.is_valid():
-		push_error("HealthComponent rejected an invalid status effect.")
+		push_warning("HealthComponent rejected an invalid status effect.")
 		return false
 
 	# Replacing the record resets both duration and the first-tick delay.
@@ -146,7 +146,7 @@ func advance_time(delta: float) -> void:
 	if is_dead or _active_effects.is_empty():
 		return
 	if not is_finite(delta) or delta < 0.0:
-		push_error("HealthComponent rejected an invalid time delta.")
+		push_warning("HealthComponent rejected an invalid time delta.")
 		return
 	if delta == 0.0:
 		return
