@@ -1,0 +1,33 @@
+# Copyright 2026 Welberth Marques
+# github.com/welbhen/alderwish
+# SPDX-License-Identifier: LicenseRef-Alderwish-Proprietary
+
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="1_health"]
+[ext_resource type="PackedScene" path="res://scenes/ui/enemy_health_bar.tscn" id="2_health_bar"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_regular"]
+radius = 0.42
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="Material_regular"]
+albedo_color = Color(0.31, 0.58, 0.38, 1)
+
+[node name="DummyRegularEnemy" type="Node3D"]
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("1_health")
+maximum_health = 100.0
+starting_health = 100.0
+
+[node name="PlaceholderVisual" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_regular")
+surface_material_override/0 = SubResource("Material_regular")
+
+[node name="HeadAnchor" type="Marker3D" parent="."]
+position = Vector3(0, 1.8, 0)
+
+[node name="EnemyHealthBar" parent="HeadAnchor" instance=ExtResource("2_health_bar")]
+health_component_path = NodePath("../../HealthComponent")
