@@ -210,9 +210,6 @@ The following is an interface sketch, not final code. Names and signal payloads 
     func remove_effect(effect_id: StringName) -> void:
         pass
 
-    func is_dead() -> bool:
-        return false
-
 The implementation must avoid ambiguous duplicate modifier entries. A category-keyed mapping is suitable because setting a value replaces the existing modifier for that category.
 
 A status-effect definition should contain at least a stable ID, BUFF/DEBUFF category, HOT/DOT behavior, magnitude, duration, and (for DOT) damage category. Use Resources for authored effect definitions if that fits existing project data conventions.
