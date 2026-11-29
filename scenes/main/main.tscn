@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://d1q4ig77amsb1"]
+[gd_scene load_steps=12 format=3 uid="uid://d1q4ig77amsb1"]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
 [ext_resource type="Script" uid="uid://etnvd7devd2p" path="res://scripts/world/isometric_camera_controller.gd" id="2_camera"]
@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" path="res://scenes/enemies/dummy_regular_enemy.tscn" id="4_regular_enemy"]
 [ext_resource type="PackedScene" path="res://scenes/enemies/dummy_boss_enemy.tscn" id="5_boss_enemy"]
 [ext_resource type="Script" path="res://scripts/tools/combat_ui_test_driver.gd" id="6_test_driver"]
+[ext_resource type="PackedScene" path="res://scenes/ui/boss_health_bar.tscn" id="7_boss_health_bar"]
+[ext_resource type="Script" path="res://scripts/ui/boss_encounter_ui_controller.gd" id="8_boss_ui_controller"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -52,11 +54,18 @@ current = true
 
 [node name="PlayerHUD" parent="HUDLayer" instance=ExtResource("3_hud")]
 
+[node name="BossHealthBar" parent="HUDLayer" instance=ExtResource("7_boss_health_bar")]
+
 [node name="DummyRegularEnemy" parent="." instance=ExtResource("4_regular_enemy")]
 position = Vector3(-2.5, 0, 0)
 
 [node name="DummyBossEnemy" parent="." instance=ExtResource("5_boss_enemy")]
 position = Vector3(2.5, 0, 0)
+
+[node name="BossEncounterUIController" type="Node" parent="."]
+script = ExtResource("8_boss_ui_controller")
+boss_health_path = NodePath("../DummyBossEnemy/HealthComponent")
+boss_health_bar_path = NodePath("../HUDLayer/BossHealthBar")
 
 [node name="CombatUITestDriver" type="Node" parent="."]
 script = ExtResource("6_test_driver")
