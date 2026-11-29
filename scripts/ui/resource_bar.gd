@@ -2,43 +2,38 @@
 # github.com/welbhen/alderwish
 # SPDX-License-Identifier: LicenseRef-Alderwish-Proprietary
 
-extends VBoxContainer
+extends Control
 class_name HUDResourceBar
 
-var resource_label: Label
 var value_label: Label
 var bar: ProgressBar
 
 
-func configure(label_text: String, fill_color: Color, current: float, maximum: float) -> void:
-	resource_label = Label.new()
-	resource_label.text = label_text
-	resource_label.add_theme_font_size_override("font_size", 15)
-	resource_label.add_theme_color_override("font_color", Color("#E9E2CC"))
-	add_child(resource_label)
-
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	add_child(row)
+func configure(fill_color: Color, current: float, maximum: float) -> void:
+	custom_minimum_size = Vector2(340, 28)
 
 	bar = ProgressBar.new()
-	bar.custom_minimum_size = Vector2(300, 24)
-	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	bar.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bar.min_value = 0.0
 	bar.max_value = maxf(maximum, 0.1)
 	bar.value = clampf(current, 0.0, bar.max_value)
 	bar.show_percentage = false
 	bar.add_theme_stylebox_override("background", _make_bar_style(Color("#382B31"), Color("#D6B77C")))
 	bar.add_theme_stylebox_override("fill", _make_bar_style(fill_color, fill_color.lightened(0.18)))
-	row.add_child(bar)
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bar)
 
 	value_label = Label.new()
-	value_label.custom_minimum_size = Vector2(94, 24)
-	value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	value_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	value_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	value_label.add_theme_color_override("font_color", Color("#FFF8E8"))
+	value_label.add_theme_color_override("font_shadow_color", Color("#241A1D"))
+	value_label.add_theme_constant_override("shadow_offset_x", 1)
+	value_label.add_theme_constant_override("shadow_offset_y", 1)
 	value_label.add_theme_font_size_override("font_size", 14)
-	row.add_child(value_label)
+	value_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(value_label)
 	set_values(current, maximum)
 
 
