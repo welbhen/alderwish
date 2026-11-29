@@ -163,8 +163,9 @@ func _update_billboard_pixel_size() -> void:
 		orthographic_size = camera.size
 
 	# Camera3D.size is the vertical world-space span for an orthographic camera.
+	# Camera3D.size is the vertical span for an orthographic camera.
 	# This keeps the 112 x 10 texture at the approved 1080p pixel dimensions.
-	_billboard.pixel_size = (orthographic_size * 2.0) / viewport_height
+	_billboard.pixel_size = orthographic_size / viewport_height
 
 
 func _on_health_changed(current: float, maximum: float) -> void:
