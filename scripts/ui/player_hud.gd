@@ -40,12 +40,13 @@ func _build_hud() -> void:
 	status_layout.add_theme_constant_override("separation", 14)
 	add_child(status_layout)
 
-	var portrait_column := VBoxContainer.new()
-	portrait_column.add_theme_constant_override("separation", 5)
+	var portrait_column := Control.new()
+	portrait_column.custom_minimum_size = Vector2(112, 136)
 	status_layout.add_child(portrait_column)
 
 	var portrait := PanelContainer.new()
-	portrait.custom_minimum_size = Vector2(112, 112)
+	portrait.position = Vector2(0.0, 0.0)
+	portrait.size = Vector2(112.0, 112.0)
 	portrait.add_theme_stylebox_override("panel", _make_panel_style(Color("#58413A"), GOLD_COLOR, 18))
 	portrait_column.add_child(portrait)
 
@@ -57,9 +58,10 @@ func _build_hud() -> void:
 	portrait_label.add_theme_color_override("font_color", Color("#E9E2CC"))
 	portrait.add_child(portrait_label)
 
+	# Overlay the badge across the portrait's bottom edge, centered horizontally.
 	var level_badge := PanelContainer.new()
-	level_badge.custom_minimum_size = Vector2(38, 24)
-	level_badge.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	level_badge.position = Vector2(37.0, 100.0)
+	level_badge.size = Vector2(38.0, 24.0)
 	level_badge.add_theme_stylebox_override("panel", _make_panel_style(Color("#34262A"), GOLD_COLOR, 9))
 	portrait_column.add_child(level_badge)
 
