@@ -34,7 +34,7 @@ func _build_hud() -> void:
 	layout.anchor_right = 0.0
 	layout.anchor_bottom = 1.0
 	layout.offset_left = 28.0
-	layout.offset_top = -206.0
+	layout.offset_top = -240.0
 	layout.offset_right = 590.0
 	layout.offset_bottom = -24.0
 	layout.add_theme_constant_override("separation", 12)
