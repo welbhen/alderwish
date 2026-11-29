@@ -18,9 +18,14 @@ func _initialize() -> void:
 
 func _run() -> void:
 	_test_rounding_and_damage_math()
+	_test_initialization_and_health_boundaries()
+	_test_invalid_numeric_inputs_are_rejected()
 	_test_health_modifiers_and_overkill()
 	_test_healing_and_death()
 	_test_effect_timing_and_refresh()
+	_test_multiple_effects_and_modifier_changes()
+	_test_effect_removal_during_tick()
+	_test_effect_refresh_during_tick()
 	_test_hot_and_ten_second_duration()
 	_test_effect_validation_and_cleanup()
 
@@ -140,6 +145,93 @@ func _test_effect_timing_and_refresh() -> void:
 	component.queue_free()
 
 
+func _test_multiple_effects_and_modifier_changes() -> void:
+	var component := _make_health(100.0, 50.0)
+	var hot := _make_effect(
+		&"coexisting_hot",
+		StatusEffectData.EffectBehavior.HEAL_OVER_TIME,
+		2.0,
+		2.0
+	)
+	var dot := _make_effect(
+		&"coexisting_dot",
+		StatusEffectData.EffectBehavior.DAMAGE_OVER_TIME,
+		3.0,
+		2.0,
+		DamageTypes.POISON
+	)
+	_expect(component.apply_effect(hot), "apply HOT alongside another effect")
+	_expect(component.apply_effect(dot), "apply DOT alongside another effect")
+	component.advance_time(1.0)
+	_expect(is_equal_approx(component.current_health, 49.0), "different effect IDs coexist and both tick")
+	component.advance_time(1.0)
+	_expect(is_equal_approx(component.current_health, 48.0), "coexisting effects complete their second tick")
+	component.queue_free()
+
+	var modifier_component := _make_health(100.0, 100.0)
+	var modifier_dot := _make_effect(
+		&"changing_modifier_dot",
+		StatusEffectData.EffectBehavior.DAMAGE_OVER_TIME,
+		10.0,
+		2.0,
+		DamageTypes.FIRE
+	)
+	_expect(modifier_component.set_damage_modifier(DamageTypes.FIRE, -50.0), "set initial DOT modifier")
+	_expect(modifier_component.apply_effect(modifier_dot), "apply modifier test DOT")
+	modifier_component.advance_time(1.0)
+	_expect(is_equal_approx(modifier_component.current_health, 95.0), "first DOT tick uses initial modifier")
+	_expect(modifier_component.set_damage_modifier(DamageTypes.FIRE, 20.0), "replace modifier between DOT ticks")
+	modifier_component.advance_time(1.0)
+	_expect(is_equal_approx(modifier_component.current_health, 83.0), "next DOT tick uses updated modifier")
+	modifier_component.queue_free()
+
+
+func _test_effect_removal_during_tick() -> void:
+	var component := _make_health(100.0, 100.0)
+	var dot := _make_effect(
+		&"remove_during_tick",
+		StatusEffectData.EffectBehavior.DAMAGE_OVER_TIME,
+		1.0,
+		5.0
+	)
+	_expect(component.apply_effect(dot), "apply effect before removal callback")
+	component.damage_received.connect(
+		func(_amount: float) -> void:
+			component.remove_effect(&"remove_during_tick")
+	)
+	component.advance_time(5.0)
+	_expect(is_equal_approx(component.current_health, 99.0), "removing effect during its tick prevents remaining ticks")
+	component.advance_time(5.0)
+	_expect(is_equal_approx(component.current_health, 99.0), "removed effect never ticks again")
+	component.queue_free()
+
+
+func _test_effect_refresh_during_tick() -> void:
+	var component := _make_health(100.0, 100.0)
+	var original_dot := _make_effect(
+		&"refresh_during_tick",
+		StatusEffectData.EffectBehavior.DAMAGE_OVER_TIME,
+		1.0,
+		5.0
+	)
+	var refreshed_dot := _make_effect(
+		&"refresh_during_tick",
+		StatusEffectData.EffectBehavior.DAMAGE_OVER_TIME,
+		2.0,
+		2.0
+	)
+	_expect(component.apply_effect(original_dot), "apply effect before refresh callback")
+	component.damage_received.connect(
+		func(_amount: float) -> void:
+			component.apply_effect(refreshed_dot)
+	)
+	component.advance_time(5.0)
+	_expect(is_equal_approx(component.current_health, 99.0), "refresh during tick stops processing the previous instance")
+	component.advance_time(1.0)
+	_expect(is_equal_approx(component.current_health, 97.0), "refreshed instance starts a new one-second tick schedule")
+	component.queue_free()
+
+
 func _test_hot_and_ten_second_duration() -> void:
 	var component := _make_health(100.0, 50.0)
 	var healed_events: Array[float] = []
@@ -157,6 +249,66 @@ func _test_hot_and_ten_second_duration() -> void:
 	component.advance_time(1.0)
 	_expect(is_equal_approx(component.current_health, 60.0), "ten-second effect produces exactly ten ticks")
 	_expect(healed_events.size() == 10, "ten-second HOT emits ten healing events")
+	component.queue_free()
+
+
+func _test_initialization_and_health_boundaries() -> void:
+	var component := HealthComponent.new()
+	_expect(not component.initialize(0.0, 0.0), "reject zero maximum health")
+	_expect(not component.initialize(NAN, 10.0), "reject NaN maximum health")
+	_expect(not component.initialize(10.0, -1.0), "reject negative starting health")
+	_expect(not component.initialize(10.0, INF), "reject infinite starting health")
+	_expect(component.initialize(10.26, 12.35), "valid initialization succeeds after rejected attempts")
+	_expect(is_equal_approx(component.maximum_health, 10.3), "maximum health rounds to one decimal")
+	_expect(is_equal_approx(component.current_health, 10.3), "starting health is rounded then clamped")
+	component.queue_free()
+
+	var terminal_component := _make_health(10.0, 1.0)
+	terminal_component.receive_damage(1.0, DamageTypes.PHYSICAL)
+	_expect(terminal_component.is_dead, "lethal damage enters dead state")
+	_expect(not terminal_component.initialize(100.0, 100.0), "dead component cannot be reinitialized")
+	_expect(terminal_component.is_dead, "reinitialization cannot revive a dead component")
+	_expect(is_equal_approx(terminal_component.current_health, 0.0), "terminal health remains zero")
+	terminal_component.queue_free()
+
+
+func _test_invalid_numeric_inputs_are_rejected() -> void:
+	var component := _make_health(20.0, 10.0)
+	var initial_health := component.current_health
+
+	component.receive_damage(-1.0, DamageTypes.PHYSICAL)
+	component.receive_damage(NAN, DamageTypes.PHYSICAL)
+	component.receive_damage(INF, DamageTypes.PHYSICAL)
+	component.receive_damage(1.0, &"unknown")
+	component.heal(-1.0)
+	component.heal(NAN)
+	component.heal(INF)
+	_expect(not component.set_damage_modifier(DamageTypes.FIRE, NAN), "reject NaN damage modifier")
+	_expect(not component.set_damage_modifier(DamageTypes.FIRE, INF), "reject infinite damage modifier")
+	var timing_effect := _make_effect(
+		&"invalid_delta_guard",
+		StatusEffectData.EffectBehavior.DAMAGE_OVER_TIME,
+		1.0,
+		2.0
+	)
+	_expect(component.apply_effect(timing_effect), "apply effect before validating time deltas")
+	component.advance_time(-1.0)
+	component.advance_time(NAN)
+	component.advance_time(INF)
+	_expect(is_equal_approx(component.current_health, initial_health), "invalid time deltas do not advance effects")
+	component.advance_time(1.0)
+	_expect(is_equal_approx(component.current_health, initial_health - 1.0), "valid time still produces exactly the first effect tick")
+
+	var invalid_effect := _make_effect(
+		&"invalid_magnitude",
+		StatusEffectData.EffectBehavior.DAMAGE_OVER_TIME,
+		1.0,
+		2.0
+	)
+	invalid_effect.magnitude = NAN
+	_expect(not component.apply_effect(invalid_effect), "reject effect with NaN magnitude")
+	_expect(is_equal_approx(component.current_health, initial_health - 1.0), "invalid numeric inputs do not mutate health beyond the valid DOT tick")
+	_expect(not component.is_dead, "invalid numeric inputs do not kill actor")
 	component.queue_free()
 
 

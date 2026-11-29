@@ -46,6 +46,9 @@ func _ready() -> void:
 
 ## Explicit initialization also makes the component straightforward to test in isolation.
 func initialize(maximum: float, initial: float) -> bool:
+	# Death is terminal: initialization must never restore a dead component.
+	if is_dead:
+		return false
 	if not is_finite(maximum) or maximum <= 0.0:
 		return false
 	if not is_finite(initial) or initial < 0.0:

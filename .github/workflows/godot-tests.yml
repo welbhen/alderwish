@@ -1,0 +1,47 @@
+# Copyright 2026 Welberth Marques
+# github.com/welbhen/alderwish
+# SPDX-License-Identifier: LicenseRef-Alderwish-Proprietary
+
+name: Godot Tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: godot-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gameplay-tests:
+    name: Gameplay tests (Godot 4.7.2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Godot 4.7.2 Standard
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.7.2
+          use-dotnet: false
+          include-templates: false
+
+      - name: Verify Godot version
+        run: |
+          godot --version
+          godot --version | grep -F "4.7.2.stable"
+
+      - name: Import project resources
+        run: godot --headless --editor --path . --import --quit
+
+      - name: Run health and damage tests
+        run: godot --headless --path . --script res://tests/combat/health_component_test.gd
