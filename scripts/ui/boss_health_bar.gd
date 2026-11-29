@@ -6,6 +6,8 @@ extends Control
 class_name BossHealthBar
 
 const BAR_SIZE := Vector2(640.0, 24.0)
+const TOTAL_SIZE := Vector2(640.0, 44.0)
+const NAME_COLOR := Color("#F0D9A8")
 const FILL_COLOR := Color("#C94B4B")
 const FRAME_COLOR := Color("#B18A55")
 const BACKGROUND_COLOR := Color("#30251F")
@@ -14,12 +16,13 @@ const BACKGROUND_COLOR := Color("#30251F")
 
 var _health_component: HealthComponent
 var _encounter_active: bool = false
+var _name_label: Label
 var _health_fill: ProgressBar
 var _health_tween: Tween
 
 
 func _ready() -> void:
-	custom_minimum_size = BAR_SIZE
+	custom_minimum_size = TOTAL_SIZE
 	_build_visual()
 	_refresh_visibility()
 
@@ -49,6 +52,13 @@ func bind_health_component(component: HealthComponent) -> void:
 	_refresh_visibility()
 
 
+## Update only when the owning encounter supplies a different boss name.
+func set_display_name(boss_name: String) -> void:
+	if is_instance_valid(_name_label):
+		_name_label.text = boss_name
+		_name_label.visible = not boss_name.strip_edges().is_empty()
+
+
 ## Encounter state is supplied by the encounter/presentation owner.
 func set_encounter_active(active: bool) -> void:
 	if _encounter_active == active:
@@ -58,9 +68,23 @@ func set_encounter_active(active: bool) -> void:
 
 
 func _build_visual() -> void:
+	_name_label = Label.new()
+	_name_label.name = "BossName"
+	_name_label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	_name_label.offset_bottom = 18.0
+	_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_name_label.add_theme_color_override("font_color", NAME_COLOR)
+	_name_label.add_theme_color_override("font_outline_color", BACKGROUND_COLOR)
+	_name_label.add_theme_constant_override("outline_size", 2)
+	_name_label.add_theme_font_size_override("font_size", 16)
+	_name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_name_label)
+
 	var frame := Panel.new()
 	frame.name = "Frame"
-	frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	frame.position = Vector2(0.0, 20.0)
+	frame.size = BAR_SIZE
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	var frame_style := StyleBoxFlat.new()
@@ -73,11 +97,8 @@ func _build_visual() -> void:
 
 	_health_fill = ProgressBar.new()
 	_health_fill.name = "HealthFill"
-	_health_fill.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_health_fill.offset_left = 2.0
-	_health_fill.offset_top = 2.0
-	_health_fill.offset_right = -2.0
-	_health_fill.offset_bottom = -2.0
+	_health_fill.position = Vector2(2.0, 22.0)
+	_health_fill.size = Vector2(BAR_SIZE.x - 4.0, BAR_SIZE.y - 4.0)
 	_health_fill.min_value = 0.0
 	_health_fill.max_value = 1.0
 	_health_fill.value = 1.0
