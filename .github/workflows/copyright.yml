@@ -1,3 +1,7 @@
+# Copyright 2026 Welberth Marques
+# github.com/welbhen/alderwish
+# SPDX-License-Identifier: LicenseRef-Alderwish-Proprietary
+
 name: Copyright Headers
 
 on:
