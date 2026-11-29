@@ -77,13 +77,6 @@ This document tracks implementation progress across the project's development ph
 
 Specification: [Health & Damage Foundation](docs/architecture/HEALTH_AND_DAMAGE_SPEC.md).
 
-## Persistent Game Settings
-
-- [ ] Validate the GameSettings autoload and ConfigFile persistence in Godot 4.7.2.
-- [ ] Run automated tests for defaults, persistence, reload, change notifications, and invalid stored values.
-
-Specification: [Game Settings Foundation](docs/architecture/GAME_SETTINGS_SPEC.md).
-
 ## Weapons
 
 - [ ] Implement WeaponData resources.
