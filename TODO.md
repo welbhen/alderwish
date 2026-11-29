@@ -23,13 +23,15 @@ This document tracks implementation progress across the project's development ph
 - [x] Health & Damage foundation implemented, automated tests added, and CI validated.
 - [x] Player HealthComponent integrated with the gameplay HUD health display.
 - [x] Initial gameplay HUD prototype implemented and visually reviewed in Godot.
-- [x] Implement and validate the persistent GameSettings service and its automated tests.
+- [x] Persistent GameSettings service implemented with automated tests.
+- [x] Migrate the creature health-bar preference to the designer-approved enemy health-bar preference.
+- [ ] Implement reusable regular enemy health-bar UI component.
 - [ ] First combat prototype implemented.
 - [ ] First complete gameplay loop implemented.
 - [ ] First vertical slice completed.
 
 **Current milestone:** Phase 2 — Combat Foundation  
-**Next recommended task:** Implement the weapon and hit-detection foundations, then connect them to the existing HealthComponent.
+**Next recommended task:** Implement the reusable enemy health-bar component after the remaining presentation visibility behavior is approved.
 
 ---
 
