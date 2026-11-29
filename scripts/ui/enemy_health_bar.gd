@@ -29,7 +29,11 @@ func _ready() -> void:
 	position.y = vertical_offset
 	_create_visual()
 	_bind_health_component(get_node_or_null(health_component_path) as HealthComponent)
-	_bind_settings_source(get_node_or_null("/root/GameSettings"))
+	# Keep a settings source injected before entering the tree; otherwise use the autoload.
+	if not is_instance_valid(_settings_source):
+		var game_settings := get_node_or_null("/root/GameSettings")
+		if game_settings != null:
+			_bind_settings_source(game_settings)
 	_refresh_visibility()
 
 
