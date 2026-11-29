@@ -26,12 +26,14 @@ This document tracks implementation progress across the project's development ph
 - [x] Persistent GameSettings service implemented with automated tests.
 - [x] Migrate the creature health-bar preference to the designer-approved enemy health-bar preference.
 - [x] Implement reusable regular enemy health-bar UI component (runtime rendering validation pending).
+- [x] Add temporary regular-enemy and boss dummy scenes for combat UI testing.
+- [x] Add temporary keyboard controls for damaging/healing the dummy actors.
 - [ ] First combat prototype implemented.
 - [ ] First complete gameplay loop implemented.
 - [ ] First vertical slice completed.
 
 **Current milestone:** Phase 2 — Combat Foundation  
-**Next recommended task:** Integrate the reusable enemy health bar into the first enemy scene when that scene is implemented; validate world-space rendering in Godot.
+**Next recommended task:** Run the main scene in Godot and validate the regular enemy health bar; obtain the separate boss health-bar visual specification before implementing boss-bar presentation.
 
 ---
 
@@ -97,8 +99,9 @@ Specification: [Health & Damage Foundation](docs/architecture/HEALTH_AND_DAMAGE_
 
 ## First Combatant
 
-- [ ] Implement initial enemy scene.
-- [ ] Integrate health and damage components.
+- [ ] Implement production enemy scene (temporary dummy actors exist only for UI testing).
+- [x] Integrate HealthComponent into temporary regular and boss dummy actors.
+- [ ] Integrate health and damage components into the first production enemy.
 - [ ] Connect player attacks to enemy damage.
 - [ ] Implement basic combat feedback.
 - [ ] Validate the complete player-versus-enemy combat loop.
