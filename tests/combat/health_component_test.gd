@@ -1,4 +1,4 @@
-# Copyright 2026 Welbherth Marques
+# Copyright 2026 Welberth Marques
 # github.com/welbhen/alderwish
 # SPDX-License-Identifier: LicenseRef-Alderwish-Proprietary
 
@@ -41,6 +41,7 @@ func _make_health(maximum: float = 100.0, initial: float = 100.0) -> HealthCompo
 	var component := HealthComponent.new()
 	_expect(component.initialize(maximum, initial), "health component initializes")
 	root.add_child(component)
+	_expect(is_equal_approx(component.current_health, minf(initial, maximum)), "configured initial health survives tree entry")
 	return component
 
 
@@ -93,9 +94,9 @@ func _test_health_modifiers_and_overkill() -> void:
 func _test_healing_and_death() -> void:
 	var component := _make_health(10.0, 8.0)
 	var healed_events: Array[float] = []
-	var death_count := 0
+	var death_events: Array[bool] = []
 	component.healed.connect(func(amount: float) -> void: healed_events.append(amount))
-	component.died.connect(func() -> void: death_count += 1)
+	component.died.connect(func() -> void: death_events.append(true))
 
 	component.heal(5.0)
 	_expect(is_equal_approx(component.current_health, 10.0), "healing capped at maximum")
@@ -104,7 +105,7 @@ func _test_healing_and_death() -> void:
 	component.receive_damage(1.0, DamageTypes.PHYSICAL)
 	component.heal(5.0)
 	_expect(component.is_dead, "zero health enters terminal dead state")
-	_expect(death_count == 1, "death signal emitted once")
+	_expect(death_events.size() == 1, "death signal emitted once")
 	_expect(is_equal_approx(component.current_health, 0.0), "dead actor cannot be healed")
 	component.queue_free()
 
