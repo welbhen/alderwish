@@ -35,8 +35,8 @@ func _expect(condition: bool, message: String) -> void:
 		push_error("FAIL: " + message)
 
 
-func _make_settings() -> Node:
-	var settings: Node = GameSettingsScript.new()
+func _make_settings() -> Variant:
+	var settings: Variant = GameSettingsScript.new()
 	settings._config_file_path = TEST_CONFIG_PATH
 	root.add_child(settings)
 	return settings
