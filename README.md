@@ -26,11 +26,11 @@ The game is being developed with **Godot 4.7.2 Standard** and **GDScript**. Its 
 
 The initial movement prototype has been implemented, merged, and runtime-validated in Godot 4.7.2. It establishes the current technical baseline: a playable environment, camera-relative player movement, a fixed orthographic isometric camera, and mouse-directed aiming that is independent of movement. Runtime validation was reported by the project owner.
 
-The next planned milestone is **Phase 2 — Combat Foundation**, beginning with the health and damage contracts and their reusable implementation.
+The next planned milestone is **Phase 2 — Combat Foundation**. The gameplay rules and technical boundaries for the Health & Damage Foundation have now been approved and documented; implementation and automated tests remain pending.
 
 The following work remains planned:
 
-- Health, damage, and healing foundations.
+- Health, damage, modifiers, healing, and timed effects.
 - Weapon attack lifecycle and hit detection.
 - A first enemy combatant and a complete player-versus-enemy combat loop.
 - The first exploration area in the _Forgotten Forest_ vertical slice.
@@ -52,25 +52,25 @@ The ALDERWISH logo and visual identity are part of the project's design foundati
 
 The images below are **design concepts and visual references**. They are committed so the project has a shared visual reference point; they should not be treated as final, production-ready UI, icon, or title-screen assets without a separate approval and asset-preparation pass.
 
-| Asset                                                                                  | Purpose                                                                                  | Current status   |
-| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ---------------- |
-| [`alderwish-logo-concept.png`](assets/branding/alderwish-logo-concept.png)             | Primary logo artwork used at the top of this README                                      | Concept          |
-| [`brand-identity-board.png`](assets/branding/brand-identity-board.png)                 | Brand board: logo variations, palette, typography, visual elements, UI and HUD direction | Design reference |
-| [`game-icon-concept.png`](assets/branding/game-icon-concept.png)                       | App / launcher icon direction                                                            | Concept          |
-| [`title-screen-key-art-concept.png`](assets/branding/title-screen-key-art-concept.png) | Title-screen and promotional key-art direction                                           | Concept          |
+| Asset | Purpose | Current status |
+| --- | --- | --- |
+| [alderwish-logo-concept.png](assets/branding/alderwish-logo-concept.png) | Primary logo artwork used at the top of this README | Concept |
+| [brand-identity-board.png](assets/branding/brand-identity-board.png) | Brand board: logo variations, palette, typography, visual elements, UI and HUD direction | Design reference |
+| [game-icon-concept.png](assets/branding/game-icon-concept.png) | App / launcher icon direction | Concept |
+| [title-screen-key-art-concept.png](assets/branding/title-screen-key-art-concept.png) | Title-screen and promotional key-art direction | Concept |
 
-The approved working color palette is documented in [`docs/brand/ALDERWISH_BRAND_BOOK.md`](docs/brand/ALDERWISH_BRAND_BOOK.md). The brand book remains the source of truth for brand constraints and approved color values.
+The approved working color palette is documented in [docs/brand/ALDERWISH_BRAND_BOOK.md](docs/brand/ALDERWISH_BRAND_BOOK.md). The brand book remains the source of truth for brand constraints and approved color values.
 
 ## Technology
 
-| Area              | Technology              | Responsibility                                 |
-| ----------------- | ----------------------- | ---------------------------------------------- |
-| Game engine       | Godot 4.7.2 Standard    | Runtime, scenes, rendering, physics, and input |
-| Gameplay code     | GDScript                | Typed gameplay and application logic           |
-| 3D authoring      | Blender                 | Models, environments, and animation authoring  |
-| Asset interchange | GLB / glTF              | Importing 3D assets into Godot                 |
-| Version control   | Git + GitHub            | Source history and collaboration               |
-| Testing           | GUT + integration tests | Gameplay logic and scene-level validation      |
+| Area | Technology | Responsibility |
+| --- | --- | --- |
+| Game engine | Godot 4.7.2 Standard | Runtime, scenes, rendering, physics, and input |
+| Gameplay code | GDScript | Typed gameplay and application logic |
+| 3D authoring | Blender | Models, environments, and animation authoring |
+| Asset interchange | GLB / glTF | Importing 3D assets into Godot |
+| Version control | Git + GitHub | Source history and collaboration |
+| Testing | GUT + integration tests | Gameplay logic and scene-level validation |
 
 ## Getting Started
 
@@ -90,9 +90,10 @@ You can also open the repository folder directly from Godot's Project Manager.
 
 ## Documentation
 
-- [`docs/architecture/`](docs/architecture/) — technical decisions and architecture notes.
-- [`docs/brand/`](docs/brand/) — visual identity, brand constraints, and approved palette.
-- [`docs/game-design/`](docs/game-design/) — game vision, concepts, and prototype scope.
+- [docs/architecture/](docs/architecture/) — technical architecture and decisions.
+- [Health & Damage Foundation](docs/architecture/HEALTH_AND_DAMAGE_SPEC.md) — approved health, damage, modifier, healing, buff/debuff, and death rules.
+- [docs/brand/](docs/brand/) — visual identity, brand constraints, and approved palette.
+- [docs/game-design/](docs/game-design/) — game vision, concepts, and prototype scope.
 
 ## Repository Layout
 
