@@ -307,7 +307,7 @@ func _test_invalid_numeric_inputs_are_rejected() -> void:
 	)
 	invalid_effect.magnitude = NAN
 	_expect(not component.apply_effect(invalid_effect), "reject effect with NaN magnitude")
-	_expect(is_equal_approx(component.current_health, initial_health), "invalid numeric inputs do not mutate health")
+	_expect(is_equal_approx(component.current_health, initial_health - 1.0), "invalid numeric inputs do not mutate health beyond the valid DOT tick")
 	_expect(not component.is_dead, "invalid numeric inputs do not kill actor")
 	component.queue_free()
 
