@@ -21,6 +21,7 @@ func _run() -> void:
 	_test_health_modifiers_and_overkill()
 	_test_healing_and_death()
 	_test_effect_timing_and_refresh()
+	_test_hot_and_ten_second_duration()
 	_test_effect_validation_and_cleanup()
 
 	if _failures == 0:
@@ -136,6 +137,26 @@ func _test_effect_timing_and_refresh() -> void:
 	_expect(is_equal_approx(component.current_health, 45.5), "refreshed potency applies")
 	component.advance_time(2.0)
 	_expect(is_equal_approx(component.current_health, 41.9), "refreshed duration produces remaining ticks")
+	component.queue_free()
+
+
+func _test_hot_and_ten_second_duration() -> void:
+	var component := _make_health(100.0, 50.0)
+	var healed_events: Array[float] = []
+	component.healed.connect(func(amount: float) -> void: healed_events.append(amount))
+
+	var hot := _make_effect(
+		&"test_hot",
+		StatusEffectData.EffectBehavior.HEAL_OVER_TIME,
+		1.0,
+		10.0
+	)
+	_expect(component.apply_effect(hot), "apply valid HOT")
+	component.advance_time(9.0)
+	_expect(is_equal_approx(component.current_health, 59.0), "nine seconds produce nine HOT ticks")
+	component.advance_time(1.0)
+	_expect(is_equal_approx(component.current_health, 60.0), "ten-second effect produces exactly ten ticks")
+	_expect(healed_events.size() == 10, "ten-second HOT emits ten healing events")
 	component.queue_free()
 
 
