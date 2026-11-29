@@ -18,21 +18,22 @@ _Explore. Discover. Become._
 
 ALDERWISH is a single-player fantasy adventure action RPG built around exploration, discovery, character growth, and real-time combat in a welcoming, magical world.
 
-The game is being developed with **Godot 4.6** and **GDScript**. Its world is built in 3D and presented through a fixed orthographic isometric camera, creating a stylized 2.5D experience.
+The game is being developed with **Godot 4.7.2 Standard** and **GDScript**. Its world is built in 3D and presented through a fixed orthographic isometric camera, creating a stylized 2.5D experience.
 
 ## Project Status
 
-<sub>Early development — technical foundation.</sub>
+<sub>Early development — technical foundation validated.</sub>
 
-The current milestone is a small, playable isometric prototype that validates the project setup, camera, player movement, and mouse-directed aiming before expanding into combat and the _Forgotten Forest_ vertical slice.
+The initial movement prototype has been implemented, merged, and runtime-validated in Godot 4.7.2. It establishes the current technical baseline: a playable environment, camera-relative player movement, a fixed orthographic isometric camera, and mouse-directed aiming that is independent of movement. Runtime validation was reported by the project owner.
 
-Planned prototype foundations include:
+The next planned milestone is **Phase 2 — Combat Foundation**, beginning with the health and damage contracts and their reusable implementation.
 
-- A controllable player character with eight-direction camera-relative movement.
-- Mouse-directed aiming, independent of movement.
-- A fixed orthographic isometric camera.
-- The foundation for real-time action combat.
-- A first enemy encounter and a small exploration area in the _Forgotten Forest_ vertical slice.
+The following work remains planned:
+
+- Health, damage, and healing foundations.
+- Weapon attack lifecycle and hit detection.
+- A first enemy combatant and a complete player-versus-enemy combat loop.
+- The first exploration area in the _Forgotten Forest_ vertical slice.
 
 These are development goals, not a claim that the features are already implemented.
 
@@ -64,7 +65,7 @@ The approved working color palette is documented in [`docs/brand/ALDERWISH_BRAND
 
 | Area              | Technology              | Responsibility                                 |
 | ----------------- | ----------------------- | ---------------------------------------------- |
-| Game engine       | Godot 4.6               | Runtime, scenes, rendering, physics, and input |
+| Game engine       | Godot 4.7.2 Standard    | Runtime, scenes, rendering, physics, and input |
 | Gameplay code     | GDScript                | Typed gameplay and application logic           |
 | 3D authoring      | Blender                 | Models, environments, and animation authoring  |
 | Asset interchange | GLB / glTF              | Importing 3D assets into Godot                 |
@@ -75,7 +76,7 @@ The approved working color palette is documented in [`docs/brand/ALDERWISH_BRAND
 
 ### Prerequisites
 
-- Godot **4.6**.
+- Godot **4.7.2 Standard**.
 - Git.
 
 ### Open the Project
