@@ -48,3 +48,6 @@ jobs:
 
       - name: Run game settings tests
         run: godot --headless --path . --script res://tests/core/game_settings_test.gd
+
+      - name: Run enemy health bar tests
+        run: godot --headless --path . --script res://tests/ui/enemy_health_bar_test.gd
