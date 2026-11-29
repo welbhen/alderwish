@@ -24,6 +24,7 @@ var is_dead: bool = false
 
 var _damage_modifiers: Dictionary = {}
 var _active_effects: Dictionary = {}
+var _initialized: bool = false
 
 
 class ActiveEffect:
@@ -39,7 +40,7 @@ class ActiveEffect:
 
 
 func _ready() -> void:
-	if not initialize(maximum_health, starting_health):
+	if not _initialized and not initialize(maximum_health, starting_health):
 		push_error("HealthComponent could not initialize; check its exported health values.")
 
 
@@ -59,6 +60,7 @@ func initialize(maximum: float, initial: float) -> bool:
 	is_dead = is_zero_approx(current_health)
 	_damage_modifiers.clear()
 	_active_effects.clear()
+	_initialized = true
 	return true
 
 
@@ -162,10 +164,13 @@ func advance_time(delta: float) -> void:
 			and not is_dead
 		):
 			active_effect.elapsed_since_tick -= 1.0
-			_apply_effect_tick(active_effect.definition)
 			active_effect.ticks_remaining -= 1
+			_apply_effect_tick(active_effect.definition)
+			# A signal listener may remove or refresh this effect during the tick.
+			if _active_effects.get(effect_id) != active_effect:
+				break
 
-		if active_effect.ticks_remaining <= 0:
+		if _active_effects.get(effect_id) == active_effect and active_effect.ticks_remaining <= 0:
 			_active_effects.erase(effect_id)
 
 		if is_dead:
