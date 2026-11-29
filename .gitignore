@@ -1,0 +1,22 @@
+# Godot 4+
+.godot/
+.import/
+
+# Exported builds
+/export/
+/build/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Blender backups
+*.blend1
+*.blend2

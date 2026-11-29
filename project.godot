@@ -1,0 +1,25 @@
+; ALDERWISH — Godot 4.6 project
+; Technical foundation scaffold.
+
+config_version=5
+
+[application]
+
+config/name="ALDERWISH"
+config/description="A whimsical fantasy adventure action RPG."
+run/main_scene="res://scenes/main/main.tscn"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+environment/defaults/default_clear_color=Color(0.18, 0.25, 0.2, 1)

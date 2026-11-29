@@ -1,0 +1,31 @@
+name: Copyright Headers
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: copyright-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  copyright:
+    name: Validate source headers
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check copyright headers
+        run: node tools/copyright/check-headers.mjs
