@@ -6,9 +6,7 @@
 **Engine:** Godot 4.7.2 Standard / GDScript  
 **Target Platform:** Windows PC
 
-This document tracks implementation progress across the project's development phases.
-
-Tasks should only be marked complete after implementation and appropriate validation. Planned work must not be treated as completed work.
+This document tracks implementation progress across the project's development phases. Tasks should only be marked complete after implementation and appropriate validation.
 
 ---
 
@@ -21,12 +19,14 @@ Tasks should only be marked complete after implementation and appropriate valida
 - [x] Mouse-directed aiming implemented.
 - [x] Initial movement prototype validated in Godot 4.7.2 (runtime validation reported by the project owner).
 - [x] GDScript static typing issue in the aiming controller fixed.
+- [x] Health & Damage gameplay rules documented and approved.
+- [ ] Health & Damage technical foundation implemented and tested.
 - [ ] First combat prototype implemented.
 - [ ] First complete gameplay loop implemented.
 - [ ] First vertical slice completed.
 
 **Current milestone:** Phase 2 — Combat Foundation  
-**Next recommended task:** Health & Damage Foundation.
+**Next recommended task:** Implement the Health & Damage Foundation according to `docs/architecture/HEALTH_AND_DAMAGE_SPEC.md`.
 
 ---
 
@@ -54,16 +54,25 @@ Tasks should only be marked complete after implementation and appropriate valida
 
 **Goal:** Allow the player to fight an enemy.
 
-**Status:** Not yet implemented.
+**Status:** Health & Damage gameplay rules approved and documented; implementation pending.
 
 ## Health and Damage
 
-- [ ] Define the health and damage contracts.
+- [x] Define and approve health and damage gameplay rules.
+- [x] Document the Health & Damage technical specification.
+- [ ] Implement shared one-decimal rounding and damage calculations.
+- [ ] Define and validate extensible damage categories.
 - [ ] Implement reusable HealthComponent.
-- [ ] Implement damage reception.
-- [ ] Implement healing.
+- [ ] Implement direct damage reception and category modifiers.
+- [ ] Implement healing and maximum-health capping.
 - [ ] Implement health depletion and death notification.
-- [ ] Add automated health and damage tests.
+- [ ] Implement BUFF/DEBUFF effect lifecycle.
+- [ ] Implement healing-over-time and damage-over-time.
+- [ ] Implement effect replacement, potency refresh, and duration reset.
+- [ ] Add automated health, damage, modifier, and effect tests.
+- [ ] Integrate the component into a test actor and validate in Godot 4.7.2.
+
+Specification: [Health & Damage Foundation](docs/architecture/HEALTH_AND_DAMAGE_SPEC.md).
 
 ## Weapons
 
@@ -146,8 +155,6 @@ Tasks should only be marked complete after implementation and appropriate valida
 ---
 
 # Engineering Quality Checklist
-
-Apply these standards throughout development.
 
 ## Architecture
 
