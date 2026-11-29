@@ -1,7 +1,7 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene format=3 uid="uid://d1q4ig77amsb1"]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
-[ext_resource type="Script" path="res://scripts/world/isometric_camera_controller.gd" id="2_camera"]
+[ext_resource type="Script" uid="uid://etnvd7devd2p" path="res://scripts/world/isometric_camera_controller.gd" id="2_camera"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -16,30 +16,30 @@ size = Vector2(40, 40)
 [sub_resource type="BoxShape3D" id="BoxShape_ground"]
 size = Vector3(40, 0.2, 40)
 
-[node name="Main" type="Node3D"]
+[node name="Main" type="Node3D" unique_id=857587138]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1087157780]
 environment = SubResource("Environment_world")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-55, -30, 0)
-light_energy = 1.0
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=226021379]
+transform = Transform3D(0.8660254, 0.40957603, -0.28678823, 0, 0.57357645, 0.81915206, 0.5, -0.7094065, 0.49673176, 0, 0, 0)
 shadow_enabled = true
 
-[node name="Ground" type="StaticBody3D" parent="."]
+[node name="Ground" type="StaticBody3D" parent="." unique_id=1639004187]
 
-[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+[node name="Mesh" type="MeshInstance3D" parent="Ground" unique_id=369108965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00015091896, -0.006796837, 0)
 mesh = SubResource("PlaneMesh_ground")
 
-[node name="Collision" type="CollisionShape3D" parent="Ground"]
+[node name="Collision" type="CollisionShape3D" parent="Ground" unique_id=1509148028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
 shape = SubResource("BoxShape_ground")
-position = Vector3(0, -0.1, 0)
 
-[node name="Player" parent="." instance=ExtResource("1_player")]
+[node name="Player" parent="." unique_id=642169004 instance=ExtResource("1_player")]
 
-[node name="CameraRig" type="Node3D" parent="."]
+[node name="CameraRig" type="Node3D" parent="." unique_id=1575579328]
 script = ExtResource("2_camera")
 target_path = NodePath("../Player")
 
-[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=1178404682]
 current = true
