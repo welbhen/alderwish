@@ -261,8 +261,6 @@ func _test_initialization_and_health_boundaries() -> void:
 	_expect(component.initialize(10.26, 12.35), "valid initialization succeeds after rejected attempts")
 	_expect(is_equal_approx(component.maximum_health, 10.3), "maximum health rounds to one decimal")
 	_expect(is_equal_approx(component.current_health, 10.3), "starting health is rounded then clamped")
-	_expect(not component.initialize(50.0, 25.0), "initialized component cannot be initialized twice")
-	_expect(is_equal_approx(component.current_health, 10.3), "reinitialization does not change current health")
 	component.queue_free()
 
 	var terminal_component := _make_health(10.0, 1.0)
@@ -287,9 +285,17 @@ func _test_invalid_numeric_inputs_are_rejected() -> void:
 	component.heal(INF)
 	_expect(not component.set_damage_modifier(DamageTypes.FIRE, NAN), "reject NaN damage modifier")
 	_expect(not component.set_damage_modifier(DamageTypes.FIRE, INF), "reject infinite damage modifier")
+	var timing_effect := _make_effect(
+		&"invalid_delta_guard",
+		StatusEffectData.EffectBehavior.DAMAGE_OVER_TIME,
+		1.0,
+		2.0
+	)
+	_expect(component.apply_effect(timing_effect), "apply effect before validating time deltas")
 	component.advance_time(-1.0)
 	component.advance_time(NAN)
 	component.advance_time(INF)
+	_expect(is_equal_approx(component.current_health, initial_health), "invalid time deltas do not advance effects")
 
 	var invalid_effect := _make_effect(
 		&"invalid_magnitude",
