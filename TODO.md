@@ -25,13 +25,13 @@ This document tracks implementation progress across the project's development ph
 - [x] Initial gameplay HUD prototype implemented and visually reviewed in Godot.
 - [x] Persistent GameSettings service implemented with automated tests.
 - [x] Migrate the creature health-bar preference to the designer-approved enemy health-bar preference.
-- [ ] Implement reusable regular enemy health-bar UI component.
+- [x] Implement reusable regular enemy health-bar UI component (runtime rendering validation pending).
 - [ ] First combat prototype implemented.
 - [ ] First complete gameplay loop implemented.
 - [ ] First vertical slice completed.
 
 **Current milestone:** Phase 2 — Combat Foundation  
-**Next recommended task:** Implement the reusable enemy health-bar component after the remaining presentation visibility behavior is approved.
+**Next recommended task:** Integrate the reusable enemy health bar into the first enemy scene when that scene is implemented; validate world-space rendering in Godot.
 
 ---
 
