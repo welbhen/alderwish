@@ -1,0 +1,29 @@
+/*
+ * Copyright 2026 Welberth Marques
+ * github.com/welbhen/alderwish
+ * SPDX-License-Identifier: LicenseRef-Alderwish-Proprietary
+ */
+
+/**
+ * Copyright 2026 Welberth Marques
+ * github.com/welbhen/alderwish
+ * SPDX-License-Identifier: LicenseRef-Alderwish-Proprietary
+ */
+
+import { existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { isEligibleFile } from "./header.mjs";
+
+function getProjectFiles() {
+    const output = execFileSync(
+        "git",
+        ["ls-files", "--cached", "--others", "--exclude-standard", "-z"],
+        { encoding: "utf8" },
+    );
+
+    return output.split("\0").filter(Boolean);
+}
+
+export const projectFiles = getProjectFiles().filter(
+    (filePath) => existsSync(filePath) && isEligibleFile(filePath),
+);
