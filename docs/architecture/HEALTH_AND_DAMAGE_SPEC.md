@@ -107,7 +107,7 @@ The calculated damage is a temporary per-hit/per-tick value. It is applied to cu
 
 Clamp health at zero when damage exceeds remaining health. Never interpret negative damage as healing. Final damage cannot be negative because modifiers below -100% are rejected and damage inputs must be valid.
 
-The implementation must document the distinction between calculated damage and actual health delta for overkill. Health is clamped to zero; signal payload semantics must be explicit and tested.
+The `damage_received` signal reports calculated final damage after category modifiers and before health clamping. For overkill, an actor with 5.0 health receiving 10.0 calculated damage emits 10.0 while health is clamped to 0.0. This is not a cumulative statistic; it describes the current damage operation.
 
 ## 5. Healing
 
@@ -157,7 +157,7 @@ Each HOT tick requests healing through the normal healing rules. Healing remains
 
 Use a deterministic, testable timing approach. The implementation may use a centralized update/tick mechanism rather than one independent Timer Node per effect, provided it preserves the exact one-second cadence, first-tick delay, refresh behavior, and immediate cleanup on death. Avoid timing logic that makes tests depend on uncontrolled wall-clock delays.
 
-Effect duration representation and fractional-duration behavior must be documented when the implementation contract is finalized; the approved examples establish whole-second durations and one tick per second.
+Damage-over-time and healing-over-time durations must be positive whole numbers of seconds. Fractional durations (for example, 2.5 seconds) are invalid and must be rejected. An N-second effect produces exactly N ticks, with the first tick one second after application or reapplication.
 
 ## 7. Proposed technical responsibilities
 
@@ -228,7 +228,7 @@ Add automated tests before connecting the component to weapons or enemy behavior
 - Independent modifiers for different categories.
 - Rejection of modifiers below -100%.
 - Extensible/unknown category validation.
-- Health clamping at zero for overkill.
+- Health clamping at zero for overkill; `damage_received` reports calculated damage before the clamp.
 - Healing normalization and maximum-health cap.
 - No damage or healing state changes after death.
 - Death notification exactly once.
@@ -239,7 +239,7 @@ Add automated tests before connecting the component to weapons or enemy behavior
 - Duplicate effect ID does not create a second active instance.
 - Reapplication replaces potency and resets duration.
 - Reapplication restarts the one-second tick schedule.
-- First tick occurs after one second.
+- First tick occurs after one second; fractional durations are rejected.
 - Ten-second effect produces ten ticks.
 - DOT uses the same damage modifier pipeline as direct damage.
 - HOT uses normal healing and maximum-health cap.

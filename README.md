@@ -70,7 +70,7 @@ The approved working color palette is documented in [docs/brand/ALDERWISH_BRAND_
 | 3D authoring | Blender | Models, environments, and animation authoring |
 | Asset interchange | GLB / glTF | Importing 3D assets into Godot |
 | Version control | Git + GitHub | Source history and collaboration |
-| Testing | GUT + integration tests | Gameplay logic and scene-level validation |
+| Testing | Headless Godot SceneTree test runners + integration tests | Gameplay logic and scene-level validation |
 
 ## Getting Started
 
@@ -85,6 +85,16 @@ The approved working color palette is documented in [docs/brand/ALDERWISH_BRAND_
 2. Open Godot's Project Manager.
 3. Select **Import** and choose the repository's `project.godot` file.
 4. Open the project and press **F5** to run the configured main scene.
+
+### Run the Health Foundation Tests
+
+From the repository root, run the headless test runner with Godot 4.7.2:
+
+```sh
+godot --headless --path . --script res://tests/combat/health_component_test.gd
+```
+
+The runner exits with status `0` when all assertions pass and `1` when any assertion fails.
 
 You can also open the repository folder directly from Godot's Project Manager.
 
