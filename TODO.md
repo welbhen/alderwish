@@ -25,8 +25,8 @@ This document tracks implementation progress across the project's development ph
 - [x] Initial gameplay HUD prototype implemented and visually reviewed in Godot.
 - [x] Persistent GameSettings service implemented with automated tests.
 - [x] Migrate the creature health-bar preference to the designer-approved enemy health-bar preference.
-- [x] Implement reusable regular enemy health-bar UI component (runtime rendering validation pending).
-- [x] Implement reusable screen-space boss health-bar UI component (runtime rendering validation pending).
+- [x] Implement reusable regular enemy health-bar UI component with configurable display names (runtime rendering validation pending).
+- [x] Implement reusable screen-space boss health-bar UI component with configurable display names (runtime rendering validation pending).
 - [x] Add temporary regular-enemy and boss dummy scenes for combat UI testing.
 - [x] Add temporary keyboard controls for damaging/healing the dummy actors.
 - [ ] First combat prototype implemented.
@@ -82,7 +82,7 @@ This document tracks implementation progress across the project's development ph
 
 Specification: [Health & Damage Foundation](docs/architecture/HEALTH_AND_DAMAGE_SPEC.md).
 
-## Enemy Health UI\n\n- [x] Implement regular enemy health-bar presentation (runtime rendering validation pending).\n- [x] Implement boss health-bar presentation and encounter lifecycle binding (runtime rendering validation pending).\n- [x] Add automated boss health-bar lifecycle and health-ratio tests.\n\nSpecifications: [Regular Enemy Health Bar](docs/architecture/ENEMY_HEALTH_BAR_SPEC.md), [Boss Health Bar](docs/architecture/BOSS_HEALTH_BAR_SPEC.md).\n\n## Weapons
+## Enemy Health UI\n\n- [x] Implement regular enemy health-bar presentation (runtime rendering validation pending).\n- [x] Implement boss health-bar presentation and encounter lifecycle binding (runtime rendering validation pending).\n- [x] Add automated boss health-bar lifecycle, name presentation, and health-ratio tests.\n- [x] Align the portrait/resource group and hotbar to a shared bottom baseline (automated layout validation added).\n\nSpecifications: [Regular Enemy Health Bar](docs/architecture/ENEMY_HEALTH_BAR_SPEC.md), [Boss Health Bar](docs/architecture/BOSS_HEALTH_BAR_SPEC.md).\n\n## Weapons
 
 - [ ] Implement WeaponData resources.
 - [ ] Implement WeaponController.
