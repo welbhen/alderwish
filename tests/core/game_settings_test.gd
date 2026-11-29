@@ -18,6 +18,7 @@ func _initialize() -> void:
 func _run() -> void:
 	_remove_test_config()
 	_test_default_and_persistence()
+	_test_legacy_preference_migration()
 	_test_invalid_stored_value_uses_default()
 	_remove_test_config()
 
@@ -45,31 +46,31 @@ func _make_settings() -> Variant:
 func _test_default_and_persistence() -> void:
 	var settings: Variant = _make_settings()
 	_expect(
-		not settings.show_creature_health_bars,
-		"creature health bars default to disabled"
+		settings.show_enemy_health_bars,
+		"enemy health bars default to enabled"
 	)
 
 	var changed_events: Array[bool] = []
-	settings.creature_health_bar_visibility_changed.connect(
+	settings.enemy_health_bar_visibility_changed.connect(
 		func(enabled: bool) -> void:
 			changed_events.append(enabled)
 	)
 
 	_expect(
-		settings.set_show_creature_health_bars(true),
+		settings.set_show_enemy_health_bars(false),
 		"valid preference change persists"
 	)
 	_expect(
-		settings.show_creature_health_bars,
+		not settings.show_enemy_health_bars,
 		"preference getter returns updated value"
 	)
 	_expect(
-		changed_events.size() == 1 and changed_events[0],
+		changed_events.size() == 1 and not changed_events[0],
 		"preference change emits one typed signal"
 	)
 
 	_expect(
-		settings.set_show_creature_health_bars(true),
+		settings.set_show_enemy_health_bars(false),
 		"setting the current value succeeds"
 	)
 	_expect(
@@ -80,15 +81,49 @@ func _test_default_and_persistence() -> void:
 
 	var reloaded_settings: Variant = _make_settings()
 	_expect(
-		reloaded_settings.show_creature_health_bars,
+		not reloaded_settings.show_enemy_health_bars,
 		"preference is restored from disk on startup"
 	)
 	reloaded_settings.free()
 
 
+func _test_legacy_preference_migration() -> void:
+	var config := ConfigFile.new()
+	config.set_value("ui", "show_creature_health_bars", false)
+	_expect(
+		config.save(TEST_CONFIG_PATH) == OK,
+		"test can write a legacy preference fixture"
+	)
+
+	var settings: Variant = _make_settings()
+	_expect(
+		not settings.show_enemy_health_bars,
+		"legacy preference value is preserved during migration"
+	)
+	settings.free()
+
+	var migrated_config := ConfigFile.new()
+	_expect(
+		migrated_config.load(TEST_CONFIG_PATH) == OK,
+		"migrated settings file can be loaded"
+	)
+	_expect(
+		migrated_config.has_section_key("ui", "show_enemy_health_bars"),
+		"migration writes the new preference key"
+	)
+	_expect(
+		not migrated_config.get_value("ui", "show_enemy_health_bars", true),
+		"migration preserves the legacy boolean value"
+	)
+	_expect(
+		not migrated_config.has_section_key("ui", "show_creature_health_bars"),
+		"migration removes the legacy preference key"
+	)
+
+
 func _test_invalid_stored_value_uses_default() -> void:
 	var config := ConfigFile.new()
-	config.set_value("ui", "show_creature_health_bars", "true")
+	config.set_value("ui", "show_enemy_health_bars", "true")
 	_expect(
 		config.save(TEST_CONFIG_PATH) == OK,
 		"test can write an invalid preference fixture"
@@ -96,8 +131,8 @@ func _test_invalid_stored_value_uses_default() -> void:
 
 	var settings: Variant = _make_settings()
 	_expect(
-		not settings.show_creature_health_bars,
-		"invalid stored type falls back to the safe default"
+		settings.show_enemy_health_bars,
+		"invalid stored type falls back to the enabled default"
 	)
 	settings.free()
 
