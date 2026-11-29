@@ -28,6 +28,7 @@ func _run() -> void:
 	_test_damage_visibility_lifecycle()
 	_test_setting_visibility_and_reenable()
 	_test_health_component_rebinding()
+	_test_display_name_updates()
 
 	if _failures == 0:
 		print("Enemy health bar tests passed.")
@@ -118,4 +119,21 @@ func _test_health_component_rebinding() -> void:
 	bar.queue_free()
 	first_health.queue_free()
 	second_health.queue_free()
+	settings.queue_free()
+
+
+func _test_display_name_updates() -> void:
+	var settings := TestSettings.new()
+	root.add_child(settings)
+	var health := _make_health()
+	var bar := _make_bar(health, settings)
+	bar.bind_enemy(health, "Forest Guardian")
+	_expect(bar._name_label.text == "Forest Guardian", "regular enemy bar displays the bound actor name")
+	_expect(bar._name_label.visible, "non-empty enemy name label is visible")
+	bar.set_display_name("Ancient Stag")
+	_expect(bar._name_label.text == "Ancient Stag", "name changes update the existing label")
+	bar.set_display_name("")
+	_expect(not bar._name_label.visible, "empty names hide the label without allocating another control")
+	bar.queue_free()
+	health.queue_free()
 	settings.queue_free()
