@@ -27,3 +27,4 @@ position = Vector3(0, 1.8, 0)
 
 [node name="EnemyHealthBar" parent="HeadAnchor" instance=ExtResource("2_health_bar")]
 health_component_path = NodePath("../../HealthComponent")
+display_name = "Dummy Enemy"
