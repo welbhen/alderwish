@@ -23,6 +23,7 @@ This document tracks implementation progress across the project's development ph
 - [x] Health & Damage foundation implemented, automated tests added, and CI validated.
 - [x] Player HealthComponent integrated with the gameplay HUD health display.
 - [x] Initial gameplay HUD prototype implemented and visually reviewed in Godot.
+- [ ] Implement and validate the persistent GameSettings service and its automated tests (implementation prepared; Godot validation pending).
 - [ ] First combat prototype implemented.
 - [ ] First complete gameplay loop implemented.
 - [ ] First vertical slice completed.
@@ -75,6 +76,13 @@ This document tracks implementation progress across the project's development ph
 - [x] Integrate the component into the player and validate automated behavior through CI.
 
 Specification: [Health & Damage Foundation](docs/architecture/HEALTH_AND_DAMAGE_SPEC.md).
+
+## Persistent Game Settings
+
+- [ ] Validate the GameSettings autoload and ConfigFile persistence in Godot 4.7.2.
+- [ ] Run automated tests for defaults, persistence, reload, change notifications, and invalid stored values.
+
+Specification: [Game Settings Foundation](docs/architecture/GAME_SETTINGS_SPEC.md).
 
 ## Weapons
 
