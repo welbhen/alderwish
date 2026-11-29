@@ -54,3 +54,6 @@ jobs:
 
       - name: Run boss health bar tests
         run: godot --headless --path . --script res://tests/ui/boss_health_bar_test.gd
+
+      - name: Run player HUD layout tests
+        run: godot --headless --path . --script res://tests/ui/player_hud_layout_test.gd
