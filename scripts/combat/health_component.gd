@@ -46,9 +46,8 @@ func _ready() -> void:
 
 ## Explicit initialization also makes the component straightforward to test in isolation.
 func initialize(maximum: float, initial: float) -> bool:
-	# Initialization is a one-time lifecycle transition. In particular, a dead
-	# component must never be revived by resetting its health values.
-	if _initialized:
+	# Death is terminal: initialization must never restore a dead component.
+	if is_dead:
 		return false
 	if not is_finite(maximum) or maximum <= 0.0:
 		return false
