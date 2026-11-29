@@ -25,3 +25,11 @@ values because no authoritative per-element measurements were supplied.
 Run the project with Godot 4.7.2 Standard and inspect the main scene at the
 1920 x 1080 baseline and a smaller window size. The HUD uses viewport anchors
 and container sizing; final visual tuning remains subject to runtime review.
+
+## Regular enemy health bar
+
+- `EnemyHealthBar` is a reusable world-space scene at `scenes/ui/enemy_health_bar.tscn`.
+- It renders a 112 × 10 pixel UI surface through a SubViewport onto an upright camera-facing Sprite3D.
+- It binds to an actor's HealthComponent and GameSettings; it does not own gameplay health.
+- It remains hidden until damage, then stays visible until death while the preference is enabled.
+- See `docs/architecture/ENEMY_HEALTH_BAR_SPEC.md` for the approved presentation and lifecycle contract.
