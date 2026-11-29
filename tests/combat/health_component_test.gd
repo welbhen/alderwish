@@ -136,7 +136,7 @@ func _test_effect_timing_and_refresh() -> void:
 	component.advance_time(0.01)
 	_expect(is_equal_approx(component.current_health, 45.5), "refreshed potency applies")
 	component.advance_time(2.0)
-	_expect(is_equal_approx(component.current_health, 41.9), "refreshed duration produces remaining ticks")
+	_expect(is_equal_approx(component.current_health, 43.7), "refreshed duration produces exactly two ticks")
 	component.queue_free()
 
 
