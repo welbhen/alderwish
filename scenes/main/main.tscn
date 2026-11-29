@@ -1,7 +1,8 @@
-[gd_scene format=3 uid="uid://d1q4ig77amsb1"]
+[gd_scene load_steps=7 format=3 uid="uid://d1q4ig77amsb1"]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
 [ext_resource type="Script" uid="uid://etnvd7devd2p" path="res://scripts/world/isometric_camera_controller.gd" id="2_camera"]
+[ext_resource type="PackedScene" path="res://scenes/ui/player_hud.tscn" id="3_hud"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -43,3 +44,7 @@ target_path = NodePath("../Player")
 
 [node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=1178404682]
 current = true
+
+[node name="HUDLayer" type="CanvasLayer" parent="."]
+
+[node name="PlayerHUD" parent="HUDLayer" instance=ExtResource("3_hud")]

@@ -20,13 +20,15 @@ This document tracks implementation progress across the project's development ph
 - [x] Initial movement prototype validated in Godot 4.7.2 (runtime validation reported by the project owner).
 - [x] GDScript static typing issue in the aiming controller fixed.
 - [x] Health & Damage gameplay rules documented and approved.
-- [ ] Health & Damage technical foundation implemented and tested.
+- [x] Health & Damage foundation implemented, automated tests added, and CI validated.
+- [x] Player HealthComponent integrated with the gameplay HUD health display.
+- [x] Initial gameplay HUD prototype implemented and visually reviewed in Godot.
 - [ ] First combat prototype implemented.
 - [ ] First complete gameplay loop implemented.
 - [ ] First vertical slice completed.
 
 **Current milestone:** Phase 2 — Combat Foundation  
-**Next recommended task:** Implement the Health & Damage Foundation according to `docs/architecture/HEALTH_AND_DAMAGE_SPEC.md`.
+**Next recommended task:** Implement the weapon and hit-detection foundations, then connect them to the existing HealthComponent.
 
 ---
 
@@ -54,23 +56,23 @@ This document tracks implementation progress across the project's development ph
 
 **Goal:** Allow the player to fight an enemy.
 
-**Status:** Health & Damage gameplay rules approved and documented; implementation pending.
+**Status:** Health & Damage foundation implemented and tested; weapon, hit detection, and enemy combat integration remain pending.
 
 ## Health and Damage
 
 - [x] Define and approve health and damage gameplay rules.
 - [x] Document the Health & Damage technical specification.
-- [ ] Implement shared one-decimal rounding and damage calculations.
-- [ ] Define and validate extensible damage categories.
-- [ ] Implement reusable HealthComponent.
-- [ ] Implement direct damage reception and category modifiers.
-- [ ] Implement healing and maximum-health capping.
-- [ ] Implement health depletion and death notification.
-- [ ] Implement BUFF/DEBUFF effect lifecycle.
-- [ ] Implement healing-over-time and damage-over-time.
-- [ ] Implement effect replacement, potency refresh, and duration reset.
-- [ ] Add automated health, damage, modifier, and effect tests.
-- [ ] Integrate the component into a test actor and validate in Godot 4.7.2.
+- [x] Implement shared one-decimal rounding and damage calculations.
+- [x] Define and validate extensible damage categories.
+- [x] Implement reusable HealthComponent.
+- [x] Implement direct damage reception and category modifiers.
+- [x] Implement healing and maximum-health capping.
+- [x] Implement health depletion and death notification.
+- [x] Implement BUFF/DEBUFF effect lifecycle.
+- [x] Implement healing-over-time and damage-over-time.
+- [x] Implement effect replacement, potency refresh, and duration reset.
+- [x] Add automated health, damage, modifier, and effect tests.
+- [x] Integrate the component into the player and validate automated behavior through CI.
 
 Specification: [Health & Damage Foundation](docs/architecture/HEALTH_AND_DAMAGE_SPEC.md).
 
@@ -129,8 +131,12 @@ Specification: [Health & Damage Foundation](docs/architecture/HEALTH_AND_DAMAGE_
 - [ ] Implement initial NPC.
 - [ ] Implement quest foundation.
 - [ ] Implement save/load system.
-- [ ] Implement basic HUD.
+- [x] Implement initial gameplay HUD prototype.
+- [ ] Connect HUD resource bars to their gameplay systems (health is connected; mana and energy remain presentation placeholders).
+- [ ] Connect hotbar slots to skill and action-item systems.
 - [ ] Validate the initial gameplay loop.
+
+**HUD prototype scope:** Square hero portrait placeholder with overlapping level badge; health, mana, and energy bars; five skill slots and two action-item slots. Mana/energy values and hotbar contents are still placeholders. The layout has been visually reviewed by the project owner; final production assets and gameplay bindings remain pending.
 
 **Deliverable:** First complete gameplay loop.
 
@@ -190,7 +196,7 @@ Specification: [Health & Damage Foundation](docs/architecture/HEALTH_AND_DAMAGE_
 - [ ] Keep documentation synchronized with implementation.
 - [ ] Review Git diffs before committing.
 - [ ] Use meaningful commit messages.
-- [ ] Investigate and establish a reliable write-capable GitHub workflow for repository changes and pull request creation.
+- [x] Establish a reliable write-capable GitHub workflow for repository changes and pull request creation.
 
 ---
 
