@@ -1,4 +1,4 @@
-# Copyright 2026 Welbherth Marques
+# Copyright 2026 Welberth Marques
 # github.com/welbhen/alderwish
 # SPDX-License-Identifier: LicenseRef-Alderwish-Proprietary
 
@@ -51,6 +51,7 @@ func initialize(maximum: float, initial: float) -> bool:
 		return false
 
 	maximum_health = CombatMath.round_to_tenth(maximum)
+	starting_health = initial
 	if maximum_health <= 0.0:
 		return false
 
