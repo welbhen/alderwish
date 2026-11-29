@@ -43,7 +43,7 @@ func _make_settings() -> Variant:
 
 
 func _test_default_and_persistence() -> void:
-	var settings := _make_settings()
+	var settings: Variant = _make_settings()
 	_expect(
 		not settings.show_creature_health_bars,
 		"creature health bars default to disabled"
@@ -78,7 +78,7 @@ func _test_default_and_persistence() -> void:
 	)
 	settings.free()
 
-	var reloaded_settings := _make_settings()
+	var reloaded_settings: Variant = _make_settings()
 	_expect(
 		reloaded_settings.show_creature_health_bars,
 		"preference is restored from disk on startup"
@@ -94,7 +94,7 @@ func _test_invalid_stored_value_uses_default() -> void:
 		"test can write an invalid preference fixture"
 	)
 
-	var settings := _make_settings()
+	var settings: Variant = _make_settings()
 	_expect(
 		not settings.show_creature_health_bars,
 		"invalid stored type falls back to the safe default"
