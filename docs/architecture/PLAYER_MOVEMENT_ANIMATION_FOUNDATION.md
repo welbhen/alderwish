@@ -1,6 +1,6 @@
 # Player Movement, Camera Rotation & Animation Foundation
 
-**Status:** Implementation proposal delivered for review; automated CI and in-engine runtime validation pending.
+**Status:** Implemented in PR #15; automated CI and in-engine runtime validation pending.
 
 ## Scope
 
