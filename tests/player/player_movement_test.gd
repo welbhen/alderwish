@@ -23,7 +23,7 @@ func _run() -> void:
 	_expect(is_equal_approx(diagonal.length(), 1.0), "diagonal movement is normalized")
 	var rotated_basis := Basis(Vector3.UP, PI / 2.0)
 	var rotated_forward := PlayerController._calculate_camera_relative_direction(Vector2(0.0, -1.0), rotated_basis)
-	_expect(rotated_forward.is_equal_approx(Vector3.RIGHT), "forward follows horizontal camera rotation")
+	_expect(rotated_forward.is_equal_approx(Vector3.LEFT), "forward follows horizontal camera rotation")
 
 	if _failures == 0:
 		print("Player movement tests passed.")
