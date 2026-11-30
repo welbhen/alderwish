@@ -58,6 +58,9 @@ jobs:
       - name: Run player HUD layout tests
         run: godot --headless --path . --script res://tests/ui/player_hud_layout_test.gd
 
+      - name: Run pointer interaction tests
+        run: godot --headless --path . --script res://tests/player/pointer_interaction_test.gd
+
       - name: Run player movement tests
         run: godot --headless --path . --script res://tests/player/player_movement_test.gd
 
