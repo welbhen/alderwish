@@ -22,10 +22,10 @@ func _run() -> void:
 	rig.name = "CameraRig"
 	rig.set_script(CameraController)
 	rig.set("target_path", NodePath("../Player"))
-	scene_root.add_child(rig)
 	var camera := Camera3D.new()
 	camera.name = "Camera3D"
 	rig.add_child(camera)
+	scene_root.add_child(rig)
 	await process_frame
 
 	_expect(camera.projection == Camera3D.PROJECTION_ORTHOGONAL, "camera remains orthographic")
