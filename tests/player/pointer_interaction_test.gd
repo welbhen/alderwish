@@ -56,11 +56,11 @@ func _test_action_dispatch_contract() -> void:
 
 	target.set_action_state(true, false)
 	controller._request_primary_action()
-	_assert(attacks.size() == 1, "out-of-range target does not dispatch attack")
+	_assert(attacks.size() == 2, "out-of-range target request is delegated for authoritative validation")
 
 	target.set_action_state(false, true)
 	controller._request_primary_action()
-	_assert(attacks.size() == 1, "unavailable target does not dispatch attack")
+	_assert(attacks.size() == 2, "unavailable target does not dispatch attack")
 	controller.queue_free()
 
 
