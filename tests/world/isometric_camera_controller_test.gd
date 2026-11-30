@@ -18,7 +18,7 @@ func _run() -> void:
 	var target := Node3D.new()
 	target.name = "Player"
 	scene_root.add_child(target)
-	var rig := Node3D.new()
+	var rig = Node3D.new()
 	rig.name = "CameraRig"
 	rig.set_script(CameraController)
 	rig.set("target_path", NodePath("../Player"))
