@@ -49,6 +49,13 @@ func _process(_delta: float) -> void:
 	queue_redraw()
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	elif what == NOTIFICATION_WM_WINDOW_FOCUS_IN:
+		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+
+
 func set_pointer_state(state: PointerState) -> void:
 	if pointer_state == state:
 		return
