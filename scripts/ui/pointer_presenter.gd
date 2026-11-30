@@ -72,5 +72,10 @@ func _draw() -> void:
 		)
 	var texture := _textures.get(pointer_state) as Texture2D
 	if texture != null:
-		# Artwork hotspot is its top-left arrow tip.
-		draw_texture_rect(texture, Rect2(get_local_mouse_position(), pointer_size), false)
+		# Fit within the prototype bounds without distorting the source artwork.
+		var source_size := texture.get_size()
+		if source_size.x > 0.0 and source_size.y > 0.0:
+			var scale_factor := minf(pointer_size.x / source_size.x, pointer_size.y / source_size.y)
+			var draw_size := source_size * scale_factor
+			# Artwork hotspot is its top-left arrow tip.
+			draw_texture_rect(texture, Rect2(get_local_mouse_position(), draw_size), false)
