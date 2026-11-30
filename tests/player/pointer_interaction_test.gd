@@ -6,6 +6,7 @@ extends SceneTree
 
 const PointerTargetScript = preload("res://scripts/player/pointer_target.gd")
 const InteractionControllerScript = preload("res://scripts/player/player_interaction_controller.gd")
+const ResolverScript = preload("res://scripts/player/pointer_target_resolver.gd")
 
 var _failures: Array[String] = []
 
