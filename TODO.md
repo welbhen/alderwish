@@ -33,8 +33,8 @@ This document tracks implementation progress across the project's development ph
 - [ ] First complete gameplay loop implemented.
 - [ ] First vertical slice completed.
 
-**Current milestone:** Phase 2 — Combat Foundation  
-**Next recommended task:** Run the main scene in Godot and validate regular and boss health-bar rendering at the approved reference resolution and alternate supported resolutions.
+**Current milestone:** Phase 0 — Pointer & Interaction Foundation  
+**Next recommended task:** Install the six approved cursor PNGs, run the Phase 0 tests, and validate target resolution and cursor presentation in Godot.
 
 ## Player Movement, Camera Rotation & Animation Foundation
 
@@ -46,6 +46,34 @@ This document tracks implementation progress across the project's development ph
 - [ ] Integrate AnimationPlayer/AnimationTree after production animation assets and design requirements are available.
 
 Specification: [Player Movement, Camera Rotation & Animation Foundation](docs/architecture/PLAYER_MOVEMENT_ANIMATION_FOUNDATION.md).
+
+---
+
+# Phase 0 — Pointer & Interaction Foundation
+
+**Goal:** Establish the approved keyboard/mouse interaction foundation before Phase 1.
+
+**Status:** Initial implementation submitted in PR; PNG assets and in-engine validation remain pending.
+
+- [x] Consolidate approved point-and-click controls from the v2.0 design handoff.
+- [x] Add skill slots 1–5, item slots R/T, inventory TAB/I, pause ESC/P input actions.
+- [x] Add typed pointer target categories for enemies, interactables, NPCs, and items.
+- [x] Add mouse-to-world target resolver using the active camera and configurable physics collision mask.
+- [x] Add primary-action request dispatch for enemy attacks and non-enemy interactions.
+- [x] Keep target resolution and pointer presentation separate from gameplay execution.
+- [x] Add Godot-rendered contextual pointer presenter and separate combat-reticle presentation API.
+- [x] Add target markers to the temporary regular and boss test actors.
+- [x] Add initial automated target/action-dispatch tests.
+- [ ] Add the six approved PNG files to `assets/ui/cursor/` (manual asset commit by project owner).
+- [ ] Add authoritative range/availability providers from combat and interaction systems.
+- [ ] Define overlap priority and occlusion behavior after a focused prototype/design decision.
+- [ ] Connect combat lifecycle to `PointerPresenter.set_attack_active()` so the reticle appears during active attacks.
+- [ ] Integrate skill, item-use, inventory, and pause requests with their owning gameplay/UI systems.
+- [ ] Run automated tests and validate the main scene in Godot 4.7.2.
+
+**Deliverable:** A functional, replaceable pointer and input-request foundation. It does not implement weapon attacks, object behavior, inventory, pause UI, skill execution, or item consumption.
+
+Specification: [Pointer & Interaction Foundation](docs/architecture/POINTER_INTERACTION_FOUNDATION.md).
 
 ---
 
@@ -231,5 +259,5 @@ Specification: [Health & Damage Foundation](docs/architecture/HEALTH_AND_DAMAGE_
 
 ---
 
-**Last update:** 2026-11-29  
+**Last update:** 2026-11-30  
 **Project status:** Active Development

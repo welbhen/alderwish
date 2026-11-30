@@ -1,9 +1,11 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_controller"]
 [ext_resource type="Script" path="res://scripts/player/player_aim_controller.gd" id="2_aim"]
 [ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="3_health"]
 [ext_resource type="Script" path="res://scripts/player/player_animation_controller.gd" id="4_animation"]
+[ext_resource type="Script" path="res://scripts/player/pointer_target_resolver.gd" id="5_resolver"]
+[ext_resource type="Script" path="res://scripts/player/player_interaction_controller.gd" id="6_interaction"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
 radius = 0.35
@@ -21,6 +23,12 @@ script = ExtResource("3_health")
 
 [node name="PlayerAnimationController" type="Node" parent="."]
 script = ExtResource("4_animation")
+
+[node name="PointerTargetResolver" type="Node" parent="."]
+script = ExtResource("5_resolver")
+
+[node name="PlayerInteractionController" type="Node" parent="."]
+script = ExtResource("6_interaction")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("CapsuleShape_player")
