@@ -19,7 +19,7 @@ func _run() -> void:
 	var visual_root := Node3D.new()
 	visual_root.name = "VisualRoot"
 	player.add_child(visual_root)
-	var controller := Node.new()
+	var controller = Node.new()
 	controller.name = "PlayerAnimationController"
 	controller.set_script(AnimationController)
 	player.add_child(controller)
