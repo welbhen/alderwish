@@ -24,12 +24,16 @@ var pointer_state: PointerState = PointerState.DEFAULT
 var attack_active: bool = false
 var _textures: Dictionary = {}
 var _reticle: Texture2D
+@export var interaction_controller_path: NodePath = NodePath("../Player/PlayerInteractionController")
 
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	var controller := get_node_or_null(interaction_controller_path) as PlayerInteractionController
+	if controller != null:
+		controller.pointer_context_changed.connect(set_pointer_state)
 	for state in TEXTURE_PATHS:
 		var path: String = TEXTURE_PATHS[state]
 		if ResourceLoader.exists(path):
@@ -68,8 +72,5 @@ func _draw() -> void:
 		)
 	var texture := _textures.get(pointer_state) as Texture2D
 	if texture != null:
-		draw_texture_rect(
-			texture,
-			Rect2(get_local_mouse_position(), pointer_size),
-			false
-		)
+		# Artwork hotspot is its top-left arrow tip.
+		draw_texture_rect(texture, Rect2(get_local_mouse_position(), pointer_size), false)
