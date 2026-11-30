@@ -11,6 +11,13 @@ signal skill_requested(slot: int)
 signal item_use_requested(slot: int)
 signal inventory_toggle_requested
 signal pause_toggle_requested
+signal pointer_context_changed(state: int)
+
+const POINTER_DEFAULT := 0
+const POINTER_ATTACK := 1
+const POINTER_INTERACT := 2
+const POINTER_OUT_OF_RANGE := 3
+const POINTER_INVALID := 4
 
 @export var target_resolver_path: NodePath = NodePath("../PointerTargetResolver")
 
@@ -22,6 +29,8 @@ func _ready() -> void:
 	_resolver = get_node_or_null(target_resolver_path) as PointerTargetResolver
 	if _resolver == null:
 		push_error("PlayerInteractionController requires a PointerTargetResolver.")
+		return
+	_resolver.target_changed.connect(_on_target_changed)
 
 
 func _process(_delta: float) -> void:
@@ -29,6 +38,7 @@ func _process(_delta: float) -> void:
 		return
 	var camera := get_viewport().get_camera_3d()
 	_resolver.resolve_target(camera, get_viewport().get_mouse_position())
+	_update_pointer_context(_resolver.current_target)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -40,7 +50,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_camera_drag_active = mouse_button.pressed
 			return
 		if mouse_button.button_index == MOUSE_BUTTON_LEFT and mouse_button.pressed:
-			if _camera_drag_active or _is_pointer_over_ui():
+			if _camera_drag_active or Input.is_mouse_button_pressed(MOUSE_BUTTON_MIDDLE) or _is_pointer_over_ui():
 				return
 			_request_primary_action()
 			get_viewport().set_input_as_handled()
@@ -91,3 +101,20 @@ func _request_primary_action() -> void:
 
 func _is_pointer_over_ui() -> bool:
 	return get_viewport().gui_get_hovered_control() != null
+
+
+func _on_target_changed(target: PointerTarget) -> void:
+	_update_pointer_context(target)
+
+
+func _update_pointer_context(target: PointerTarget) -> void:
+	if not is_instance_valid(target):
+		pointer_context_changed.emit(POINTER_DEFAULT)
+	elif not target.action_available:
+		pointer_context_changed.emit(POINTER_INVALID)
+	elif not target.in_action_range:
+		pointer_context_changed.emit(POINTER_OUT_OF_RANGE)
+	elif target.target_type == PointerTarget.TargetType.ENEMY:
+		pointer_context_changed.emit(POINTER_ATTACK)
+	else:
+		pointer_context_changed.emit(POINTER_INTERACT)
