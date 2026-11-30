@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://scripts/combat/health_component.gd" id="1_health"]
+[ext_resource type="Script" path="res://scripts/player/pointer_target.gd" id="3_target"]
 [ext_resource type="PackedScene" path="res://scenes/ui/enemy_health_bar.tscn" id="2_health_bar"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_regular"]
@@ -9,6 +10,9 @@ height = 1.8
 
 [sub_resource type="StandardMaterial3D" id="Material_regular"]
 albedo_color = Color(0.31, 0.58, 0.38, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape_regular_target"]
+radius = 0.7
 
 [node name="DummyRegularEnemy" type="Node3D"]
 
@@ -28,3 +32,13 @@ position = Vector3(0, 1.8, 0)
 [node name="EnemyHealthBar" parent="HeadAnchor" instance=ExtResource("2_health_bar")]
 health_component_path = NodePath("../../HealthComponent")
 display_name = "Dummy Enemy"
+
+[node name="PointerTargetArea" type="Area3D" parent="."]
+position = Vector3(0, 0.9, 0)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_target")
+target_type = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PointerTargetArea"]
+shape = SubResource("SphereShape_regular_target")
