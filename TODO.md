@@ -36,6 +36,17 @@ This document tracks implementation progress across the project's development ph
 **Current milestone:** Phase 2 — Combat Foundation  
 **Next recommended task:** Run the main scene in Godot and validate regular and boss health-bar rendering at the approved reference resolution and alternate supported resolutions.
 
+## Player Movement, Camera Rotation & Animation Foundation
+
+- [x] Add horizontal camera rotation using middle-mouse drag (runtime feel validation pending).
+- [x] Preserve camera-relative movement with a rotated camera basis and add deterministic movement tests.
+- [x] Add a dedicated player animation-parameter controller for idle/walk/run classification and local movement direction.
+- [x] Add automated camera and animation-controller tests to CI (CI execution pending).
+- [ ] Validate camera drag, movement, and independent mouse aiming in the running Godot scene.
+- [ ] Integrate AnimationPlayer/AnimationTree after production animation assets and design requirements are available.
+
+Specification: [Player Movement, Camera Rotation & Animation Foundation](docs/architecture/PLAYER_MOVEMENT_ANIMATION_FOUNDATION.md).
+
 ---
 
 # Phase 1 — Technical Foundation

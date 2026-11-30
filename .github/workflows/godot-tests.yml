@@ -57,3 +57,12 @@ jobs:
 
       - name: Run player HUD layout tests
         run: godot --headless --path . --script res://tests/ui/player_hud_layout_test.gd
+
+      - name: Run player movement tests
+        run: godot --headless --path . --script res://tests/player/player_movement_test.gd
+
+      - name: Run player animation controller tests
+        run: godot --headless --path . --script res://tests/player/player_animation_controller_test.gd
+
+      - name: Run isometric camera controller tests
+        run: godot --headless --path . --script res://tests/world/isometric_camera_controller_test.gd
