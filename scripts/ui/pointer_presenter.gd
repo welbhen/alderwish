@@ -30,7 +30,7 @@ var _reticle: Texture2D
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	_sync_mouse_mode()
 	var controller := get_node_or_null(interaction_controller_path) as PlayerInteractionController
 	if controller != null:
 		controller.pointer_context_changed.connect(set_pointer_state)
@@ -46,6 +46,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	_sync_mouse_mode()
 	queue_redraw()
 
 
@@ -54,6 +55,16 @@ func _notification(what: int) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif what == NOTIFICATION_WM_WINDOW_FOCUS_IN:
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+
+
+func _sync_mouse_mode() -> void:
+	# Window focus notifications can be missed during editor-launched runs.
+	# Reassert hidden mode while the game window is actually focused.
+	if DisplayServer.window_is_focused():
+		if Input.mouse_mode != Input.MOUSE_MODE_HIDDEN:
+			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	elif Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 func set_pointer_state(state: PointerState) -> void:
@@ -84,5 +95,5 @@ func _draw() -> void:
 		if source_size.x > 0.0 and source_size.y > 0.0:
 			var scale_factor := minf(pointer_size.x / source_size.x, pointer_size.y / source_size.y)
 			var draw_size := source_size * scale_factor
-			# Artwork hotspot is its top-left arrow tip.
+			# The Control spans the viewport, so its local mouse position is the UI-space hotspot.
 			draw_texture_rect(texture, Rect2(get_local_mouse_position(), draw_size), false)
