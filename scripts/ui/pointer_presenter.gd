@@ -24,7 +24,7 @@ var pointer_state: PointerState = PointerState.DEFAULT
 var attack_active: bool = false
 var _textures: Dictionary = {}
 var _reticle: Texture2D
-@export var interaction_controller_path: NodePath = NodePath("../Player/PlayerInteractionController")
+@export var interaction_controller_path: NodePath = NodePath("../../Player/PlayerInteractionController")
 
 
 func _ready() -> void:
