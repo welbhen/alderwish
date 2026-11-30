@@ -31,7 +31,7 @@ func _run() -> void:
 	_expect(camera.projection == Camera3D.PROJECTION_ORTHOGONAL, "camera remains orthographic")
 	_expect(camera.position.is_equal_approx(Vector3(8.0, 8.0, 8.0)), "camera retains its isometric offset")
 
-	var initial_yaw := rig.rotation.y
+	var initial_yaw: float = rig.rotation.y
 	var press := InputEventMouseButton.new()
 	press.button_index = MOUSE_BUTTON_MIDDLE
 	press.pressed = true
@@ -40,7 +40,7 @@ func _run() -> void:
 	motion.relative = Vector2(100.0, 0.0)
 	rig._unhandled_input(motion)
 	_expect(rig.rotation.y < initial_yaw, "middle-mouse drag rotates camera horizontally")
-	var released_yaw := rig.rotation.y
+	var released_yaw: float = rig.rotation.y
 	var release := InputEventMouseButton.new()
 	release.button_index = MOUSE_BUTTON_MIDDLE
 	release.pressed = false
