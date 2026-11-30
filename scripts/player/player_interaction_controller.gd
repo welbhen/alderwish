@@ -87,8 +87,10 @@ func _request_primary_action() -> void:
 	var target := _resolver.current_target
 	if not is_instance_valid(target):
 		return
-	if not target.action_available or not target.in_action_range:
+	if not target.action_available:
 		return
+	# Range is advisory presentation state here. Combat/interaction systems must
+	# validate the request and reject out-of-range actions without moving the player.
 
 	var owner := target.get_target_owner()
 	if not is_instance_valid(owner):
