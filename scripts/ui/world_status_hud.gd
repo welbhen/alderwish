@@ -52,6 +52,7 @@ var _camera: Camera3D
 var _root: VBoxContainer
 var _main_badge: PanelContainer
 var _weather_label: Label
+var _weather_fallback: Label
 var _day_count_label: Label
 var _notifications_panel: PanelContainer
 var _celestial_day: TextureRect
@@ -119,12 +120,29 @@ func set_weather_state(weather_id: String) -> void:
 	_current_weather_id = weather_id.strip_edges().to_lower()
 	var path: String = ICON_PATHS.get(_current_weather_id, "")
 	_weather_icon.texture = _load_texture(path)
-	_weather_icon.visible = _weather_icon.texture != null
-	_weather_label.text = _current_weather_id.capitalize() if not _current_weather_id.is_empty() else ""
-	_weather_label.visible = _weather_icon.visible
-	if not _current_weather_id.is_empty() and _weather_icon.texture == null:
-		push_warning("WorldStatusHUD could not load weather icon: " + path)
+	var has_supported_weather := not _current_weather_id.is_empty() and ICON_PATHS.has(_current_weather_id)
+	_weather_icon.visible = has_supported_weather and _weather_icon.texture != null
+	_weather_fallback.text = _weather_glyph(_current_weather_id)
+	_weather_fallback.visible = has_supported_weather and _weather_icon.texture == null
+	_weather_label.text = _current_weather_id.capitalize() if has_supported_weather else ""
+	_weather_label.visible = has_supported_weather
+	if has_supported_weather and _weather_icon.texture == null:
+		push_warning("WorldStatusHUD could not load weather icon; using text fallback: " + path)
 	weather_state_changed.emit(_current_weather_id)
+
+
+func _weather_glyph(weather_id: String) -> String:
+	match weather_id:
+		"cloudy":
+			return "☁"
+		"rain":
+			return "☂"
+		"snow":
+			return "❄"
+		"storm":
+			return "ϟ"
+		_:
+			return ""
 
 
 ## Area/biome systems provide a display name. An optional icon supports future variants.
@@ -291,7 +309,7 @@ func _build_hud() -> void:
 	_root.anchor_right = 1.0
 	_root.anchor_top = 0.0
 	_root.anchor_bottom = 0.0
-	_root.offset_left = -504.0
+	_root.offset_left = -600.0
 	_root.offset_top = 18.0
 	_root.offset_right = -24.0
 	_root.add_theme_constant_override("separation", 8)
@@ -343,14 +361,14 @@ func _build_main_badge() -> void:
 
 	var status_panel := PanelContainer.new()
 	status_panel.name = "WorldStatusDetails"
-	status_panel.custom_minimum_size = Vector2(300.0, 112.0)
+	status_panel.custom_minimum_size = Vector2(380.0, 112.0)
 	status_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	status_panel.add_theme_stylebox_override("panel", _make_surface_style())
 	content.add_child(status_panel)
 
 	var details := HBoxContainer.new()
 	details.name = "WorldStatusDetailsContent"
-	details.add_theme_constant_override("separation", 16)
+	details.add_theme_constant_override("separation", 20)
 	status_panel.add_child(details)
 
 	_day_count_label = Label.new()
@@ -369,8 +387,16 @@ func _build_main_badge() -> void:
 	weather_stack.alignment = BoxContainer.ALIGNMENT_CENTER
 	weather_stack.add_theme_constant_override("separation", 1)
 	details.add_child(weather_stack)
-	_weather_icon = _make_icon_texture_rect("WeatherIcon", Vector2(52.0, 52.0))
+	_weather_icon = _make_icon_texture_rect("WeatherIcon", Vector2(64.0, 64.0))
 	weather_stack.add_child(_weather_icon)
+	_weather_fallback = Label.new()
+	_weather_fallback.name = "WeatherFallback"
+	_weather_fallback.add_theme_font_size_override("font_size", 42)
+	_weather_fallback.add_theme_color_override("font_color", Color("#E9E2CC"))
+	_weather_fallback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_weather_fallback.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_weather_fallback.visible = false
+	weather_stack.add_child(_weather_fallback)
 	_weather_label = Label.new()
 	_weather_label.name = "WeatherLabel"
 	_weather_label.text = "Cloudy"
@@ -379,7 +405,7 @@ func _build_main_badge() -> void:
 	_weather_label.add_theme_color_override("font_color", Color("#E9E2CC"))
 	weather_stack.add_child(_weather_label)
 
-	_compass_icon = _make_icon_texture_rect("CompassIcon", Vector2(76.0, 76.0))
+	_compass_icon = _make_icon_texture_rect("CompassIcon", Vector2(96.0, 96.0))
 	_compass_icon.texture = _load_texture(ICON_PATHS["compass"])
 	details.add_child(_compass_icon)
 
