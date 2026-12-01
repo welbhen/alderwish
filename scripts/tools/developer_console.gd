@@ -43,6 +43,28 @@ func _ready() -> void:
 		call_deferred("_focus_input")
 
 
+func _input(event: InputEvent) -> void:
+	if not visible:
+		return
+	if event is InputEventKey:
+		var key := event as InputEventKey
+		if key.pressed and not key.echo and key.keycode == KEY_ESCAPE:
+			_close_console()
+			get_viewport().set_input_as_handled()
+			return
+	if event is InputEventMouseButton:
+		var mouse_button := event as InputEventMouseButton
+		if mouse_button.pressed and mouse_button.button_index == MOUSE_BUTTON_LEFT:
+			var panel_rect := Rect2(_panel.global_position, _panel.size)
+			if not panel_rect.has_point(mouse_button.position):
+				_close_console()
+
+
+func _close_console() -> void:
+	visible = false
+	_input.release_focus()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		var key := event as InputEventKey
@@ -53,7 +75,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if visible:
 				_input.grab_focus()
 			else:
-				_input.release_focus()
+				_close_console()
 			get_viewport().set_input_as_handled()
 			return
 
