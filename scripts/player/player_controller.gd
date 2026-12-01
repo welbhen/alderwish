@@ -11,7 +11,7 @@ class_name PlayerController
 
 
 func _physics_process(delta: float) -> void:
-	var input_vector := Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+	var input_vector := Vector2.ZERO if _is_text_input_focused() else Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
 	var movement_direction := _get_camera_relative_direction(input_vector)
 	var target_velocity := movement_direction * move_speed
 	var horizontal_velocity := Vector3(velocity.x, 0.0, velocity.z)
@@ -21,6 +21,11 @@ func _physics_process(delta: float) -> void:
 	velocity.x = horizontal_velocity.x
 	velocity.z = horizontal_velocity.z
 	move_and_slide()
+
+
+func _is_text_input_focused() -> bool:
+	var focus_owner := get_viewport().gui_get_focus_owner()
+	return focus_owner is LineEdit or focus_owner is TextEdit
 
 
 func _get_camera_relative_direction(input_vector: Vector2) -> Vector3:

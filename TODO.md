@@ -24,6 +24,7 @@ This document tracks implementation progress across the project's development ph
 - [x] Player HealthComponent integrated with the gameplay HUD health display.
 - [x] Initial gameplay HUD prototype implemented and visually reviewed in Godot.
 - [x] Persistent GameSettings service implemented with automated tests.
+- [x] Add persisted developer-console setting and achievement eligibility gate.
 - [x] Migrate the creature health-bar preference to the designer-approved enemy health-bar preference.
 - [x] Implement reusable regular enemy health-bar UI component with configurable display names (runtime rendering validation pending).
 - [x] Implement reusable screen-space boss health-bar UI component with configurable display names (runtime rendering validation pending).
@@ -33,9 +34,9 @@ This document tracks implementation progress across the project's development ph
 - [ ] First complete gameplay loop implemented.
 - [ ] First vertical slice completed.
 
-**Current milestone:** Phase 1 — Technical Foundation  
+**Current milestone:** Pre-Phase 1 — Developer Tools Foundation  
 **Completed milestone:** Phase 0 — Pointer & Interaction Foundation. Implementation, automated CI checks, asset integration, and project-owner Godot runtime/visual validation are complete.  
-**Next recommended task:** Acquire and integrate the approved production player character assets.
+**Next recommended task:** Complete developer console validation, then begin Phase 1 production character asset integration.
 
 ## Player Movement, Camera Rotation & Animation Foundation
 
@@ -89,6 +90,30 @@ Do not treat these deferred integrations as unfinished Phase 0 validation; imple
 
 World Status HUD specification: [World Status HUD Architecture & Integration](docs/architecture/WORLD_STATUS_HUD_SPEC.md).  
 Pointer specification: [Pointer & Interaction Foundation](docs/architecture/POINTER_INTERACTION_FOUNDATION.md).
+
+---
+
+# Pre-Phase 1 — Developer Tools Foundation
+
+**Goal:** Establish a reusable developer command surface before production character integration.
+
+**Status:** Implementation added; automated and in-engine validation pending.
+
+- [x] Add persisted developer-console setting to GameSettings (enabled by default).
+- [x] Expose achievement eligibility as disabled while developer mode is enabled.
+- [x] Add top-left developer console panel matching World Status notification transparency.
+- [x] Add backtick/tilde visibility toggle and command history navigation.
+- [x] Suppress movement and gameplay keyboard actions while console text input is focused.
+- [x] Implement command parsing, help, feedback, and validation.
+- [x] Implement player/enemy healing, allowlisted dummy enemy spawning, notification publishing, and HUD day/night/weather controls.
+- [x] Reserve inventory, item spawning, skill, and level commands with explicit unavailable-system responses until their owning systems exist.
+- [x] Add automated settings and console integration tests to CI.
+- [x] Document developer console architecture and command ownership.
+- [x] Add a canonical Markdown command reference with syntax, examples, IDs, and availability.
+
+**Validation remaining:** Run the Godot 4.7.2 CI workflow and verify console focus, tilde toggling, panel placement, and command execution in the running game.
+
+Specification: [Developer Console Architecture](docs/architecture/DEVELOPER_CONSOLE_SPEC.md).
 
 ---
 

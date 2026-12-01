@@ -22,6 +22,7 @@ const RETICLE_PATH := "res://assets/ui/cursor/reticle_combat.png"
 
 var pointer_state: PointerState = PointerState.DEFAULT
 var attack_active: bool = false
+var _text_input_hovered: bool = false
 var _textures: Dictionary = {}
 var _reticle: Texture2D
 @export var interaction_controller_path: NodePath = NodePath("../../Player/PlayerInteractionController")
@@ -42,6 +43,7 @@ func _ready() -> void:
 			push_warning("Pointer asset is not installed yet: %s" % path)
 	if ResourceLoader.exists(RETICLE_PATH):
 		_reticle = load(RETICLE_PATH) as Texture2D
+	z_index = 1000
 	set_process(true)
 
 
@@ -58,13 +60,19 @@ func _notification(what: int) -> void:
 
 
 func _sync_mouse_mode() -> void:
-	# Window focus notifications can be missed during editor-launched runs.
-	# Reassert hidden mode while the game window is actually focused.
-	if DisplayServer.window_is_focused():
-		if Input.mouse_mode != Input.MOUSE_MODE_HIDDEN:
-			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-	elif Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	# Show the native I-beam over text input; otherwise use the custom game pointer.
+	var should_show_native_cursor := not DisplayServer.window_is_focused() or _text_input_hovered
+	var target_mode := Input.MOUSE_MODE_VISIBLE if should_show_native_cursor else Input.MOUSE_MODE_HIDDEN
+	if Input.mouse_mode != target_mode:
+		Input.mouse_mode = target_mode
+
+
+func set_text_input_hovered(hovered: bool) -> void:
+	if _text_input_hovered == hovered:
+		return
+	_text_input_hovered = hovered
+	_sync_mouse_mode()
+	queue_redraw()
 
 
 func set_pointer_state(state: PointerState) -> void:
@@ -82,6 +90,8 @@ func set_attack_active(active: bool) -> void:
 
 
 func _draw() -> void:
+	if _text_input_hovered:
+		return
 	if attack_active and _reticle != null:
 		draw_texture_rect(
 			_reticle,
