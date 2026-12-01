@@ -30,8 +30,11 @@ var _world_status_hud: WorldStatusHUD
 func _ready() -> void:
 	_build_console()
 	_world_status_hud = get_node_or_null(world_status_hud_path) as WorldStatusHUD
+	GameSettings.developer_console_enabled_changed.connect(_on_developer_mode_changed)
 	visible = initially_visible
 	_refresh_developer_mode()
+	if visible:
+		call_deferred("_focus_input")
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -240,7 +243,14 @@ func _get_player_health() -> HealthComponent:
 
 
 func _find_enemy_health(enemy_id: String) -> HealthComponent:
-	var enemy := get_tree().current_scene.get_node_or_null(enemy_id) 
+	var enemy_paths := {
+		"dummy_regular_enemy": NodePath("DummyRegularEnemy"),
+		"dummy_boss_enemy": NodePath("DummyBossEnemy"),
+	}
+	var path: NodePath = enemy_paths.get(enemy_id.to_lower(), NodePath())
+	if path.is_empty():
+		return null
+	var enemy := get_tree().current_scene.get_node_or_null(path)
 	if enemy == null:
 		return null
 	return enemy.get_node_or_null("HealthComponent") as HealthComponent
@@ -263,6 +273,17 @@ func _append_output(message: String) -> void:
 func _refresh_developer_mode() -> void:
 	if not GameSettings.developer_console_enabled:
 		visible = false
+
+
+func _on_developer_mode_changed(enabled: bool) -> void:
+	visible = enabled
+	if enabled:
+		_focus_input()
+
+
+func _focus_input() -> void:
+	if is_instance_valid(_input) and visible:
+		_input.grab_focus()
 
 
 func _success(message: String) -> Dictionary:
