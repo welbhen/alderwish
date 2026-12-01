@@ -53,7 +53,7 @@ Specification: [Player Movement, Camera Rotation & Animation Foundation](docs/ar
 
 **Goal:** Establish the approved keyboard/mouse interaction foundation before Phase 1.
 
-**Status:** Initial implementation submitted in PR; PNG assets and in-engine validation remain pending.
+**Status:** Implementation and designer asset integration are in PR #17. Pointer and World Status PNG assets are present in the branch; Godot runtime validation and remaining integrations are pending.
 
 - [x] Consolidate approved point-and-click controls from the v2.0 design handoff.
 - [x] Add skill slots 1–5, item slots R/T, inventory TAB/I, pause ESC/P input actions.
@@ -78,9 +78,10 @@ Specification: [Player Movement, Camera Rotation & Animation Foundation](docs/ar
 - [x] Document World Status HUD ownership boundaries, scene integration, public APIs, signals, event behavior, asset mapping, and validation status in [World Status HUD Specification](docs/architecture/WORLD_STATUS_HUD_SPEC.md).
 - [ ] Review layout, compass direction, icon scale, location illustration cropping, and notification timing in Godot 4.7.2.
 
-**Deliverable:** A functional, replaceable pointer and input-request foundation. It does not implement weapon attacks, object behavior, inventory, pause UI, skill execution, or item consumption.
+**Deliverable:** A functional, replaceable pointer and input-request foundation plus an API-first World Status HUD. It does not implement weapon attacks, object behavior, inventory, pause UI, skill execution, item consumption, world simulation, quest progression, or area-discovery persistence.
 
-Specification: [Pointer & Interaction Foundation](docs/architecture/POINTER_INTERACTION_FOUNDATION.md).
+World Status HUD specification: [World Status HUD Architecture & Integration](docs/architecture/WORLD_STATUS_HUD_SPEC.md).  
+Pointer specification: [Pointer & Interaction Foundation](docs/architecture/POINTER_INTERACTION_FOUNDATION.md).
 
 ---
 
@@ -245,8 +246,8 @@ Specification: [Health & Damage Foundation](docs/architecture/HEALTH_AND_DAMAGE_
 
 - [ ] Keep generated Godot cache files out of version control.
 - [ ] Preserve relevant Godot resource UID files.
-- [ ] Document significant architectural decisions.
-- [ ] Keep documentation synchronized with implementation.
+- [x] Document significant architectural decisions for implemented systems.
+- [x] Keep documentation synchronized with the current Phase 0 implementation; continue updating docs as APIs evolve.
 - [ ] Review Git diffs before committing.
 - [ ] Use meaningful commit messages.
 - [x] Establish a reliable write-capable GitHub workflow for repository changes and pull request creation.
