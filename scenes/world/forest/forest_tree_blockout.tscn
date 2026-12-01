@@ -2,7 +2,7 @@
 # github.com/welbhen/alderwish
 # SPDX-License-Identifier: LicenseRef-Alderwish-Proprietary
 
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=6 format=3]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_trunk"]
 top_radius = 0.16
