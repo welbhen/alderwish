@@ -439,7 +439,17 @@ func _event_precedes(a: Dictionary, b: Dictionary) -> bool:
 
 func _trim_event_queue() -> void:
 	while _event_queue.size() > visible_event_capacity:
-		_event_queue.pop_back()
+		var removable_index := -1
+		for index in range(_event_queue.size() - 1, -1, -1):
+			if int(_event_queue[index]["priority"]) < EventPriority.CRITICAL:
+				removable_index = index
+				break
+		if removable_index == -1:
+			# Critical events are never silently discarded. In the exceptional
+			# case where all retained events are critical, temporarily exceed
+			# the visual capacity rather than lose important player feedback.
+			break
+		_event_queue.remove_at(removable_index)
 
 
 func _update_event_lifetimes(delta: float) -> void:
