@@ -29,14 +29,26 @@ func _run() -> void:
 		_expect(is_equal_approx(bounds.size.z, 30.0), "terrain depth is 30 meters")
 		_expect(bounds.size.y <= 0.25, "terrain undulation remains subtle")
 		_expect(generated_mesh.get_faces().size() > 0, "terrain mesh contains collision faces")
+		var arrays := generated_mesh.surface_get_arrays(0)
+		var vertex_colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+		var has_grass := false
+		var has_soil := false
+		for color in vertex_colors:
+			has_grass = has_grass or (color.g > color.r and color.g > color.b)
+			has_soil = has_soil or (color.r > color.g and color.r > color.b)
+		_expect(has_grass, "terrain includes grass and moss vertex colors")
+		_expect(has_soil, "defined path includes exposed soil vertex colors")
 
 	var collision := terrain_collision.shape as ConcavePolygonShape3D
 	_expect(collision != null, "terrain collision uses the generated terrain surface")
 	if collision != null:
-		_expect(collision.get_faces().size() > 0, "terrain collision contains generated faces")
+		_expect(collision.get_faces().size() == generated_mesh.get_faces().size(), "terrain collision uses the exact generated mesh triangles")
 
 	var trees := ground.get_node("Trees")
 	_expect(trees.get_child_count() == 7, "forest perimeter contains a small group of seven trees")
+	for tree in trees.get_children():
+		var horizontal_distance := Vector2(tree.position.x, tree.position.z).length()
+		_expect(horizontal_distance > 10.0, "tree blockouts preserve the open central clearing")
 
 	ground.queue_free()
 	if _failures == 0:
