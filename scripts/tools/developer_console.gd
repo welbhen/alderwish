@@ -25,12 +25,18 @@ var _input: LineEdit
 var _history: Array[String] = []
 var _history_index := -1
 var _world_status_hud: WorldStatusHUD
+var _game_settings: Node
 
 
 func _ready() -> void:
 	_build_console()
 	_world_status_hud = get_node_or_null(world_status_hud_path) as WorldStatusHUD
-	GameSettings.developer_console_enabled_changed.connect(_on_developer_mode_changed)
+	_game_settings = get_node_or_null("/root/GameSettings")
+	if _game_settings == null:
+		push_error("DeveloperConsole requires the GameSettings autoload.")
+		visible = false
+		return
+	_game_settings.connect("developer_console_enabled_changed", _on_developer_mode_changed)
 	visible = initially_visible
 	_refresh_developer_mode()
 	if visible:
@@ -41,7 +47,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		var key := event as InputEventKey
 		if key.pressed and not key.echo and key.keycode == KEY_QUOTELEFT:
-			if not GameSettings.developer_console_enabled:
+			if not _is_developer_mode_enabled():
 				return
 			visible = not visible
 			if visible:
@@ -271,8 +277,12 @@ func _append_output(message: String) -> void:
 
 
 func _refresh_developer_mode() -> void:
-	if not GameSettings.developer_console_enabled:
+	if not _is_developer_mode_enabled():
 		visible = false
+
+
+func _is_developer_mode_enabled() -> bool:
+	return _game_settings != null and bool(_game_settings.get("developer_console_enabled"))
 
 
 func _on_developer_mode_changed(enabled: bool) -> void:
