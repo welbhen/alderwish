@@ -10,6 +10,8 @@ This document is the canonical reference for commands accepted by the in-game De
 
 - The console is visible on startup while developer mode is enabled.
 - Press the backtick/tilde key (`~`, `KEY_QUOTELEFT`) to hide or show it.
+- Press Escape to close the console and return keyboard control to gameplay.
+- Left-click anywhere outside the console to close it and return control to gameplay; the click itself is not swallowed by the console.
 - The command input receives focus when the console opens.
 - Press Enter to execute a command.
 - Use Up/Down to navigate command history.
