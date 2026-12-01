@@ -20,6 +20,8 @@ The console must call public APIs owned by gameplay systems. It must not duplica
 
 - Top-left anchored panel, 438 px wide.
 - Rounded corners and the World Status notifications surface color (`#233030`, 30% opacity).
+- The custom game pointer renders above the console. Hovering the command input switches to the native I-beam cursor.
+- Console history is retained in a fixed-height scroll viewport sized to show approximately two text lines; new output scrolls into view without growing the panel.
 - Visible by default when developer mode is enabled.
 - Backtick/tilde toggles visibility; the input receives focus when opened.
 - Escape closes the console and releases command-input focus.
