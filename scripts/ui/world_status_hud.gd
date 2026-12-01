@@ -331,12 +331,11 @@ func _build_main_badge() -> void:
 	content.add_theme_constant_override("separation", 10)
 	_main_badge.add_child(content)
 
-	# Match the PlayerHUD hero portrait card exactly: 112x112, gold 3px
-	# border, 18px corners, warm brown fill, and soft drop shadow.
+	# The celestial card is intentionally smaller than the PlayerHUD portrait.
 	var celestial_card := PanelContainer.new()
 	celestial_card.name = "DayNightCard"
-	celestial_card.custom_minimum_size = Vector2(112.0, 112.0)
-	celestial_card.size = Vector2(112.0, 112.0)
+	celestial_card.custom_minimum_size = Vector2(88.0, 88.0)
+	celestial_card.size = Vector2(88.0, 88.0)
 	celestial_card.add_theme_stylebox_override(
 		"panel",
 		_make_hero_card_style()
@@ -349,41 +348,45 @@ func _build_main_badge() -> void:
 
 	var celestial_stack := Control.new()
 	celestial_stack.name = "DayNightIndicator"
-	celestial_stack.custom_minimum_size = Vector2(78.0, 78.0)
+	celestial_stack.custom_minimum_size = Vector2(62.0, 62.0)
 	celestial_center.add_child(celestial_stack)
-	_celestial_day = _make_icon_texture_rect("DayIcon", Vector2(78.0, 78.0))
+	_celestial_day = _make_icon_texture_rect("DayIcon", Vector2(62.0, 62.0))
 	_celestial_day.texture = _load_texture(ICON_PATHS["day"])
 	_celestial_day.position = Vector2.ZERO
 	celestial_stack.add_child(_celestial_day)
-	_celestial_night = _make_icon_texture_rect("NightIcon", Vector2(78.0, 78.0))
+	_celestial_night = _make_icon_texture_rect("NightIcon", Vector2(62.0, 62.0))
 	_celestial_night.texture = _load_texture(ICON_PATHS["night"])
 	celestial_stack.add_child(_celestial_night)
 
 	var status_panel := PanelContainer.new()
 	status_panel.name = "WorldStatusDetails"
-	status_panel.custom_minimum_size = Vector2(340.0, 112.0)
+	status_panel.custom_minimum_size = Vector2(340.0, 88.0)
 	status_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	status_panel.add_theme_stylebox_override("panel", _make_surface_style())
 	content.add_child(status_panel)
 
 	var details := HBoxContainer.new()
 	details.name = "WorldStatusDetailsContent"
+	details.alignment = BoxContainer.ALIGNMENT_CENTER
 	details.add_theme_constant_override("separation", 12)
 	status_panel.add_child(details)
 
+	var day_counter_center := CenterContainer.new()
+	day_counter_center.name = "DayCounterCenter"
+	day_counter_center.custom_minimum_size.x = 76.0
+	details.add_child(day_counter_center)
 	_day_count_label = Label.new()
 	_day_count_label.name = "DayCounter"
 	_day_count_label.text = "Day 1"
-	_day_count_label.custom_minimum_size.x = 76.0
 	_day_count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_day_count_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_day_count_label.add_theme_font_size_override("font_size", 19)
 	_day_count_label.add_theme_color_override("font_color", Color("#E9E2CC"))
-	details.add_child(_day_count_label)
+	day_counter_center.add_child(_day_count_label)
 
 	var weather_stack := HBoxContainer.new()
 	weather_stack.name = "WeatherIndicator"
-	weather_stack.custom_minimum_size.x = 112.0
+	weather_stack.custom_minimum_size = Vector2(112.0, 48.0)
 	weather_stack.alignment = BoxContainer.ALIGNMENT_CENTER
 	weather_stack.add_theme_constant_override("separation", 8)
 	details.add_child(weather_stack)
@@ -408,11 +411,15 @@ func _build_main_badge() -> void:
 	_weather_label.add_theme_color_override("font_color", Color("#E9E2CC"))
 	weather_stack.add_child(_weather_label)
 
+	var compass_center := CenterContainer.new()
+	compass_center.name = "CompassCenter"
+	compass_center.custom_minimum_size = Vector2(64.0, 64.0)
+	details.add_child(compass_center)
 	var compass_pivot := Control.new()
 	compass_pivot.name = "CompassPivot"
 	compass_pivot.custom_minimum_size = Vector2(64.0, 64.0)
 	compass_pivot.size = Vector2(64.0, 64.0)
-	details.add_child(compass_pivot)
+	compass_center.add_child(compass_pivot)
 	_compass_icon = _make_icon_texture_rect("CompassIcon", Vector2(64.0, 64.0))
 	_compass_icon.texture = _load_texture(ICON_PATHS["compass"])
 	_compass_icon.position = Vector2.ZERO
