@@ -75,3 +75,6 @@ jobs:
 
       - name: Run isometric camera controller tests
         run: godot --headless --path . --script res://tests/world/isometric_camera_controller_test.gd
+
+      - name: Run forest ground tests
+        run: godot --headless --path . --script res://tests/world/forest_ground_test.gd
