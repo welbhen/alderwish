@@ -18,12 +18,17 @@ The console must call public APIs owned by gameplay systems. It must not duplica
 
 ## Presentation and input
 
-- Top-right anchored panel, 438 px wide.
+- Top-left anchored panel, 438 px wide.
 - Rounded corners and the World Status notifications surface color (`#233030`, 30% opacity).
 - Visible by default when developer mode is enabled.
 - Backtick/tilde toggles visibility; the input receives focus when opened.
 - Up/down navigate command history.
+- While a `LineEdit` or `TextEdit` owns GUI focus, player movement and keyboard gameplay actions are suppressed. This prevents typed characters (including skill, item, inventory, and pause bindings) from triggering gameplay.
 - The console does not pause the game.
+
+## Command reference
+
+The complete command contract, argument formats, examples, supported identifiers, and current availability are maintained in [Developer Console Commands](../development/DEVELOPER_CONSOLE_COMMANDS.md). Keep that reference synchronized whenever a command is added, changed, or removed.
 
 ## Implemented commands
 
