@@ -148,13 +148,12 @@ func _test_event_priority_and_capacity(hud: WorldStatusHUD) -> void:
 			"Critical event %d" % index
 		)
 	_assert(hud._event_queue.size() == 5, "critical events are retained even when they exceed visible capacity")
-	_assert(
-		hud._event_queue.all(
-			func(entry: Dictionary) -> bool:
-				return int(entry["priority"]) == WorldStatusHUD.EventPriority.CRITICAL
-		),
-		"queue overflow never discards a critical event"
-	)
+	var all_events_are_critical := true
+	for entry in hud._event_queue:
+		if int(entry["priority"]) != WorldStatusHUD.EventPriority.CRITICAL:
+			all_events_are_critical = false
+			break
+	_assert(all_events_are_critical, "queue overflow never discards a critical event")
 	hud.clear_events()
 
 
