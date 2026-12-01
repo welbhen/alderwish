@@ -22,6 +22,7 @@ func _run() -> void:
 	_test_weather_contract(hud)
 	_test_event_priority_and_capacity(hud)
 	_test_event_validation(hud)
+	_test_location_discovery(hud)
 
 	hud.queue_free()
 	await process_frame
@@ -74,3 +75,30 @@ func _test_event_validation(hud: WorldStatusHUD) -> void:
 func _assert(condition: bool, message: String) -> void:
 	if not condition:
 		_failures.append("FAIL: " + message)
+
+
+func _test_location_discovery(hud: WorldStatusHUD) -> void:
+	var supported_locations := [
+		"sand_desert",
+		"snow",
+		"city",
+		"forest",
+		"mountains",
+		"ruins_dungeon",
+	]
+	for location_id in supported_locations:
+		hud.publish_location_discovery(location_id, "New Region", "A newly discovered place")
+		_assert(
+			hud._event_queue.back()["type"] == "location_discovery",
+			"location discovery is represented as a dedicated event type"
+		)
+		_assert(
+			hud._event_queue.back()["illustration_path"].ends_with("location_" + location_id + ".png"),
+			"location discovery references the matching illustration"
+		)
+		hud.clear_events()
+	var previous_size := hud._event_queue.size()
+	hud.publish_location_discovery("unknown_biome", "Unknown")
+	_assert(hud._event_queue.size() == previous_size, "unsupported location illustrations are ignored")
+	hud.publish_location_discovery("forest", "   ")
+	_assert(hud._event_queue.size() == previous_size, "empty location names are ignored")
