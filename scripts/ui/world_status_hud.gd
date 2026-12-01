@@ -46,7 +46,7 @@ const LOCATION_IMAGE_PATHS := {
 @export_range(0.1, 2.0, 0.05) var celestial_crossfade_seconds: float = 0.45
 @export_range(1, 4, 1) var visible_event_capacity: int = 4
 @export_range(1, 99999, 1) var initial_day_count: int = 1
-@export var show_preview_content: bool = false
+@export var show_preview_content: bool = true
 
 var _camera: Camera3D
 var _root: VBoxContainer
