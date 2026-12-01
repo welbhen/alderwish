@@ -25,9 +25,31 @@ func _run() -> void:
 	var world_hud := main.get_node("HUDLayer/WorldStatusHUD") as WorldStatusHUD
 
 	_assert(console != null and console.visible, "console is visible on startup")
+	_assert(is_zero_approx(console.get_node("ConsolePanel").anchor_left), "console is anchored to the left edge")
+	_assert(is_zero_approx(console.get_node("ConsolePanel").anchor_right), "console does not use a right-edge anchor")
 	_assert(GameSettings.developer_console_enabled, "developer mode defaults to enabled")
 	_assert(not GameSettings.achievements_allowed, "achievements are disabled in developer mode")
 
+	var command_input := console.find_child("CommandInput", true, false) as LineEdit
+	command_input.grab_focus()
+	await process_frame
+	var player := main.get_node("Player") as PlayerController
+	var interaction := main.get_node("Player/PlayerInteractionController") as PlayerInteractionController
+	_assert(player._is_text_input_focused(), "player controller detects focused text input")
+	_assert(interaction._is_text_input_focused(), "interaction controller detects focused text input")
+	Input.action_press("move_forward")
+	player._physics_process(1.0)
+	Input.action_release("move_forward")
+	_assert(Vector2(player.velocity.x, player.velocity.z).is_zero_approx(), "movement input is ignored while console input is focused")
+	var requested_skills: Array[int] = []
+	interaction.skill_requested.connect(func(slot: int) -> void: requested_skills.append(slot))
+	var skill_event := InputEventAction.new()
+	skill_event.action = "skill_1"
+	skill_event.pressed = true
+	interaction._unhandled_input(skill_event)
+	_assert(requested_skills.is_empty(), "skill hotkeys are ignored while console input is focused")
+
+	command_input.release_focus()
 	player_health.receive_damage(30.0, &"physical")
 	var heal_result := console.execute_command("heal 20")
 	_assert(bool(heal_result["success"]), "player heal command succeeds")
