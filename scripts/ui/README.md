@@ -1,35 +1,25 @@
-# Gameplay HUD Prototype
+# Gameplay HUD Components
 
-The first HUD prototype is a reusable Godot Control scene at
-scenes/ui/player_hud.tscn.
+Reusable UI scenes:
 
-## Components
+- `scenes/ui/player_hud.tscn`: bottom-left player portrait, resources, and hotbar.
+- `scenes/ui/world_status_hud.tscn`: top-right world status, objective, and recent events.
+- `scenes/ui/enemy_health_bar.tscn`: world-space regular enemy health display.
+- `scenes/ui/boss_health_bar.tscn`: screen-space boss encounter health display.
 
-- PlayerHUD: assembles the status panel and seven hotbar slots.
-- HUDResourceBar: reusable labeled resource bar.
-- HUDHotbarSlot: reusable hotbar slot presentation.
-
-## Current behavior
+## Player HUD
 
 - Health is connected to the player's HealthComponent signal and initial state.
-- Mana and energy are explicitly marked as placeholders. Their values are presentation-only and do not imply implemented resource mechanics.
+- Mana and energy remain presentation-only placeholders.
 - Five skill slots and two action-item slots are created from reusable slot components.
-- Portrait and slot symbols are temporary placeholders, not production art.
+- Portrait and slot symbols are temporary placeholders.
 
-The composition follows the approved HUD reference's lower-left placement and
-compact status-panel/hotbar grouping. Exact element dimensions are prototype
-values because no authoritative per-element measurements were supplied.
+## World Status HUD
+
+The World Status HUD is independent of PlayerHUD. It observes authoritative gameplay state through presentation APIs. Future world/time, weather, area, quest, combat, inventory, and system owners call the HUD; it does not own or simulate those systems.
+
+See `docs/ui/WORLD_STATUS_HUD_ASSETS.md` for designer PNG paths. Public integration methods and signal contracts are documented in `scripts/ui/world_status_hud.gd`.
 
 ## Validation
 
-Run the project with Godot 4.7.2 Standard and inspect the main scene at the
-1920 x 1080 baseline and a smaller window size. The HUD uses viewport anchors
-and container sizing; final visual tuning remains subject to runtime review.
-
-## Regular enemy health bar
-
-- `EnemyHealthBar` is a reusable world-space scene at `scenes/ui/enemy_health_bar.tscn`.
-- It renders a 112 × 10 pixel UI surface through a SubViewport onto an upright camera-facing Sprite3D.
-- It binds to an actor's HealthComponent and GameSettings; it does not own gameplay health.
-- It remains hidden until damage, then stays visible until death while the preference is enabled.
-- See `docs/architecture/ENEMY_HEALTH_BAR_SPEC.md` for the approved presentation and lifecycle contract.
+Run the project with Godot 4.7.2 Standard and inspect the main scene at 1920 × 1080 and a smaller window size. Automated tests cover state and queue contracts; runtime visual tuning requires in-engine review.
