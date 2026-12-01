@@ -21,8 +21,9 @@ const WEATHER_TYPES := ["cloudy", "rain", "snow", "storm"]
 
 var _panel: PanelContainer
 var _output: RichTextLabel
-var _input: LineEdit
+var _command_input: LineEdit
 var _history: Array[String] = []
+var _output_scroll: ScrollContainer
 var _history_index := -1
 var _world_status_hud: WorldStatusHUD
 var _game_settings: Node
@@ -62,7 +63,7 @@ func _input(event: InputEvent) -> void:
 
 func _close_console() -> void:
 	visible = false
-	_input.release_focus()
+	_command_input.release_focus()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -73,7 +74,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				return
 			visible = not visible
 			if visible:
-				_input.grab_focus()
+				_command_input.grab_focus()
 			else:
 				_close_console()
 			get_viewport().set_input_as_handled()
@@ -122,28 +123,38 @@ func _build_console() -> void:
 	heading.add_theme_color_override("font_color", TEXT_COLOR)
 	heading.add_theme_font_size_override("font_size", 15)
 	layout.add_child(heading)
+	_output_scroll = ScrollContainer.new()
+	_output_scroll.name = "OutputScroll"
+	_output_scroll.custom_minimum_size = Vector2(0.0, 48.0)
+	_output_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_output_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_output_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+	layout.add_child(_output_scroll)
 	_output = RichTextLabel.new()
 	_output.name = "Output"
 	_output.bbcode_enabled = true
 	_output.fit_content = true
-	_output.scroll_active = true
-	_output.custom_minimum_size.y = 26.0
+	_output.scroll_active = false
+	_output.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_output.add_theme_color_override("default_color", TEXT_COLOR)
 	_output.add_theme_font_size_override("normal_font_size", 13)
-	layout.add_child(_output)
-	_input = LineEdit.new()
-	_input.name = "CommandInput"
-	_input.placeholder_text = "Enter command..."
-	_input.add_theme_color_override("font_color", TEXT_COLOR)
-	_input.add_theme_font_size_override("font_size", 14)
-	_input.text_submitted.connect(_on_command_submitted)
-	layout.add_child(_input)
+	_output_scroll.add_child(_output)
+	_command_input = LineEdit.new()
+	_command_input.name = "CommandInput"
+	_command_input.placeholder_text = "Enter command..."
+	_command_input.add_theme_color_override("font_color", TEXT_COLOR)
+	_command_input.add_theme_font_size_override("font_size", 14)
+	_command_input.mouse_default_cursor_shape = Control.CURSOR_IBEAM
+	_command_input.mouse_entered.connect(_on_command_input_mouse_entered)
+	_command_input.mouse_exited.connect(_on_command_input_mouse_exited)
+	_command_input.text_submitted.connect(_on_command_submitted)
+	layout.add_child(_command_input)
 	_append_output("[color=#9DD49D]Developer mode enabled. Type 'help' for commands.[/color]")
 
 
 func _on_command_submitted(raw_command: String) -> void:
 	var command := raw_command.strip_edges()
-	_input.clear()
+	_command_input.clear()
 	if command.is_empty():
 		return
 	_history.append(command)
@@ -152,7 +163,7 @@ func _on_command_submitted(raw_command: String) -> void:
 	var result := execute_command(command)
 	var color := SUCCESS_COLOR if bool(result.get("success", false)) else ERROR_COLOR
 	_append_output("[color=%s]%s[/color]" % [color.to_html(), str(result.get("message", "" )).c_escape()])
-	_input.grab_focus()
+	_command_input.grab_focus()
 
 
 func execute_command(raw_command: String) -> Dictionary:
@@ -294,14 +305,13 @@ func _navigate_history(direction: int) -> void:
 	if _history.is_empty():
 		return
 	_history_index = clampi(_history_index + direction, 0, _history.size())
-	_input.text = _history[_history_index] if _history_index < _history.size() else ""
-	_input.caret_column = _input.text.length()
+	_command_input.text = _history[_history_index] if _history_index < _history.size() else ""
+	_command_input.caret_column = _command_input.text.length()
 
 
 func _append_output(message: String) -> void:
 	_output.append_text(message + "\n")
-	while _output.get_line_count() > 8:
-		_output.remove_paragraph(0)
+	_output_scroll.call_deferred("set_v_scroll", 2147483647)
 
 
 func _refresh_developer_mode() -> void:
@@ -320,8 +330,8 @@ func _on_developer_mode_changed(enabled: bool) -> void:
 
 
 func _focus_input() -> void:
-	if is_instance_valid(_input) and visible:
-		_input.grab_focus()
+	if is_instance_valid(_command_input) and visible:
+		_command_input.grab_focus()
 
 
 func _success(message: String) -> Dictionary:
@@ -330,3 +340,15 @@ func _success(message: String) -> Dictionary:
 
 func _failure(message: String) -> Dictionary:
 	return {"success": false, "message": message}
+
+
+func _on_command_input_mouse_entered() -> void:
+	var pointer := get_node_or_null("../PointerPresenter") as PointerPresenter
+	if pointer != null:
+		pointer.set_text_input_hovered(true)
+
+
+func _on_command_input_mouse_exited() -> void:
+	var pointer := get_node_or_null("../PointerPresenter") as PointerPresenter
+	if pointer != null:
+		pointer.set_text_input_hovered(false)
