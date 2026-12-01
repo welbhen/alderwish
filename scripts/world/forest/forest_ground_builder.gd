@@ -98,7 +98,7 @@ func _surface_color(x: float, z: float, path_noise: FastNoiseLite) -> Color:
 	path_blend = path_blend * path_blend * (3.0 - 2.0 * path_blend)
 
 	var soil_variation := path_noise.get_noise_2d(x * 1.4 - 5.0, z * 1.4 + 11.0) * 0.045
-	var soil_color := PATH_COLOR.lightened(soil_variation)
+	var soil_color := PATH_COLOR * (1.0 + soil_variation)
 	return ground_color.lerp(soil_color, path_blend)
 
 
