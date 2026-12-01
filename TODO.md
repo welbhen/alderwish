@@ -64,7 +64,7 @@ Specification: [Player Movement, Camera Rotation & Animation Foundation](docs/ar
 - [x] Add Godot-rendered contextual pointer presenter and separate combat-reticle presentation API.
 - [x] Add target markers to the temporary regular and boss test actors.
 - [x] Add initial automated target/action-dispatch tests.
-- [ ] Add the six approved PNG files to `assets/ui/cursor/` (manual asset commit by project owner).
+- [x] Add the six approved pointer PNG files to `assets/ui/cursor/`.
 - [ ] Add authoritative range/availability providers from combat and interaction systems.
 - [ ] Define overlap priority and occlusion behavior after a focused prototype/design decision.
 - [ ] Connect combat lifecycle to `PointerPresenter.set_attack_active()` so the reticle appears during active attacks.
@@ -73,8 +73,10 @@ Specification: [Player Movement, Camera Rotation & Animation Foundation](docs/ar
 - [x] Implement API-first World Status HUD presenter and mount it independently in the main HUD layer.
 - [x] Add day/night crossfade, weather/location/contextual indicator APIs, camera-relative compass, persistent objective, and prioritized temporary event feed.
 - [x] Add World Status HUD contract tests and CI step (execution pending).
-- [ ] Install the designer-supplied World Status HUD icons and panel PNGs at the documented paths.
-- [ ] Review layout, compass direction, icon scale, and notification timing in Godot 4.7.2.
+- [x] Add all supplied World Status HUD icon, panel, and six location illustration PNG assets to the documented asset paths.
+- [x] Add location discovery notifications to the Recent Events feed with illustration, name, optional subtitle, priority, aggregation, and timed dismissal.
+- [x] Document World Status HUD ownership boundaries, scene integration, public APIs, signals, event behavior, asset mapping, and validation status in [World Status HUD Specification](docs/architecture/WORLD_STATUS_HUD_SPEC.md).
+- [ ] Review layout, compass direction, icon scale, location illustration cropping, and notification timing in Godot 4.7.2.
 
 **Deliverable:** A functional, replaceable pointer and input-request foundation. It does not implement weapon attacks, object behavior, inventory, pause UI, skill execution, or item consumption.
 
@@ -86,7 +88,7 @@ Specification: [Pointer & Interaction Foundation](docs/architecture/POINTER_INTE
 
 **Goal:** Establish a playable technical foundation.
 
-**Status:** Initial movement foundation implemented and validated; production asset work remains pending.
+**Status:** Not the active milestone. Initial movement foundation is implemented; production character asset integration remains pending. Resume after Phase 0 is closed.
 
 - [x] Create GitHub repository.
 - [x] Configure Godot project.
@@ -264,5 +266,5 @@ Specification: [Health & Damage Foundation](docs/architecture/HEALTH_AND_DAMAGE_
 
 ---
 
-**Last update:** 2026-11-30  
+**Last update:** 2026-12-01  
 **Project status:** Active Development
