@@ -309,9 +309,9 @@ func _build_hud() -> void:
 	_root.anchor_right = 1.0
 	_root.anchor_top = 0.0
 	_root.anchor_bottom = 0.0
-	_root.offset_left = -600.0
+	_root.offset_left = -500.0
 	_root.offset_top = 18.0
-	_root.offset_right = -24.0
+	_root.offset_right = -12.0
 	_root.add_theme_constant_override("separation", 8)
 	add_child(_root)
 
@@ -361,14 +361,14 @@ func _build_main_badge() -> void:
 
 	var status_panel := PanelContainer.new()
 	status_panel.name = "WorldStatusDetails"
-	status_panel.custom_minimum_size = Vector2(420.0, 112.0)
+	status_panel.custom_minimum_size = Vector2(340.0, 112.0)
 	status_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	status_panel.add_theme_stylebox_override("panel", _make_surface_style())
 	content.add_child(status_panel)
 
 	var details := HBoxContainer.new()
 	details.name = "WorldStatusDetailsContent"
-	details.add_theme_constant_override("separation", 14)
+	details.add_theme_constant_override("separation", 12)
 	status_panel.add_child(details)
 
 	_day_count_label = Label.new()
@@ -381,35 +381,44 @@ func _build_main_badge() -> void:
 	_day_count_label.add_theme_color_override("font_color", Color("#E9E2CC"))
 	details.add_child(_day_count_label)
 
-	var weather_stack := VBoxContainer.new()
+	var weather_stack := HBoxContainer.new()
 	weather_stack.name = "WeatherIndicator"
-	weather_stack.custom_minimum_size.x = 76.0
+	weather_stack.custom_minimum_size.x = 112.0
 	weather_stack.alignment = BoxContainer.ALIGNMENT_CENTER
-	weather_stack.add_theme_constant_override("separation", 1)
+	weather_stack.add_theme_constant_override("separation", 8)
 	details.add_child(weather_stack)
-	_weather_icon = _make_icon_texture_rect("WeatherIcon", Vector2(64.0, 64.0))
-	weather_stack.add_child(_weather_icon)
+	var weather_visual := CenterContainer.new()
+	weather_visual.custom_minimum_size = Vector2(48.0, 48.0)
+	weather_stack.add_child(weather_visual)
+	_weather_icon = _make_icon_texture_rect("WeatherIcon", Vector2(48.0, 48.0))
+	weather_visual.add_child(_weather_icon)
 	_weather_fallback = Label.new()
 	_weather_fallback.name = "WeatherFallback"
-	_weather_fallback.add_theme_font_size_override("font_size", 42)
+	_weather_fallback.add_theme_font_size_override("font_size", 36)
 	_weather_fallback.add_theme_color_override("font_color", Color("#E9E2CC"))
 	_weather_fallback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_weather_fallback.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_weather_fallback.visible = false
-	weather_stack.add_child(_weather_fallback)
+	weather_visual.add_child(_weather_fallback)
 	_weather_label = Label.new()
 	_weather_label.name = "WeatherLabel"
 	_weather_label.text = "Cloudy"
-	_weather_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_weather_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_weather_label.add_theme_font_size_override("font_size", 14)
 	_weather_label.add_theme_color_override("font_color", Color("#E9E2CC"))
 	weather_stack.add_child(_weather_label)
 
-	_compass_icon = _make_icon_texture_rect("CompassIcon", Vector2(72.0, 72.0))
+	var compass_pivot := Control.new()
+	compass_pivot.name = "CompassPivot"
+	compass_pivot.custom_minimum_size = Vector2(64.0, 64.0)
+	compass_pivot.size = Vector2(64.0, 64.0)
+	details.add_child(compass_pivot)
+	_compass_icon = _make_icon_texture_rect("CompassIcon", Vector2(64.0, 64.0))
 	_compass_icon.texture = _load_texture(ICON_PATHS["compass"])
-	_compass_icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	_compass_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	details.add_child(_compass_icon)
+	_compass_icon.position = Vector2.ZERO
+	_compass_icon.size = Vector2(64.0, 64.0)
+	_compass_icon.pivot_offset = Vector2(32.0, 32.0)
+	compass_pivot.add_child(_compass_icon)
 
 
 func _make_hero_card_style() -> StyleBoxFlat:
@@ -426,8 +435,8 @@ func _make_hero_card_style() -> StyleBoxFlat:
 func _build_notifications_panel() -> void:
 	_notifications_panel = PanelContainer.new()
 	_notifications_panel.name = "NotificationsPanel"
-	_notifications_panel.custom_minimum_size = Vector2(520.0, 0.0)
-	_notifications_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_notifications_panel.custom_minimum_size = Vector2(462.0, 0.0)
+	_notifications_panel.size_flags_horizontal = Control.SIZE_SHRINK_END
 	_notifications_panel.add_theme_stylebox_override("panel", _make_surface_style())
 	_root.add_child(_notifications_panel)
 	_event_panel = _notifications_panel
@@ -489,7 +498,7 @@ func _build_notifications_panel() -> void:
 
 func _make_surface_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#233030", 0.48)
+	style.bg_color = Color("#233030", 0.30)
 	style.set_corner_radius_all(12)
 	style.content_margin_left = 16.0
 	style.content_margin_right = 16.0
