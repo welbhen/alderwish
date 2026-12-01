@@ -1,6 +1,6 @@
 # World Status HUD — Designer Asset Installation
 
-All designer-supplied World Status HUD PNGs are committed under `assets/ui/world_status/` in the current Phase 0 feature branch. Preserve these filenames and directory boundaries when replacing or adding artwork.
+All designer-supplied World Status HUD PNGs are committed under `assets/ui/world_status/`. Preserve these filenames and directory boundaries when replacing or adding artwork. Phase 0 asset integration and final in-engine visual review have been completed by the project owner.
 
 ```text
 assets/ui/world_status/
@@ -68,7 +68,7 @@ Supported IDs and filenames:
 
 The event appears in the same prioritized queue as other recent events, using the discovery panel, matching illustration, location name, and optional subtitle. Its default display duration is eight seconds. The event is an IMPORTANT-priority DISCOVERY. Re-publishing the same location ID and name while its event is still queued extends its lifetime instead of adding a duplicate.
 
-The area system remains responsible for detecting first entry/discovery and deciding when to publish. The HUD only presents the event; it does not track visited locations or decide whether a region is new. See [World Status HUD Architecture & Integration Specification](../architecture/WORLD_STATUS_HUD_SPEC.md) for API contracts and ownership boundaries.
+The area system remains responsible for detecting first entry/discovery and deciding when to publish. The HUD only presents the event; it does not track visited locations or decide whether a region is new. The API argument is `location_type` (not a persistent location identifier); the supplied type selects the corresponding `location_<type>.png` artwork. See [World Status HUD Architecture & Integration Specification](../architecture/WORLD_STATUS_HUD_SPEC.md) for API contracts and ownership boundaries.
 
 ## Other supplied icons
 
@@ -88,4 +88,4 @@ Open the project in Godot 4.7.2 Standard and allow the editor to import the PNG 
 - Event queue ordering and fade timing.
 - Main scene at 1920 × 1080 and a smaller window size.
 
-The assets are present in the PR branch. The design-aligned HUD implementation is committed, but in-engine visual verification at target resolutions is still required.
+The assets are integrated. The project owner has completed final Godot 4.7.2 visual verification, including the final aligned panel widths, reduced transparent surfaces, weather icon/label row, compass pivot, and type-specific location discovery artwork.
