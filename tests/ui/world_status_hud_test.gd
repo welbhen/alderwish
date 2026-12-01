@@ -47,7 +47,7 @@ func _test_visual_hierarchy(hud: WorldStatusHUD) -> void:
 	_assert(hud._root.get_child(1).name == "NotificationsPanel", "notifications panel is stacked below the badge")
 	var badge_content := hud._main_badge.get_child(0) as HBoxContainer
 	var celestial_card := badge_content.get_node("DayNightCard") as PanelContainer
-	_assert(celestial_card.custom_minimum_size == Vector2(112.0, 112.0), "day/night card matches hero portrait dimensions")
+	_assert(celestial_card.custom_minimum_size == Vector2(88.0, 88.0), "day/night card uses the compact frame dimensions")
 	var hero_style := celestial_card.get_theme_stylebox("panel") as StyleBoxFlat
 	_assert(hero_style != null, "day/night card uses hero portrait styling")
 	if hero_style != null:
@@ -56,13 +56,18 @@ func _test_visual_hierarchy(hud: WorldStatusHUD) -> void:
 	var celestial_indicator := celestial_card.get_node("DayNightCenter/DayNightIndicator") as Control
 	var day_icon := celestial_indicator.get_node("DayIcon") as TextureRect
 	var night_icon := celestial_indicator.get_node("NightIcon") as TextureRect
-	_assert(day_icon.custom_minimum_size == Vector2(78.0, 78.0), "sun icon is prominent inside the hero card")
-	_assert(night_icon.custom_minimum_size == Vector2(78.0, 78.0), "moon icon is prominent inside the hero card")
+	_assert(day_icon.custom_minimum_size == Vector2(62.0, 62.0), "sun icon is centered inside the compact frame")
+	_assert(night_icon.custom_minimum_size == Vector2(62.0, 62.0), "moon icon is centered inside the compact frame")
 	_assert(day_icon.texture != null and night_icon.texture != null, "both celestial textures are loaded")
 	var status_panel := badge_content.get_node("WorldStatusDetails") as PanelContainer
-	_assert(status_panel.custom_minimum_size == Vector2(340.0, 112.0), "status details panel has the enlarged layout width")
+	_assert(status_panel.custom_minimum_size == Vector2(340.0, 88.0), "status details panel matches the compact celestial frame height")
 	_assert(hud._weather_icon.custom_minimum_size == Vector2(48.0, 48.0), "weather icon fits beside its label")
 	_assert(hud._weather_label.get_parent() is HBoxContainer, "weather label is beside the icon")
+	var details := badge_content.get_node("WorldStatusDetails/WorldStatusDetailsContent") as HBoxContainer
+	_assert(details.alignment == BoxContainer.ALIGNMENT_CENTER, "status indicators are centered as a group")
+	_assert(details.get_node("DayCounterCenter") is CenterContainer, "day counter is centered vertically")
+	_assert(details.get_node("CompassCenter") is CenterContainer, "compass is centered vertically alongside the day and weather indicators")
+	_assert(details.get_node("CompassCenter/CompassPivot").size == Vector2(64.0, 64.0), "compass rotation pivot keeps a fixed centered footprint")
 	_assert(hud._notifications_panel.custom_minimum_size.x == 462.0, "notifications panel matches the combined badge width")
 	_assert(hud._main_badge.get_child(0).get_node("WorldStatusDetails").custom_minimum_size.x == 340.0, "status panel is compact")
 	_assert(hud._compass_icon.custom_minimum_size == Vector2(64.0, 64.0), "compass has a compact display size")
