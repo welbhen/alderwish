@@ -15,7 +15,7 @@ func _process(_delta: float) -> void:
 	var mouse_position := get_viewport().get_mouse_position()
 	var ray_origin := camera.project_ray_origin(mouse_position)
 	var ray_direction := camera.project_ray_normal(mouse_position)
-    
+	
 	var ground_height: float = (get_parent() as CharacterBody3D).global_position.y
 	var ground_plane := Plane(Vector3.UP, ground_height)
 	var intersection = ground_plane.intersects_ray(ray_origin, ray_direction)
