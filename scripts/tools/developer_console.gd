@@ -311,7 +311,7 @@ func _navigate_history(direction: int) -> void:
 
 func _append_output(message: String) -> void:
 	_output.append_text(message + "\n")
-	_output_scroll.call_deferred("set_v_scroll", 2147483647)
+	_scroll_output_to_bottom.call_deferred()
 
 
 func _refresh_developer_mode() -> void:
@@ -352,3 +352,11 @@ func _on_command_input_mouse_exited() -> void:
 	var pointer := get_node_or_null("../PointerPresenter") as PointerPresenter
 	if pointer != null:
 		pointer.set_text_input_hovered(false)
+
+
+func _scroll_output_to_bottom() -> void:
+	# RichTextLabel recalculates its content height during the next layout pass.
+	await get_tree().process_frame
+	if not is_instance_valid(_output_scroll):
+		return
+	_output_scroll.scroll_vertical = int(_output_scroll.get_v_scroll_bar().max_value)
