@@ -1,0 +1,71 @@
+# Copyright 2026 Welberth Marques
+# github.com/welbhen/alderwish
+# SPDX-License-Identifier: LicenseRef-Alderwish-Proprietary
+
+extends SceneTree
+
+const MainScene = preload("res://scenes/main/main.tscn")
+
+var _failures: Array[String] = []
+
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+
+func _run() -> void:
+	var main := MainScene.instantiate()
+	root.add_child(main)
+	await process_frame
+	await process_frame
+
+	var console := main.get_node("HUDLayer/DeveloperConsole") as DeveloperConsole
+	var player_health := main.get_node("Player/HealthComponent") as HealthComponent
+	var enemy_health := main.get_node("DummyRegularEnemy/HealthComponent") as HealthComponent
+	var world_hud := main.get_node("HUDLayer/WorldStatusHUD") as WorldStatusHUD
+
+	_assert(console != null and console.visible, "console is visible on startup")
+	_assert(GameSettings.developer_console_enabled, "developer mode defaults to enabled")
+	_assert(not GameSettings.achievements_allowed, "achievements are disabled in developer mode")
+
+	player_health.receive_damage(30.0, &"physical")
+	var heal_result := console.execute_command("heal 20")
+	_assert(bool(heal_result["success"]), "player heal command succeeds")
+	_assert(is_equal_approx(player_health.current_health, 90.0), "player heal command restores the requested amount")
+
+	enemy_health.receive_damage(40.0, &"physical")
+	var enemy_heal_result := console.execute_command("heal dummy_regular_enemy 15")
+	_assert(bool(enemy_heal_result["success"]), "enemy heal command resolves a stable enemy ID")
+	_assert(is_equal_approx(enemy_health.current_health, 75.0), "enemy heal command restores enemy health")
+
+	var spawn_result := console.execute_command("spawn dummy_regular_enemy")
+	_assert(bool(spawn_result["success"]), "registered dummy enemy can be spawned")
+	_assert(main.get_children().filter(func(node: Node) -> bool: return node.name.begins_with("DummyRegularEnemy")).size() == 2, "spawn creates an enemy instance")
+
+	_assert(bool(console.execute_command("day")["success"]), "day command executes")
+	_assert(world_hud._current_day_night_state == WorldStatusHUD.DayNightState.DAY, "day command updates HUD state")
+	_assert(bool(console.execute_command("night")["success"]), "night command executes")
+	_assert(world_hud._current_day_night_state == WorldStatusHUD.DayNightState.NIGHT, "night command updates HUD state")
+	_assert(bool(console.execute_command("weather rain")["success"]), "supported weather command executes")
+	_assert(world_hud._current_weather_id == "rain", "weather command updates HUD state")
+	_assert(bool(console.execute_command("notification magic A portal opens")["success"]), "notification command accepts multi-word text")
+	_assert(world_hud._event_queue.any(func(entry: Dictionary) -> bool: return entry["message"] == "A portal opens"), "notification is published through World Status HUD")
+
+	_assert(not bool(console.execute_command("weather fog")["success"]), "unsupported weather is rejected")
+	_assert(not bool(console.execute_command("heal -5")["success"]), "invalid healing amount is rejected")
+	_assert(not bool(console.execute_command("unknown command")["success"]), "unknown command returns an error")
+
+	main.queue_free()
+	await process_frame
+	if _failures.is_empty():
+		print("PASS: developer console tests")
+		quit(0)
+	else:
+		for failure in _failures:
+			push_error(failure)
+		quit(1)
+
+
+func _assert(condition: bool, message: String) -> void:
+	if not condition:
+		_failures.append("FAIL: " + message)
