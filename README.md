@@ -114,6 +114,8 @@ assets/
 
 docs/
 ├── architecture/             # Technical architecture and decisions
+├── testing/                   # Test-scene and validation notes
+├── ui/                        # UI asset handoffs
 ├── brand/                    # Brand book and visual identity guidance
 └── game-design/              # Game vision and project planning
 
