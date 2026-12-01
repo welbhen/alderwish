@@ -71,12 +71,12 @@ Specification: [Player Movement, Camera Rotation & Animation Foundation](docs/ar
 - [ ] Integrate skill, item-use, inventory, and pause requests with their owning gameplay/UI systems.
 - [ ] Run automated tests and validate the main scene in Godot 4.7.2.
 - [x] Implement API-first World Status HUD presenter and mount it independently in the main HUD layer.
-- [x] Add day/night crossfade, weather/location/contextual indicator APIs, camera-relative compass, persistent objective, and prioritized temporary event feed.
+- [x] Add day/night crossfade, hero-matched 112×112 day/night card, enlarged weather/compass indicators, Day X counter, persistent quest, and temporary notification feed.
 - [x] Add World Status HUD contract tests and CI step (execution pending).
 - [x] Add all supplied World Status HUD icon, panel, and six location illustration PNG assets to the documented asset paths.
 - [x] Add location discovery notifications to the Recent Events feed with illustration, name, optional subtitle, priority, aggregation, and timed dismissal.
 - [x] Document World Status HUD ownership boundaries, scene integration, public APIs, signals, event behavior, asset mapping, and validation status in [World Status HUD Specification](docs/architecture/WORLD_STATUS_HUD_SPEC.md).
-- [ ] Review layout, compass direction, icon scale, location illustration cropping, and notification timing in Godot 4.7.2.
+- [ ] Verify enlarged HUD at 1920×1080 and smaller window sizes, including weather fallback, compass legibility, quest/notification layout, and discovery illustration cropping in Godot 4.7.2.
 
 **Deliverable:** A functional, replaceable pointer and input-request foundation plus an API-first World Status HUD. It does not implement weapon attacks, object behavior, inventory, pause UI, skill execution, item consumption, world simulation, quest progression, or area-discovery persistence.
 
