@@ -70,10 +70,8 @@ var _quest_label: Label
 var _objective_panel: PanelContainer
 var _event_panel: PanelContainer
 var _event_list: VBoxContainer
-var _context_container: HBoxContainer
 var _event_queue: Array[Dictionary] = []
 var _active_tweens: Dictionary = {}
-var _context_icons: Dictionary = {}
 var _last_compass_angle: float = INF
 var _current_day_night_state: int = DayNightState.DAY
 var _current_day_count: int = 1
@@ -165,27 +163,6 @@ func set_current_objective(objective: String, quest_title: String = "") -> void:
 	_objective_panel.visible = not clean_objective.is_empty()
 	_notifications_panel.visible = _has_notification_content()
 	objective_changed.emit(clean_objective, _quest_label.text)
-
-
-## Add/remove contextual indicators without reserving permanent slots for inactive states.
-func set_contextual_indicator(identifier: String, texture: Texture2D, tooltip: String = "") -> void:
-	var key := identifier.strip_edges()
-	if key.is_empty() or texture == null:
-		return
-	var icon: TextureRect = _context_icons.get(key) as TextureRect
-	if icon == null:
-		icon = _make_icon_texture_rect("Context_" + key, indicator_icon_size)
-		_context_container.add_child(icon)
-		_context_icons[key] = icon
-	icon.texture = texture
-	icon.tooltip_text = tooltip
-	icon.visible = true
-
-
-func clear_contextual_indicator(identifier: String) -> void:
-	var icon: TextureRect = _context_icons.get(identifier) as TextureRect
-	if icon != null:
-		icon.visible = false
 
 
 ## Gameplay publishers submit concise presentation events; the HUD evaluates no gameplay rules.
