@@ -1,6 +1,6 @@
 # Pointer & Interaction Foundation
 
-**Status:** Initial Phase 0 implementation submitted for review. Runtime validation and artwork installation pending.
+**Status:** Phase 0 complete. Pointer implementation, six designer-supplied PNG assets, automated CI tests, and project-owner Godot 4.7.2 runtime validation are complete.
 **Engine:** Godot 4.7.2 Standard / GDScript
 **Design source:** ALDERWISH Cursor, Controls & Interaction Design Handoff v2.0
 
@@ -51,9 +51,9 @@ A Godot-rendered Control hides the OS cursor and draws the contextual pointer at
 
 The combat-reticle API is available through set_attack_active(bool), but no active attack lifecycle exists yet to drive it. Hovering an enemy does not show the reticle.
 
-## Required image assets
+## Integrated image assets
 
-Place the six designer-supplied PNGs at these exact paths:
+The six designer-supplied PNGs are integrated at these exact paths:
 
 ```
 assets/
@@ -67,20 +67,25 @@ assets/
         └── reticle_combat.png
 ```
 
-The project owner will add these binary files in a separate commit. Until then, PointerPresenter reports missing resources and draws no image for the missing state. The source code and scene references are already configured for these paths.
+The assets are present and loaded by `PointerPresenter`.
 
-## Known limitations and intentionally open decisions
+## Deferred integration boundaries
 
-- No exact attack or interaction range is invented. Gameplay owners must update target availability/range state or validate requests authoritatively.
-- No final overlap priority or occlusion policy is selected.
-- The resolver's current ray query is a first-hit prototype; world-geometry occlusion is not yet implemented.
-- Pointer image size (32 × 32) and reticle size (28 × 28) are prototype defaults, not final approved dimensions.
-- The cursor presenter currently uses the original pointer texture aspect ratio only as stored image data; final scaling and hotspot review require the real PNGs in-engine.
-- The reticle is not yet driven by an attack lifecycle.
-- Skill, item, inventory, and pause signals have no gameplay/UI consumers yet.
+The following work is intentionally delegated to later gameplay owners and does not block Phase 0 completion:
+
+- Combat and interaction systems must perform authoritative range/availability validation; the pointer's range state is advisory.
+- Combat attack lifecycle must call `PointerPresenter.set_attack_active()` to display the combat reticle during active attacks.
+- Skill, item-use, inventory, and pause requests are emitted as typed signals; their owning systems will consume them when implemented.
+- A production overlap-priority and world-occlusion policy should be decided before complex production interactions. The current resolver is a first-hit ray-query implementation.
+
+## Remaining design constraints
+
+- No exact attack or interaction range is invented; gameplay owners must validate requests authoritatively.
+- The resolver currently uses a first-hit query; world-geometry occlusion and target overlap policy remain future design work.
+- Pointer image size (32 × 32) and reticle size (28 × 28) remain configurable prototype defaults; further tuning can happen alongside combat implementation.
 - Right-click and held-primary behavior remain unassigned.
 - No automatic approach or click-to-move is implemented.
 
 ## Validation
 
-Automated tests are included for target availability and primary-action request dispatch, including out-of-range delegation and unavailable-target rejection. The tests must be run in Godot 4.7.2; no test or runtime success is claimed by this document.
+Automated pointer tests are included in `.github/workflows/godot-tests.yml` and passed on the completed Phase 0 revision. The project owner also completed Godot 4.7.2 runtime validation of the main scene and pointer presentation. The remaining items above are integration/design dependencies for later systems, not outstanding Phase 0 validation.

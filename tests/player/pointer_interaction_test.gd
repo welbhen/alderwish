@@ -38,19 +38,28 @@ func _test_target_availability() -> void:
 
 
 func _test_action_dispatch_contract() -> void:
+	var test_root := Node.new()
+	root.add_child(test_root)
+
+	var resolver := Node.new()
+	resolver.name = "PointerTargetResolver"
+	resolver.set_script(ResolverScript)
+	test_root.add_child(resolver)
+
 	var controller := Node.new()
 	controller.set_script(InteractionControllerScript)
-	root.add_child(controller)
+	test_root.add_child(controller)
+
+	var owner := Node3D.new()
+	test_root.add_child(owner)
 	var target := Area3D.new()
 	target.set_script(PointerTargetScript)
 	target.target_type = PointerTargetScript.TargetType.ENEMY
-	controller.add_child(target)
-	var owner := Node3D.new()
-	target.add_child(owner)
+	owner.add_child(target)
 
 	var attacks: Array[Node] = []
 	controller.attack_requested.connect(func(actor: Node) -> void: attacks.append(actor))
-	controller._resolver = _FakeResolver.new(target)
+	resolver.current_target = target
 	controller._request_primary_action()
 	_assert(attacks.size() == 1 and attacks[0] == owner, "enemy request emits attack request")
 
@@ -61,14 +70,7 @@ func _test_action_dispatch_contract() -> void:
 	target.set_action_state(false, true)
 	controller._request_primary_action()
 	_assert(attacks.size() == 2, "unavailable target does not dispatch attack")
-	controller.queue_free()
-
-
-class _FakeResolver:
-	extends RefCounted
-	var current_target: PointerTarget
-	func _init(target: PointerTarget) -> void:
-		current_target = target
+	test_root.queue_free()
 
 
 func _assert(condition: bool, message: String) -> void:
