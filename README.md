@@ -29,6 +29,7 @@ Phase 0 — Pointer & Interaction Foundation is complete. Its pointer/input requ
 Phase 1 — Technical Foundation is the active project phase. The initial movement, isometric camera, and mouse-aim foundation has been implemented; production character asset integration remains pending. The Health & Damage foundation and its automated tests have been implemented; this does not mean the weapon/hit-detection combat loop is complete.
 
 The following work remains planned:
+- Run Godot 4.7.2 import, automated, and in-game traversal validation for the forest clearing.
 - Acquire and integrate the production player character assets for Phase 1.
 - Implement weapon attacks, hit detection, and the first production enemy combat loop in Phase 2.
 - Build the first exploration area for the _Forgotten Forest_ vertical slice.
