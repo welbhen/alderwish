@@ -69,12 +69,12 @@ func _build_console() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_panel = PanelContainer.new()
 	_panel.name = "ConsolePanel"
-	_panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	_panel.anchor_left = 1.0
-	_panel.anchor_right = 1.0
-	_panel.offset_left = -PANEL_WIDTH
+	_panel.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	_panel.anchor_left = 0.0
+	_panel.anchor_right = 0.0
+	_panel.offset_left = 12.0
 	_panel.offset_top = 18.0
-	_panel.offset_right = -12.0
+	_panel.offset_right = PANEL_WIDTH + 12.0
 	_panel.custom_minimum_size = Vector2(PANEL_WIDTH, 0.0)
 	var style := StyleBoxFlat.new()
 	style.bg_color = PANEL_COLOR
@@ -134,7 +134,7 @@ func execute_command(raw_command: String) -> Dictionary:
 	var command := parts[0].to_lower()
 	match command:
 		"help":
-			return _success("Commands: heal, spawn, give, notification, day, night, weather, level_up, level_down, skill.")
+			return _success("Commands: heal, spawn, give, notification, day, night, weather, level_up, level_down, skill. See docs/development/DEVELOPER_CONSOLE_COMMANDS.md.")
 		"heal":
 			return _execute_heal(parts)
 		"spawn":
