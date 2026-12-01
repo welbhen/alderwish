@@ -25,7 +25,6 @@ const ICON_PATHS := {
 	"rain": ASSET_ROOT + "icons/icon_weather_rain.png",
 	"snow": ASSET_ROOT + "icons/icon_weather_snow.png",
 	"storm": ASSET_ROOT + "icons/icon_weather_storm.png",
-	"location": ASSET_ROOT + "icons/icon_location.png",
 	"compass": ASSET_ROOT + "icons/icon_compass.png",
 	"notification": ASSET_ROOT + "icons/icon_warning.png",
 	"positive": ASSET_ROOT + "icons/icon_discovery_star.png",
@@ -41,14 +40,6 @@ const LOCATION_IMAGE_PATHS := {
 	"forest": ASSET_ROOT + "locations/location_forest.png",
 	"mountains": ASSET_ROOT + "locations/location_mountains.png",
 	"ruins_dungeon": ASSET_ROOT + "locations/location_ruins_dungeon.png",
-}
-const PANEL_PATHS := {
-	EventCategory.NOTIFICATION: ASSET_ROOT + "panels/panel_event_notification.png",
-	EventCategory.POSITIVE: ASSET_ROOT + "panels/panel_event_positive.png",
-	EventCategory.IMPORTANT: ASSET_ROOT + "panels/panel_event_important.png",
-	EventCategory.DISCOVERY: ASSET_ROOT + "panels/panel_event_discovery.png",
-	EventCategory.MAGIC: ASSET_ROOT + "panels/panel_event_magic.png",
-	EventCategory.CRITICAL: ASSET_ROOT + "panels/panel_event_critical.png",
 }
 
 @export var camera_path: NodePath = NodePath("../../CameraRig/Camera3D")
@@ -494,7 +485,7 @@ func _rebuild_event_feed() -> void:
 			title.text = str(entry["message"])
 			title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			title.add_theme_font_size_override("font_size", 13)
-			title.add_theme_color_override("font_color", Color("#F0D9A8"))
+			title.add_theme_color_override("font_color", _category_color(int(entry["category"])))
 			text_stack.add_child(title)
 			var subtitle := Label.new()
 			subtitle.text = str(entry["subtitle"])
