@@ -53,6 +53,26 @@ func _run() -> void:
 	interaction._unhandled_input(skill_event)
 	_assert(requested_skills.is_empty(), "skill hotkeys are ignored while console input is focused")
 
+	var escape_event := InputEventKey.new()
+	escape_event.keycode = KEY_ESCAPE
+	escape_event.pressed = true
+	console._input(escape_event)
+	_assert(not console.visible, "Escape closes the developer console")
+	_assert(not player._is_text_input_focused(), "Escape releases text focus and restores gameplay keyboard input")
+
+	var toggle_event := InputEventKey.new()
+	toggle_event.keycode = KEY_QUOTELEFT
+	toggle_event.pressed = true
+	console._unhandled_input(toggle_event)
+	_assert(console.visible and player._is_text_input_focused(), "tilde reopens the console and restores command focus")
+	var outside_click := InputEventMouseButton.new()
+	outside_click.button_index = MOUSE_BUTTON_LEFT
+	outside_click.pressed = true
+	outside_click.position = console.get_node("ConsolePanel").global_position + console.get_node("ConsolePanel").size + Vector2(20.0, 20.0)
+	console._input(outside_click)
+	_assert(not console.visible, "clicking outside the console closes it")
+	_assert(not player._is_text_input_focused(), "outside click releases text focus and restores gameplay keyboard input")
+
 	command_input.release_focus()
 	player_health.receive_damage(30.0, &"physical")
 	var heal_result := console.execute_command("heal 20")
