@@ -24,7 +24,7 @@ The game is being developed with **Godot 4.7.2 Standard** and **GDScript**. Its 
 
 <sub>Early development — Phase 0 implementation in review; Phase 1 technical foundation remains active.</sub>
 
-Phase 0 — Pointer & Interaction Foundation is under review in [PR #17](https://github.com/welbhen/alderwish/pull/17). The branch includes the pointer interaction contracts and the API-first World Status HUD, including day/night, weather, compass, location indicator, objective, prioritized event feed, and location discovery cards. The designer-supplied pointer and World Status HUD PNG assets are included in that branch.
+Phase 0 — Pointer & Interaction Foundation is under review in [PR #17](https://github.com/welbhen/alderwish/pull/17). The branch includes the pointer interaction contracts and an enlarged API-first World Status HUD. Its day/night card matches the 112×112 PlayerHUD hero portrait; weather and compass indicators are enlarged, and temporary preview content shows a sample quest and three notifications. The designer-supplied pointer and World Status HUD PNG assets are included in that branch.
 
 Phase 1 — Technical Foundation remains the active project phase. The initial movement, isometric camera, and mouse-aim foundation has been implemented; production character asset integration remains pending. The Health & Damage foundation and its automated tests have been implemented; this does not mean the weapon/hit-detection combat loop is complete.
 
