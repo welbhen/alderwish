@@ -1,6 +1,6 @@
 # World Status HUD — Architecture & Integration Specification
 
-**Status:** Enlarged HUD review revision committed to PR #17; CI and in-engine visual verification pending.  
+**Status:** Phase 0 complete. Automated CI passed and the project owner completed final Godot 4.7.2 runtime and visual validation.  
 **Engine:** Godot 4.7.2 Standard / GDScript  
 **Scene:** `res://scenes/ui/world_status_hud.tscn`  
 **Implementation:** `res://scripts/ui/world_status_hud.gd`  
@@ -14,14 +14,16 @@ The World Status HUD is a reusable presentation component mounted under the main
 
 The HUD is anchored to the top-right with two vertically stacked components, aligned to a common right edge:
 
-1. **Main Badge** — persistent top-right composition. The day/night card is exactly 112×112 px and matches the PlayerHUD hero portrait styling (warm brown fill, 3 px gold border, 18 px corners, soft shadow). The sun/moon artwork is 78×78 px. Beside it, a 380×112 px status panel contains the Day X counter, a 64×64 px weather icon and label, and a 96×96 px compass. Its contents are exactly:
+1. **Main Badge** — persistent top-right composition, right-aligned with the viewport. The day/night card is 88×88 px and uses the PlayerHUD hero portrait styling (warm brown fill, 3 px gold border, 18 px corners, soft shadow). The sun/moon artwork is 62×62 px. Beside it, a 340×88 px status panel contains the Day X counter, a 48×48 px weather icon with its label to the right, and a 64×64 px compass. The combined Main Badge width is 438 px. Its contents are exactly:
    - Day/night icon (crossfaded sun/moon).
    - A textual `Day X` counter.
    - Current weather icon.
    - Camera-relative compass.
-2. **Notifications Panel** — one shared rounded translucent green-charcoal surface (`#233030`, approximately 80% opacity) containing:
+2. **Notifications Panel** — one shared rounded translucent green-charcoal surface (`#233030`, 30% opacity) containing:
    - Persistent current quest row first, when an objective is active.
    - Temporary notification rows below the quest row, newest/highest priority first.
+
+The Main Badge and Notifications Panel share the same 438 px width. The day/weather/compass panel and celestial card share an 88 px height. The weather icon and label are horizontally arranged. The compass texture rotates around a fixed 32×32 px center pivot inside a 64×64 px container; its position remains fixed while heading changes.
 
 The main badge intentionally does not show location names or contextual indicators. Location is communicated through temporary discovery notifications.
 
@@ -118,21 +120,21 @@ Categories: `NOTIFICATION`, `POSITIVE`, `IMPORTANT`, `DISCOVERY`, `MAGIC`, `CRIT
 ### Location discovery
 
 ```gdscript
-publish_location_discovery(location_id: String, location_name: String,
+publish_location_discovery(location_type: String, location_name: String,
     subtitle: String = "", duration_override: float = 8.0) -> void
 ```
 
-Supported IDs: `sand_desert`, `snow`, `city`, `forest`, `mountains`, `ruins_dungeon`. The method resolves the matching illustration, rejects unknown/missing assets or blank names, and enqueues an IMPORTANT-priority DISCOVERY notification. The area system decides whether a location is newly discovered; the HUD does not persist visited regions.
+Supported location types: `sand_desert`, `snow`, `city`, `forest`, `mountains`, `ruins_dungeon`. The type selects `assets/ui/world_status/locations/location_<type>.png`. The method rejects unknown/missing assets or blank names and enqueues an IMPORTANT-priority DISCOVERY notification. The area system decides whether a location is newly discovered; the HUD does not persist visited regions.
 
 ## 5. Assets
 
-All approved icons and location illustrations remain in `assets/ui/world_status/`. The HUD uses separate PNG textures for sun/moon, weather, compass, quest scroll, notification categories, and location discovery illustrations.
+All approved icons and location illustrations remain in `assets/ui/world_status/`. The HUD uses separate PNG textures for sun/moon, weather, compass, quest scroll, notification categories, and location discovery illustrations. Location discovery artwork is selected by the `location_type` argument.
 
 The former individual notification-panel textures are retained in the asset directory for possible future use, but this design intentionally uses a single shared runtime panel surface rather than a background texture per notification. The notification panel surface and quest-row tint are native `StyleBoxFlat` fills; text remains dynamic.
 
 ## 6. Validation
 
-The automated test runner is `res://tests/ui/world_status_hud_test.gd`. It covers:
+The automated test runner is `res://tests/ui/world_status_hud_test.gd`. It passed in GitHub Actions on the completed Phase 0 revision and covers:
 - Main Badge and Notifications Panel hierarchy.
 - Main Badge required content and absence of location indicator.
 - Shared panel surface, quest-row placement, and temporary notification placement.
@@ -142,8 +144,8 @@ The automated test runner is `res://tests/ui/world_status_hud_test.gd`. It cover
 - Event capacity, priority, validation, aggregation, and lifetime refresh.
 - Supported and unsupported location discovery.
 
-The GitHub Actions workflow runs the project tests using Godot 4.7.2. In-engine visual review is still required at 1920×1080 and a smaller window size, including bright/dark world backgrounds, compass rotation, long localized strings, discovery illustration cropping, and notification transitions.
+The project owner completed in-engine visual review in Godot 4.7.2, including panel alignment/transparency, readable typography, weather layout, fixed compass rotation pivot, and type-specific discovery illustrations.
 
 ## 7. Ownership boundaries
 
-The world clock owns day count and day/night state; weather simulation owns weather; player/camera systems supply orientation; quest systems own active objectives; gameplay systems publish transient notifications. The HUD is presentation-only. `show_preview_content` is enabled by default for the current review and displays cloudy weather, a sample quest, and three long-lived sample notifications. Disable it when real world-clock, weather, quest, and notification publishers are integrated.
+The world clock owns day count and day/night state; weather simulation owns weather; player/camera systems supply orientation; quest systems own active objectives; gameplay systems publish transient notifications. The HUD is presentation-only. `show_preview_content` is enabled by default and displays cloudy weather, a sample quest, and three long-lived sample notifications (including a forest discovery using `location_forest.png`). Disable it when real world-clock, weather, quest, and notification publishers are integrated.
