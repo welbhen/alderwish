@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/tools/developer_console.gd" id="1_console"]
+
+[node name="DeveloperConsole" type="Control"]
+script = ExtResource("1_console")
+initially_visible = true
