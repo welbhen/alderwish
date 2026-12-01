@@ -59,12 +59,12 @@ current = true
 
 [node name="WorldStatusHUD" parent="HUDLayer" instance=ExtResource("10_world_status_hud")]
 
-[node name="DeveloperConsole" parent="HUDLayer" instance=ExtResource("11_developer_console")]
-
 [node name="BossHealthBar" parent="HUDLayer" instance=ExtResource("7_boss_health_bar")]
 
 [node name="PointerPresenter" type="Control" parent="HUDLayer"]
 script = ExtResource("9_pointer_presenter")
+
+[node name="DeveloperConsole" parent="HUDLayer" instance=ExtResource("11_developer_console")]
 
 
 [node name="DummyRegularEnemy" parent="." instance=ExtResource("4_regular_enemy")]
