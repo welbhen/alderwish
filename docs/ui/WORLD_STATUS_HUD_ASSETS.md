@@ -72,9 +72,9 @@ The area system remains responsible for detecting first entry/discovery and deci
 
 ## Other supplied icons
 
-The compact location icon beside the compass uses `icon_location.png` by default. Future biome/region variants can be passed to `WorldStatusHUD.set_location(region_name, texture)`.
+Location names are not displayed in the Main Badge. Area discovery is presented through the matching location illustration in the shared temporary-notification feed. The `set_location()` API retains and signals the location name for integration, but does not render it in this HUD design.
 
-The currency, chest, combat swords, defense shield, healing, quest-book, and quest-scroll icons are retained in the shared asset folder but are not currently consumed by this World Status HUD. Keep them for their relevant future HUD/menu components; do not remove them as unused assets.
+The quest-scroll icon is used in the persistent quest row. The currency, chest, combat swords, defense shield, healing, and quest-book icons remain available for their relevant future HUD/menu components.
 
 The six pointer PNGs are a separate asset group under `assets/ui/cursor/` and are documented in [Pointer & Interaction Foundation](../architecture/POINTER_INTERACTION_FOUNDATION.md).
 
@@ -88,4 +88,4 @@ Open the project in Godot 4.7.2 Standard and allow the editor to import the PNG 
 - Event queue ordering and fade timing.
 - Main scene at 1920 × 1080 and a smaller window size.
 
-The assets are present in the PR branch, but Godot runtime import and visual validation are not claimed as complete until actually performed.
+The assets are present in the PR branch. The design-aligned HUD implementation is committed, but in-engine visual verification at target resolutions is still required.
