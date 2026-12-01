@@ -16,6 +16,7 @@ func _initialize() -> void:
 func _run() -> void:
 	var main := MainScene.instantiate()
 	root.add_child(main)
+	current_scene = main
 	await process_frame
 	await process_frame
 
@@ -79,6 +80,7 @@ func _run() -> void:
 	_assert(not bool(console.execute_command("unknown command")["success"]), "unknown command returns an error")
 
 	main.queue_free()
+	current_scene = null
 	await process_frame
 	if _failures.is_empty():
 		print("PASS: developer console tests")
