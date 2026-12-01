@@ -33,7 +33,7 @@ const ICON_PATHS := {
 	"magic": ASSET_ROOT + "icons/icon_magic.png",
 	"critical": ASSET_ROOT + "icons/icon_warning.png",
 }
-const LOCATION_IMAGE_PATHS := {
+const LOCATION_TYPE_ICON_PATHS := {
 	"sand_desert": ASSET_ROOT + "locations/location_sand_desert.png",
 	"snow": ASSET_ROOT + "locations/location_snow.png",
 	"city": ASSET_ROOT + "locations/location_city.png",
@@ -194,15 +194,15 @@ func publish_event(
 
 
 ## Publish an area discovery in the Recent Events feed using its authored location illustration.
-## location_id must be one of: sand_desert, snow, city, forest, mountains, ruins_dungeon.
+## location_type must be one of: sand_desert, snow, city, forest, mountains, ruins_dungeon.
 func publish_location_discovery(
-	location_id: String,
+	location_type: String,
 	location_name: String,
 	subtitle: String = "",
 	duration_override: float = 8.0
 ) -> void:
-	var key := location_id.strip_edges().to_lower()
-	var illustration_path: String = LOCATION_IMAGE_PATHS.get(key, "")
+	var key := location_type.strip_edges().to_lower()
+	var illustration_path: String = LOCATION_TYPE_ICON_PATHS.get(key, "")
 	if illustration_path.is_empty() or not ResourceLoader.exists(illustration_path):
 		push_warning("WorldStatusHUD received an unsupported or unavailable location illustration: " + key)
 		return
@@ -278,12 +278,11 @@ func _show_preview_content() -> void:
 	set_day_night_state(DayNightState.DAY, false)
 	set_weather_state("cloudy")
 	set_current_objective("Reach the old watchtower and light its beacon.", "A Light in the Mist")
-	publish_event(
-		EventCategory.DISCOVERY,
-		EventPriority.IMPORTANT,
+	publish_location_discovery(
+		"forest",
 		"Discovered: Whispering Woods",
-		3600.0,
-		"preview:discovery"
+		"Ancient paths awaken beneath the canopy",
+		3600.0
 	)
 	publish_event(
 		EventCategory.POSITIVE,
@@ -442,7 +441,7 @@ func _make_hero_card_style() -> StyleBoxFlat:
 func _build_notifications_panel() -> void:
 	_notifications_panel = PanelContainer.new()
 	_notifications_panel.name = "NotificationsPanel"
-	_notifications_panel.custom_minimum_size = Vector2(462.0, 0.0)
+	_notifications_panel.custom_minimum_size = Vector2(438.0, 0.0)
 	_notifications_panel.size_flags_horizontal = Control.SIZE_SHRINK_END
 	_notifications_panel.add_theme_stylebox_override("panel", _make_surface_style())
 	_root.add_child(_notifications_panel)
