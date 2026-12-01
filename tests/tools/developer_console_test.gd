@@ -64,9 +64,10 @@ func _run() -> void:
 	_assert(bool(enemy_heal_result["success"]), "enemy heal command resolves a stable enemy ID")
 	_assert(is_equal_approx(enemy_health.current_health, 75.0), "enemy heal command restores enemy health")
 
+	var child_count_before_spawn := main.get_child_count()
 	var spawn_result := console.execute_command("spawn dummy_regular_enemy")
 	_assert(bool(spawn_result["success"]), "registered dummy enemy can be spawned")
-	_assert(main.get_children().filter(func(node: Node) -> bool: return node.name.begins_with("DummyRegularEnemy")).size() == 2, "spawn creates an enemy instance")
+	_assert(main.get_child_count() == child_count_before_spawn + 1, "spawn adds one enemy instance to the gameplay scene")
 
 	_assert(bool(console.execute_command("day")["success"]), "day command executes")
 	_assert(world_hud._current_day_night_state == WorldStatusHUD.DayNightState.DAY, "day command updates HUD state")
