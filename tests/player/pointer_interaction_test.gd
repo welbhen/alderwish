@@ -41,12 +41,12 @@ func _test_action_dispatch_contract() -> void:
 	var controller := Node.new()
 	controller.set_script(InteractionControllerScript)
 	root.add_child(controller)
+	var owner := Node3D.new()
+	controller.add_child(owner)
 	var target := Area3D.new()
 	target.set_script(PointerTargetScript)
 	target.target_type = PointerTargetScript.TargetType.ENEMY
-	controller.add_child(target)
-	var owner := Node3D.new()
-	target.add_child(owner)
+	owner.add_child(target)
 
 	var attacks: Array[Node] = []
 	controller.attack_requested.connect(func(actor: Node) -> void: attacks.append(actor))
