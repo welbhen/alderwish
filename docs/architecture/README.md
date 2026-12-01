@@ -29,3 +29,7 @@ The approved gameplay rules and proposed technical boundaries for health, damage
 The specification has been implemented as a reusable HealthComponent foundation with automated tests and CI validation. Weapon attacks, hit detection, and the first complete combat loop remain future work.
 
 Keep decisions explicit. Do not add frameworks or global singletons without a concrete need.
+
+## World Environment
+
+The first forest clearing blockout is documented in [Forest Ground Prototype](FOREST_GROUND_PROTOTYPE.md). The initial scene uses a continuous generated terrain mesh, matching collision, vertex-colored grass/moss/soil zones, a defined dirt path, and provisional perimeter tree blockouts. Runtime validation and production environment asset integration remain pending.
