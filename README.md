@@ -33,6 +33,8 @@ The following work remains planned:
 - Implement weapon attacks, hit detection, and the first production enemy combat loop in Phase 2.
 - Build the first exploration area for the _Forgotten Forest_ vertical slice.
 
+The first 30 × 30 meter Forgotten Forest clearing is now under implementation as a dedicated scene, with generated terrain, a defined path, matching collision, and provisional perimeter trees. Godot runtime validation and production environment art remain pending.
+
 These are development goals, not a claim that the features are already implemented.
 
 ## Design Direction
@@ -99,6 +101,7 @@ You can also open the repository folder directly from Godot's Project Manager.
 ## Documentation
 
 - [docs/architecture/](docs/architecture/) — technical architecture and decisions.
+- [Forest Ground Prototype](docs/architecture/FOREST_GROUND_PROTOTYPE.md) — initial forest clearing design and implementation notes.
 - [World Status HUD Specification](docs/architecture/WORLD_STATUS_HUD_SPEC.md) — ownership boundaries, public API, signals, event queue, location discovery, assets, and validation.
 - [World Status HUD Asset Handoff](docs/ui/WORLD_STATUS_HUD_ASSETS.md) — exact designer PNG paths and location illustration mapping.
 - [Pointer & Interaction Foundation](docs/architecture/POINTER_INTERACTION_FOUNDATION.md) — pointer target, resolver, input request, and cursor presentation contracts.
