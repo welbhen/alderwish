@@ -16,10 +16,52 @@ Reusable UI scenes:
 
 ## World Status HUD
 
-The World Status HUD is independent of PlayerHUD. It observes authoritative gameplay state through presentation APIs. Future world/time, weather, area, quest, combat, inventory, and system owners call the HUD; it does not own or simulate those systems.
+The World Status HUD is independent of PlayerHUD and is mounted under the main scene's `HUDLayer`. It is a presentation-only component: world time, weather, area, quest, and other gameplay owners publish authoritative state through its public API. The HUD does not simulate or own those systems.
 
-See `docs/ui/WORLD_STATUS_HUD_ASSETS.md` for designer PNG paths. Public integration methods and signal contracts are documented in `scripts/ui/world_status_hud.gd`.
+**Implementation:** `scripts/ui/world_status_hud.gd` (`WorldStatusHUD`)  
+**Scene:** `scenes/ui/world_status_hud.tscn`  
+**Architecture/API specification:** [WORLD_STATUS_HUD_SPEC.md](../../docs/architecture/WORLD_STATUS_HUD_SPEC.md)  
+**Asset handoff:** [WORLD_STATUS_HUD_ASSETS.md](../../docs/ui/WORLD_STATUS_HUD_ASSETS.md)
+
+### Public integration API
+
+| Method | Intended publisher / purpose |
+|---|---|
+| `set_day_night_state(state, animate)` | World clock publishes DAY/NIGHT |
+| `set_weather_state(weather_id)` | Weather system publishes cloudy/rain/snow/storm or empty |
+| `set_location(name, texture)` | Area system updates compact location label/icon |
+| `set_camera(camera)` | Camera owner replaces observed compass camera |
+| `set_current_objective(objective, quest_title)` | Quest/tracking system updates persistent objective |
+| `set_contextual_indicator(id, texture, tooltip)` | Gameplay/UI owner adds or updates a contextual icon |
+| `clear_contextual_indicator(id)` | Owner hides its contextual icon |
+| `publish_event(category, priority, message, duration, aggregation_key)` | Any gameplay owner publishes a short-lived feed event |
+| `publish_location_discovery(id, name, subtitle, duration)` | Area/biome owner publishes a location discovery card |
+| `clear_events()` | Owner clears the transient event feed |
+
+Signals:
+- `day_night_state_changed(state)`
+- `weather_state_changed(weather_id)`
+- `location_changed(location_name)`
+- `compass_heading_changed(screen_angle)`
+- `objective_changed(objective, quest_title)`
+- `event_published(category, priority, message)`
+
+### Location discovery
+
+Location discoveries appear inside the existing Recent Events feed, not in a separate popup. The publisher supplies one of the supported IDs: `sand_desert`, `snow`, `city`, `forest`, `mountains`, or `ruins_dungeon`. The card shows the corresponding large illustration, location name, and optional subtitle. The default duration is eight seconds.
+
+The area system—not the HUD—decides whether an entry is a first discovery and when to publish it. The HUD does not persist visited locations.
+
+### Ownership and constraints
+
+- The HUD observes the active camera and rotates the compass; it never controls camera movement.
+- The area system owns region transitions and discovery rules.
+- The quest system owns objective selection and progression.
+- The event feed is transient, prioritized, and capacity-limited; it is not a quest log or persistent history.
+- Floating damage numbers and combat hit feedback are outside this component.
 
 ## Validation
 
-Run the project with Godot 4.7.2 Standard and inspect the main scene at 1920 × 1080 and a smaller window size. Automated tests cover state and queue contracts; runtime visual tuning requires in-engine review.
+Automated contract tests are in `tests/ui/world_status_hud_test.gd` and are included in `.github/workflows/godot-tests.yml`. The test runner covers objective and weather states, event queue capacity/priority/validation, and location discovery mappings/rejections.
+
+Tests have been added but are not claimed as passing until the CI workflow or Godot 4.7.2 runner has actually executed. Runtime visual review remains required at 1920 × 1080 and a smaller window size, including compass direction, layout, texture cropping, and notification fade behavior.
