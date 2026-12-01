@@ -360,7 +360,7 @@ func _update_compass_heading() -> void:
 		return
 	# Project world north into camera space; the authored compass point faces screen-up.
 	var north_in_camera := _camera.global_basis.inverse() * Vector3.FORWARD
-	var angle := atan2(north_in_camera.x, -north_in_camera.y)
+	var angle := atan2(north_in_camera.x, north_in_camera.y)
 	if is_finite(angle) and not is_equal_approx(angle, _last_compass_angle):
 		_compass_icon.rotation = angle
 		_last_compass_angle = angle
