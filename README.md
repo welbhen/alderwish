@@ -22,15 +22,13 @@ The game is being developed with **Godot 4.7.2 Standard** and **GDScript**. Its 
 
 ## Project Status
 
-<sub>Early development — Phase 0 implementation in review; Phase 1 technical foundation remains active.</sub>
+<sub>Early development — Phase 0 complete and owner-validated; Phase 1 technical foundation active.</sub>
 
-Phase 0 — Pointer & Interaction Foundation is under review in [PR #17](https://github.com/welbhen/alderwish/pull/17). The branch includes the pointer interaction contracts and an enlarged API-first World Status HUD. Its day/night card matches the 112×112 PlayerHUD hero portrait; weather and compass indicators are enlarged, and temporary preview content shows a sample quest and three notifications. The designer-supplied pointer and World Status HUD PNG assets are included in that branch.
+Phase 0 — Pointer & Interaction Foundation is complete. Its pointer/input request contracts, six pointer assets, API-first World Status HUD, and World Status artwork are implemented. Automated GitHub Actions checks passed, and the project owner completed the final Godot 4.7.2 runtime and visual validation. The final World Status layout uses an 88×88 day/night card, a 340×88 day/weather/compass panel, and a 438 px notifications panel; location discovery events display artwork selected by location type.
 
-Phase 1 — Technical Foundation remains the active project phase. The initial movement, isometric camera, and mouse-aim foundation has been implemented; production character asset integration remains pending. The Health & Damage foundation and its automated tests have been implemented; this does not mean the weapon/hit-detection combat loop is complete.
+Phase 1 — Technical Foundation is the active project phase. The initial movement, isometric camera, and mouse-aim foundation has been implemented; production character asset integration remains pending. The Health & Damage foundation and its automated tests have been implemented; this does not mean the weapon/hit-detection combat loop is complete.
 
-Godot 4.7.2 runtime review of the current Phase 0 HUD/pointer work is still pending. The following work remains planned:
-
-- Complete Phase 0 review and remaining pointer request integrations.
+The following work remains planned:
 - Acquire and integrate the production player character assets for Phase 1.
 - Implement weapon attacks, hit detection, and the first production enemy combat loop in Phase 2.
 - Build the first exploration area for the _Forgotten Forest_ vertical slice.
