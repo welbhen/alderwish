@@ -33,6 +33,14 @@ const ICON_PATHS := {
 	"magic": ASSET_ROOT + "icons/icon_magic.png",
 	"critical": ASSET_ROOT + "icons/icon_warning.png",
 }
+const LOCATION_IMAGE_PATHS := {
+	"sand_desert": ASSET_ROOT + "locations/location_sand_desert.png",
+	"snow": ASSET_ROOT + "locations/location_snow.png",
+	"city": ASSET_ROOT + "locations/location_city.png",
+	"forest": ASSET_ROOT + "locations/location_forest.png",
+	"mountains": ASSET_ROOT + "locations/location_mountains.png",
+	"ruins_dungeon": ASSET_ROOT + "locations/location_ruins_dungeon.png",
+}
 const PANEL_PATHS := {
 	EventCategory.NOTIFICATION: ASSET_ROOT + "panels/panel_event_notification.png",
 	EventCategory.POSITIVE: ASSET_ROOT + "panels/panel_event_positive.png",
@@ -181,6 +189,47 @@ func publish_event(
 	duration_override: float = -1.0,
 	aggregation_key: String = ""
 ) -> void:
+	_enqueue_event(category, priority, message, duration_override, aggregation_key)
+
+
+## Publish an area discovery in the Recent Events feed using its authored location illustration.
+## location_id must be one of: sand_desert, snow, city, forest, mountains, ruins_dungeon.
+func publish_location_discovery(
+	location_id: String,
+	location_name: String,
+	subtitle: String = "",
+	duration_override: float = 8.0
+) -> void:
+	var key := location_id.strip_edges().to_lower()
+	var illustration_path: String = LOCATION_IMAGE_PATHS.get(key, "")
+	if illustration_path.is_empty() or not ResourceLoader.exists(illustration_path):
+		push_warning("WorldStatusHUD received an unsupported or unavailable location illustration: " + key)
+		return
+	var clean_name := location_name.strip_edges()
+	if clean_name.is_empty():
+		return
+	_enqueue_event(
+		EventCategory.DISCOVERY,
+		EventPriority.IMPORTANT,
+		clean_name,
+		duration_override,
+		"location:" + key,
+		"location_discovery",
+		subtitle.strip_edges(),
+		illustration_path
+	)
+
+
+func _enqueue_event(
+	category: int,
+	priority: int,
+	message: String,
+	duration_override: float,
+	aggregation_key: String,
+	event_type: String = "message",
+	subtitle: String = "",
+	illustration_path: String = ""
+) -> void:
 	if category < EventCategory.NOTIFICATION or category > EventCategory.CRITICAL:
 		push_warning("WorldStatusHUD ignored an unsupported event category.")
 		return
@@ -196,12 +245,15 @@ func publish_event(
 	if not aggregation_key.is_empty():
 		for entry in _event_queue:
 			if entry["aggregation_key"] == aggregation_key and entry["message"] == clean_message:
-				entry["remaining"] = maxf(entry["remaining"], duration)
+				entry["remaining"] = maxf(float(entry["remaining"]), duration)
 				return
 	_event_queue.append({
+		"type": event_type,
 		"category": category,
 		"priority": priority,
 		"message": clean_message,
+		"subtitle": subtitle,
+		"illustration_path": illustration_path,
 		"remaining": duration,
 		"duration": duration,
 		"aggregation_key": aggregation_key,
@@ -211,7 +263,6 @@ func publish_event(
 	_trim_event_queue()
 	_rebuild_event_feed()
 	event_published.emit(category, priority, clean_message)
-
 
 func clear_events() -> void:
 	_event_queue.clear()
@@ -407,8 +458,9 @@ func _rebuild_event_feed() -> void:
 		child.queue_free()
 	_event_panel.visible = not _event_queue.is_empty()
 	for entry in _event_queue:
+		var is_location_discovery: bool = entry.get("type", "message") == "location_discovery"
 		var row := Control.new()
-		row.custom_minimum_size.y = 34.0
+		row.custom_minimum_size.y = 62.0 if is_location_discovery else 34.0
 		var panel_path: String = PANEL_PATHS.get(int(entry["category"]), PANEL_PATHS[EventCategory.NOTIFICATION])
 		var background := TextureRect.new()
 		background.texture = _load_texture(panel_path)
@@ -421,20 +473,44 @@ func _rebuild_event_feed() -> void:
 		content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		content.offset_left = 8.0
 		content.offset_right = -8.0
-		content.add_theme_constant_override("separation", 6)
+		content.add_theme_constant_override("separation", 8)
 		content.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(content)
-		var icon := _make_icon_texture_rect("EventIcon", Vector2(20.0, 20.0))
-		var icon_key: String = _category_key(int(entry["category"]))
-		icon.texture = _load_texture(ICON_PATHS[icon_key])
-		content.add_child(icon)
-		var message := Label.new()
-		message.text = str(entry["message"])
-		message.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		message.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		message.add_theme_font_size_override("font_size", 12)
-		message.add_theme_color_override("font_color", Color("#E9E2CC"))
-		content.add_child(message)
+		if is_location_discovery:
+			var illustration := _make_icon_texture_rect("LocationIllustration", Vector2(48.0, 48.0))
+			illustration.texture = _load_texture(str(entry["illustration_path"]))
+			illustration.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			content.add_child(illustration)
+			var text_stack := VBoxContainer.new()
+			text_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			text_stack.alignment = BoxContainer.ALIGNMENT_CENTER
+			text_stack.add_theme_constant_override("separation", 1)
+			content.add_child(text_stack)
+			var title := Label.new()
+			title.text = str(entry["message"])
+			title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			title.add_theme_font_size_override("font_size", 13)
+			title.add_theme_color_override("font_color", Color("#F0D9A8"))
+			text_stack.add_child(title)
+			var subtitle := Label.new()
+			subtitle.text = str(entry["subtitle"])
+			subtitle.visible = not subtitle.text.is_empty()
+			subtitle.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			subtitle.add_theme_font_size_override("font_size", 10)
+			subtitle.add_theme_color_override("font_color", Color("#E9E2CC"))
+			text_stack.add_child(subtitle)
+		else:
+			var icon := _make_icon_texture_rect("EventIcon", Vector2(20.0, 20.0))
+			var icon_key: String = _category_key(int(entry["category"]))
+			icon.texture = _load_texture(ICON_PATHS[icon_key])
+			content.add_child(icon)
+			var message := Label.new()
+			message.text = str(entry["message"])
+			message.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			message.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			message.add_theme_font_size_override("font_size", 12)
+			message.add_theme_color_override("font_color", Color("#E9E2CC"))
+			content.add_child(message)
 		_event_list.add_child(row)
 		var fade_delay := maxf(0.0, float(entry["remaining"]) - 0.7)
 		var fade := create_tween()
