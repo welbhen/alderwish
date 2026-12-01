@@ -22,18 +22,18 @@ The game is being developed with **Godot 4.7.2 Standard** and **GDScript**. Its 
 
 ## Project Status
 
-<sub>Early development — technical foundation validated.</sub>
+<sub>Early development — Phase 0 implementation in review; Phase 1 technical foundation remains active.</sub>
 
-The initial movement prototype has been implemented, merged, and runtime-validated in Godot 4.7.2. It establishes the current technical baseline: a playable environment, camera-relative player movement, a fixed orthographic isometric camera, and mouse-directed aiming that is independent of movement. Runtime validation was reported by the project owner.
+Phase 0 — Pointer & Interaction Foundation is under review in [PR #17](https://github.com/welbhen/alderwish/pull/17). The branch includes the pointer interaction contracts and the API-first World Status HUD, including day/night, weather, compass, location indicator, objective, prioritized event feed, and location discovery cards. The designer-supplied pointer and World Status HUD PNG assets are included in that branch.
 
-The next planned milestone is **Phase 2 — Combat Foundation**. The gameplay rules and technical boundaries for the Health & Damage Foundation have now been approved and documented; implementation and automated tests remain pending.
+Phase 1 — Technical Foundation remains the active project phase. The initial movement, isometric camera, and mouse-aim foundation has been implemented; production character asset integration remains pending. The Health & Damage foundation and its automated tests have been implemented; this does not mean the weapon/hit-detection combat loop is complete.
 
-The following work remains planned:
+Godot 4.7.2 runtime review of the current Phase 0 HUD/pointer work is still pending. The following work remains planned:
 
-- Health, damage, modifiers, healing, and timed effects.
-- Weapon attack lifecycle and hit detection.
-- A first enemy combatant and a complete player-versus-enemy combat loop.
-- The first exploration area in the _Forgotten Forest_ vertical slice.
+- Complete Phase 0 review and remaining pointer request integrations.
+- Acquire and integrate the production player character assets for Phase 1.
+- Implement weapon attacks, hit detection, and the first production enemy combat loop in Phase 2.
+- Build the first exploration area for the _Forgotten Forest_ vertical slice.
 
 These are development goals, not a claim that the features are already implemented.
 
@@ -101,6 +101,9 @@ You can also open the repository folder directly from Godot's Project Manager.
 ## Documentation
 
 - [docs/architecture/](docs/architecture/) — technical architecture and decisions.
+- [World Status HUD Specification](docs/architecture/WORLD_STATUS_HUD_SPEC.md) — ownership boundaries, public API, signals, event queue, location discovery, assets, and validation.
+- [World Status HUD Asset Handoff](docs/ui/WORLD_STATUS_HUD_ASSETS.md) — exact designer PNG paths and location illustration mapping.
+- [Pointer & Interaction Foundation](docs/architecture/POINTER_INTERACTION_FOUNDATION.md) — pointer target, resolver, input request, and cursor presentation contracts.
 - [Health & Damage Foundation](docs/architecture/HEALTH_AND_DAMAGE_SPEC.md) — approved health, damage, modifier, healing, buff/debuff, and death rules.
 - [docs/brand/](docs/brand/) — visual identity, brand constraints, and approved palette.
 - [docs/game-design/](docs/game-design/) — game vision, concepts, and prototype scope.
