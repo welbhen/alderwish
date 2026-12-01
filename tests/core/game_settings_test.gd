@@ -20,6 +20,7 @@ func _run() -> void:
 	_test_default_and_persistence()
 	_test_legacy_preference_migration()
 	_test_invalid_stored_value_uses_default()
+	_test_developer_mode_persistence()
 	_remove_test_config()
 
 	if _failures == 0:
@@ -135,6 +136,27 @@ func _test_invalid_stored_value_uses_default() -> void:
 		"invalid stored type falls back to the enabled default"
 	)
 	settings.free()
+
+
+func _test_developer_mode_persistence() -> void:
+	var settings: Variant = _make_settings()
+	_expect(settings.developer_console_enabled, "developer console is enabled by default for development")
+	_expect(not settings.achievements_allowed, "achievements are suppressed while developer mode is enabled")
+	var changes: Array[bool] = []
+	settings.developer_console_enabled_changed.connect(
+		func(enabled: bool) -> void:
+			changes.append(enabled)
+	)
+	_expect(settings.set_developer_console_enabled(false), "developer mode can be disabled and persisted")
+	_expect(settings.achievements_allowed, "achievements are allowed when developer mode is disabled")
+	_expect(changes.size() == 1 and not changes[0], "developer mode change emits one signal")
+	settings.free()
+
+	var reloaded: Variant = _make_settings()
+	_expect(not reloaded.developer_console_enabled, "developer mode preference survives reload")
+	_expect(reloaded.achievements_allowed, "achievement eligibility follows persisted developer mode")
+	_expect(reloaded.set_developer_console_enabled(true), "developer mode can be re-enabled")
+	reloaded.free()
 
 
 func _remove_test_config() -> void:
