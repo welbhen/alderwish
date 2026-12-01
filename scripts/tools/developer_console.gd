@@ -240,7 +240,10 @@ func _execute_weather(parts: PackedStringArray) -> Dictionary:
 
 
 func _get_player() -> Node3D:
-	return get_tree().current_scene.get_node_or_null("Player") as Node3D
+	var gameplay_scene := get_tree().current_scene
+	if gameplay_scene == null:
+		return null
+	return gameplay_scene.get_node_or_null("Player") as Node3D
 
 
 func _get_player_health() -> HealthComponent:
@@ -256,7 +259,10 @@ func _find_enemy_health(enemy_id: String) -> HealthComponent:
 	var path: NodePath = enemy_paths.get(enemy_id.to_lower(), NodePath())
 	if path.is_empty():
 		return null
-	var enemy := get_tree().current_scene.get_node_or_null(path)
+	var gameplay_scene := get_tree().current_scene
+	if gameplay_scene == null:
+		return null
+	var enemy := gameplay_scene.get_node_or_null(path)
 	if enemy == null:
 		return null
 	return enemy.get_node_or_null("HealthComponent") as HealthComponent
