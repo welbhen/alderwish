@@ -22,6 +22,8 @@ The console must call public APIs owned by gameplay systems. It must not duplica
 - Rounded corners and the World Status notifications surface color (`#233030`, 30% opacity).
 - Visible by default when developer mode is enabled.
 - Backtick/tilde toggles visibility; the input receives focus when opened.
+- Escape closes the console and releases command-input focus.
+- A left-click outside the console closes it and releases command-input focus; the click is allowed to continue to the underlying gameplay/UI input path.
 - Up/down navigate command history.
 - While a `LineEdit` or `TextEdit` owns GUI focus, player movement and keyboard gameplay actions are suppressed. This prevents typed characters (including skill, item, inventory, and pause bindings) from triggering gameplay.
 - The console does not pause the game.
