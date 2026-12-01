@@ -54,7 +54,7 @@ const PANEL_PATHS := {
 @export_range(0.1, 2.0, 0.05) var celestial_crossfade_seconds: float = 0.45
 @export_range(1, 4, 1) var visible_event_capacity: int = 4
 @export var objective_panel_size := Vector2(480.0, 45.0)
-@export var event_feed_size := Vector2(480.0, 180.0)
+@export var event_feed_size := Vector2(480.0, 220.0)
 @export var indicator_icon_size := Vector2(42.0, 42.0)
 @export var compass_icon_size := Vector2(42.0, 42.0)
 
