@@ -101,13 +101,15 @@ Pointer specification: [Pointer & Interaction Foundation](docs/architecture/POIN
 
 - [x] Add persisted developer-console setting to GameSettings (enabled by default).
 - [x] Expose achievement eligibility as disabled while developer mode is enabled.
-- [x] Add top-right developer console panel matching World Status notification transparency.
+- [x] Add top-left developer console panel matching World Status notification transparency.
 - [x] Add backtick/tilde visibility toggle and command history navigation.
+- [x] Suppress movement and gameplay keyboard actions while console text input is focused.
 - [x] Implement command parsing, help, feedback, and validation.
 - [x] Implement player/enemy healing, allowlisted dummy enemy spawning, notification publishing, and HUD day/night/weather controls.
 - [x] Reserve inventory, item spawning, skill, and level commands with explicit unavailable-system responses until their owning systems exist.
 - [x] Add automated settings and console integration tests to CI.
 - [x] Document developer console architecture and command ownership.
+- [x] Add a canonical Markdown command reference with syntax, examples, IDs, and availability.
 
 **Validation remaining:** Run the Godot 4.7.2 CI workflow and verify console focus, tilde toggling, panel placement, and command execution in the running game.
 
