@@ -359,4 +359,6 @@ func _scroll_output_to_bottom() -> void:
 	await get_tree().process_frame
 	if not is_instance_valid(_output_scroll):
 		return
-	_output_scroll.scroll_vertical = int(_output_scroll.get_v_scroll_bar().max_value)
+	var vertical_scrollbar := _output_scroll.get_v_scroll_bar()
+	var maximum_scroll := vertical_scrollbar.max_value - vertical_scrollbar.page
+	_output_scroll.scroll_vertical = int(maxf(0.0, maximum_scroll))
