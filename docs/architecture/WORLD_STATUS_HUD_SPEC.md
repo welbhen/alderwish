@@ -19,7 +19,7 @@ The HUD is anchored to the top-right with two vertically stacked components, ali
    - A textual `Day X` counter.
    - Current weather icon.
    - Camera-relative compass.
-2. **Notifications Panel** — one shared rounded translucent green-charcoal surface (`#233030`, 30% opacity) containing:
+2. **Notifications Panel** — one shared rounded translucent green-charcoal surface (`#233030`, 30% opacity), 438 px wide to align exactly with the Main Badge, containing:
    - Persistent current quest row first, when an objective is active.
    - Temporary notification rows below the quest row, newest/highest priority first.
 
