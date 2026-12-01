@@ -7,12 +7,14 @@
 [ext_resource type="Script" path="res://scripts/world/forest/forest_ground_builder.gd" id="1_builder"]
 [ext_resource type="PackedScene" path="res://scenes/world/forest/forest_tree_blockout.tscn" id="2_tree"]
 
-[node name="ForestGround" type="StaticBody3D"]
+[node name="ForestGround" type="Node3D"]
+
+[node name="Terrain" type="StaticBody3D" parent="."]
 script = ExtResource("1_builder")
 
-[node name="TerrainMesh" type="MeshInstance3D" parent="."]
+[node name="TerrainMesh" type="MeshInstance3D" parent="Terrain"]
 
-[node name="TerrainCollision" type="CollisionShape3D" parent="."]
+[node name="TerrainCollision" type="CollisionShape3D" parent="Terrain"]
 
 [node name="Trees" type="Node3D" parent="."]
 
