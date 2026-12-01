@@ -123,6 +123,8 @@ func _test_legacy_preference_migration() -> void:
 
 
 func _test_invalid_stored_value_uses_default() -> void:
+	# Keep this malformed preference in the shared fixture: later tests verify
+	# that one invalid setting does not prevent unrelated preferences loading.
 	var config := ConfigFile.new()
 	config.set_value("ui", "show_enemy_health_bars", "true")
 	_expect(
