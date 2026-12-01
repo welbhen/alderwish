@@ -243,12 +243,12 @@ func _enqueue_event(
 	if not is_finite(duration) or duration <= 0.0:
 		return
 \tif not aggregation_key.is_empty():
-\t\tfor entry in _event_queue:
-\t\t\tif entry["aggregation_key"] == aggregation_key and entry["message"] == clean_message:
-\t\t\t\tentry["remaining"] = maxf(float(entry["remaining"]), duration)
-\t\t\t\t_rebuild_event_feed()
-\t\t\t\tevent_published.emit(category, priority, clean_message)
-\t\t\t\treturn
+		for entry in _event_queue:
+			if entry["aggregation_key"] == aggregation_key and entry["message"] == clean_message:
+				entry["remaining"] = maxf(float(entry["remaining"]), duration)
+				_rebuild_event_feed()
+				event_published.emit(category, priority, clean_message)
+				return
 	_event_queue.append({
 		"type": event_type,
 		"category": category,
