@@ -361,20 +361,20 @@ func _build_main_badge() -> void:
 
 	var status_panel := PanelContainer.new()
 	status_panel.name = "WorldStatusDetails"
-	status_panel.custom_minimum_size = Vector2(380.0, 112.0)
+	status_panel.custom_minimum_size = Vector2(420.0, 112.0)
 	status_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	status_panel.add_theme_stylebox_override("panel", _make_surface_style())
 	content.add_child(status_panel)
 
 	var details := HBoxContainer.new()
 	details.name = "WorldStatusDetailsContent"
-	details.add_theme_constant_override("separation", 20)
+	details.add_theme_constant_override("separation", 14)
 	status_panel.add_child(details)
 
 	_day_count_label = Label.new()
 	_day_count_label.name = "DayCounter"
 	_day_count_label.text = "Day 1"
-	_day_count_label.custom_minimum_size.x = 72.0
+	_day_count_label.custom_minimum_size.x = 76.0
 	_day_count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_day_count_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_day_count_label.add_theme_font_size_override("font_size", 19)
@@ -383,7 +383,7 @@ func _build_main_badge() -> void:
 
 	var weather_stack := VBoxContainer.new()
 	weather_stack.name = "WeatherIndicator"
-	weather_stack.custom_minimum_size.x = 68.0
+	weather_stack.custom_minimum_size.x = 76.0
 	weather_stack.alignment = BoxContainer.ALIGNMENT_CENTER
 	weather_stack.add_theme_constant_override("separation", 1)
 	details.add_child(weather_stack)
@@ -401,12 +401,14 @@ func _build_main_badge() -> void:
 	_weather_label.name = "WeatherLabel"
 	_weather_label.text = "Cloudy"
 	_weather_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_weather_label.add_theme_font_size_override("font_size", 11)
+	_weather_label.add_theme_font_size_override("font_size", 14)
 	_weather_label.add_theme_color_override("font_color", Color("#E9E2CC"))
 	weather_stack.add_child(_weather_label)
 
-	_compass_icon = _make_icon_texture_rect("CompassIcon", Vector2(96.0, 96.0))
+	_compass_icon = _make_icon_texture_rect("CompassIcon", Vector2(72.0, 72.0))
 	_compass_icon.texture = _load_texture(ICON_PATHS["compass"])
+	_compass_icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_compass_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	details.add_child(_compass_icon)
 
 
@@ -424,7 +426,7 @@ func _make_hero_card_style() -> StyleBoxFlat:
 func _build_notifications_panel() -> void:
 	_notifications_panel = PanelContainer.new()
 	_notifications_panel.name = "NotificationsPanel"
-	_notifications_panel.custom_minimum_size = Vector2(480.0, 0.0)
+	_notifications_panel.custom_minimum_size = Vector2(520.0, 0.0)
 	_notifications_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_notifications_panel.add_theme_stylebox_override("panel", _make_surface_style())
 	_root.add_child(_notifications_panel)
@@ -438,7 +440,7 @@ func _build_notifications_panel() -> void:
 	_objective_panel = PanelContainer.new()
 	_objective_panel.name = "CurrentQuestRow"
 	var objective_style := StyleBoxFlat.new()
-	objective_style.bg_color = Color("#2A4E3E", 0.32)
+	objective_style.bg_color = Color("#2A4E3E", 0.22)
 	objective_style.set_corner_radius_all(7)
 	objective_style.content_margin_left = 8.0
 	objective_style.content_margin_right = 8.0
@@ -452,7 +454,7 @@ func _build_notifications_panel() -> void:
 	objective_row.add_theme_constant_override("separation", 10)
 	_objective_panel.add_child(objective_row)
 
-	var quest_icon := _make_icon_texture_rect("QuestIcon", Vector2(24.0, 24.0))
+	var quest_icon := _make_icon_texture_rect("QuestIcon", Vector2(28.0, 28.0))
 	quest_icon.texture = _load_texture(ASSET_ROOT + "icons/icon_quest_scroll.png")
 	objective_row.add_child(quest_icon)
 
@@ -463,14 +465,14 @@ func _build_notifications_panel() -> void:
 
 	_quest_label = Label.new()
 	_quest_label.name = "QuestTitle"
-	_quest_label.add_theme_font_size_override("font_size", 10)
+	_quest_label.add_theme_font_size_override("font_size", 14)
 	_quest_label.add_theme_color_override("font_color", Color("#B8C6B5"))
 	_quest_label.visible = false
 	objective_text_stack.add_child(_quest_label)
 
 	_objective_label = Label.new()
 	_objective_label.name = "ObjectiveText"
-	_objective_label.add_theme_font_size_override("font_size", 14)
+	_objective_label.add_theme_font_size_override("font_size", 17)
 	_objective_label.add_theme_color_override("font_color", Color("#F0D9A8"))
 	_objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_objective_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -487,12 +489,12 @@ func _build_notifications_panel() -> void:
 
 func _make_surface_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#233030", 0.80)
+	style.bg_color = Color("#233030", 0.48)
 	style.set_corner_radius_all(12)
-	style.content_margin_left = 12.0
-	style.content_margin_right = 12.0
-	style.content_margin_top = 9.0
-	style.content_margin_bottom = 9.0
+	style.content_margin_left = 16.0
+	style.content_margin_right = 16.0
+	style.content_margin_top = 12.0
+	style.content_margin_bottom = 12.0
 	return style
 
 
@@ -516,13 +518,26 @@ func _load_texture(path: String) -> Texture2D:
 func _update_compass_heading() -> void:
 	if not is_instance_valid(_camera) or not is_instance_valid(_compass_icon):
 		return
-	# Project world north into camera space; the authored compass point faces screen-up.
-	var north_in_camera := _camera.global_basis.inverse() * Vector3.FORWARD
-	var angle := atan2(north_in_camera.x, north_in_camera.y)
+	# Compare world north with the camera's horizontal screen axes. Removing
+	# pitch prevents vertical camera tilt from skewing the compass heading.
+	var angle := _calculate_compass_angle(_camera)
 	if is_finite(angle) and not is_equal_approx(angle, _last_compass_angle):
 		_compass_icon.rotation = angle
 		_last_compass_angle = angle
 		compass_heading_changed.emit(angle)
+
+
+func _calculate_compass_angle(camera: Camera3D) -> float:
+	var camera_forward := -camera.global_basis.z
+	camera_forward.y = 0.0
+	if camera_forward.length_squared() < 0.000001:
+		return 0.0
+	camera_forward = camera_forward.normalized()
+	var camera_right := camera.global_basis.x
+	camera_right.y = 0.0
+	camera_right = camera_right.normalized()
+	var world_north := Vector3.FORWARD
+	return atan2(world_north.dot(camera_right), world_north.dot(camera_forward))
 
 
 func _default_event_duration(priority: int) -> float:
@@ -577,16 +592,16 @@ func _rebuild_event_feed() -> void:
 	for entry in _event_queue:
 		var is_location_discovery: bool = entry.get("type", "message") == "location_discovery"
 		var row := Control.new()
-		row.custom_minimum_size.y = 62.0 if is_location_discovery else 34.0
+		row.custom_minimum_size.y = 68.0 if is_location_discovery else 40.0
 		var content := HBoxContainer.new()
 		content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		content.offset_left = 8.0
 		content.offset_right = -8.0
-		content.add_theme_constant_override("separation", 8)
+		content.add_theme_constant_override("separation", 10)
 		content.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		row.add_child(content)
 		if is_location_discovery:
-			var illustration := _make_icon_texture_rect("LocationIllustration", Vector2(48.0, 48.0))
+			var illustration := _make_icon_texture_rect("LocationIllustration", Vector2(52.0, 52.0))
 			illustration.texture = _load_texture(str(entry["illustration_path"]))
 			illustration.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 			content.add_child(illustration)
@@ -598,18 +613,18 @@ func _rebuild_event_feed() -> void:
 			var title := Label.new()
 			title.text = str(entry["message"])
 			title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-			title.add_theme_font_size_override("font_size", 13)
+			title.add_theme_font_size_override("font_size", 16)
 			title.add_theme_color_override("font_color", _category_color(int(entry["category"])))
 			text_stack.add_child(title)
 			var subtitle := Label.new()
 			subtitle.text = str(entry["subtitle"])
 			subtitle.visible = not subtitle.text.is_empty()
 			subtitle.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-			subtitle.add_theme_font_size_override("font_size", 10)
+			subtitle.add_theme_font_size_override("font_size", 13)
 			subtitle.add_theme_color_override("font_color", Color("#E9E2CC"))
 			text_stack.add_child(subtitle)
 		else:
-			var icon := _make_icon_texture_rect("EventIcon", Vector2(20.0, 20.0))
+			var icon := _make_icon_texture_rect("EventIcon", Vector2(24.0, 24.0))
 			var icon_key: String = _category_key(int(entry["category"]))
 			icon.texture = _load_texture(ICON_PATHS[icon_key])
 			content.add_child(icon)
@@ -617,7 +632,7 @@ func _rebuild_event_feed() -> void:
 			message.text = str(entry["message"])
 			message.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			message.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-			message.add_theme_font_size_override("font_size", 12)
+			message.add_theme_font_size_override("font_size", 16)
 			message.add_theme_color_override("font_color", _category_color(int(entry["category"])))
 			content.add_child(message)
 		_event_list.add_child(row)
