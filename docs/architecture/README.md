@@ -20,12 +20,12 @@ This directory contains the technical architecture and decision records for ALDE
 5. Mouse-directed aiming.
 6. First playable validation.
 
-The initial movement and aiming foundation is implemented and runtime-validated. The next planned milestone is the combat foundation, starting with health and damage.
+Phase 0 — Pointer & Interaction Foundation is complete: pointer/input contracts, designer assets, and the API-first World Status HUD are implemented; automated CI passed and the project owner completed Godot runtime/visual validation. Phase 1 — Technical Foundation is active. The initial movement and aiming foundation is implemented and runtime-validated; production character asset integration remains pending.
 
 ## Combat Foundation
 
 The approved gameplay rules and proposed technical boundaries for health, damage modifiers, damage categories, healing, buffs, debuffs, and death are documented in [Health & Damage Foundation](HEALTH_AND_DAMAGE_SPEC.md).
 
-That document is a specification, not an implementation. The first implementation should follow its approved rules, add automated tests, and avoid expanding gameplay scope without approval.
+The specification has been implemented as a reusable HealthComponent foundation with automated tests and CI validation. Weapon attacks, hit detection, and the first complete combat loop remain future work.
 
 Keep decisions explicit. Do not add frameworks or global singletons without a concrete need.
