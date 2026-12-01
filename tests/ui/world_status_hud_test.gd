@@ -60,9 +60,13 @@ func _test_visual_hierarchy(hud: WorldStatusHUD) -> void:
 	_assert(night_icon.custom_minimum_size == Vector2(78.0, 78.0), "moon icon is prominent inside the hero card")
 	_assert(day_icon.texture != null and night_icon.texture != null, "both celestial textures are loaded")
 	var status_panel := badge_content.get_node("WorldStatusDetails") as PanelContainer
-	_assert(status_panel.custom_minimum_size == Vector2(420.0, 112.0), "status details panel has the enlarged layout width")
-	_assert(hud._weather_icon.custom_minimum_size == Vector2(64.0, 64.0), "weather icon has an enlarged display size")
-	_assert(hud._compass_icon.custom_minimum_size == Vector2(72.0, 72.0), "compass has an enlarged display size")
+	_assert(status_panel.custom_minimum_size == Vector2(340.0, 112.0), "status details panel has the enlarged layout width")
+	_assert(hud._weather_icon.custom_minimum_size == Vector2(48.0, 48.0), "weather icon fits beside its label")
+	_assert(hud._weather_label.get_parent() is HBoxContainer, "weather label is beside the icon")
+	_assert(hud._notifications_panel.custom_minimum_size.x == 462.0, "notifications panel matches the combined badge width")
+	_assert(hud._main_badge.get_child(0).get_node("WorldStatusDetails").custom_minimum_size.x == 340.0, "status panel is compact")
+	_assert(hud._compass_icon.custom_minimum_size == Vector2(64.0, 64.0), "compass has a compact display size")
+	_assert(hud._compass_icon.pivot_offset == Vector2(32.0, 32.0), "compass rotates around its fixed center")
 	_assert(hud._compass_icon.texture != null, "compass texture is loaded")
 	_assert(hud._quest_label.get_theme_font_size("font_size") >= 14, "quest title uses readable typography")
 	_assert(hud._objective_label.get_theme_font_size("font_size") >= 16, "objective uses readable typography")
@@ -71,7 +75,7 @@ func _test_visual_hierarchy(hud: WorldStatusHUD) -> void:
 	var panel_style := hud._notifications_panel.get_theme_stylebox("panel") as StyleBoxFlat
 	_assert(panel_style != null, "notifications panel uses a shared rounded surface")
 	if panel_style != null:
-		_assert(panel_style.bg_color.is_equal_approx(Color("#233030", 0.48)), "shared panel uses translucent green-charcoal")
+		_assert(panel_style.bg_color.is_equal_approx(Color("#233030", 0.30)), "shared panel uses translucent green-charcoal")
 	_assert(hud._objective_panel.get_parent() == hud._notifications_panel.get_child(0), "quest row is inside the shared notifications panel")
 	_assert(hud._event_list.get_parent() == hud._notifications_panel.get_child(0), "temporary events share the notifications panel")
 	var quest_row_style := hud._objective_panel.get_theme_stylebox("panel") as StyleBoxFlat
