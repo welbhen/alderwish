@@ -6,11 +6,6 @@
 ;   [section] ; section goes between []
 ;   param=value ; assign values to parameters
 
-; ALDERWISH — Godot 4.7.2 project
-; Copyright 2026 Welberth Marques
-; github.com/welbhen/alderwish
-; SPDX-License-Identifier: LicenseRef-Alderwish-Proprietary
-
 config_version=5
 
 [application]
