@@ -16,12 +16,14 @@ func _initialize() -> void:
 func _run() -> void:
 	var main := MainScene.instantiate()
 	root.add_child(main)
-	current_scene = main
 	await process_frame
 	await process_frame
 
 	var game_settings := root.get_node("GameSettings")
 	var console := main.get_node("HUDLayer/DeveloperConsole") as DeveloperConsole
+	_assert(not bool(console.execute_command("heal 5").get("success", false)), "health commands fail cleanly without an active gameplay scene")
+	current_scene = main
+	await process_frame
 	var player_health := main.get_node("Player/HealthComponent") as HealthComponent
 	var enemy_health := main.get_node("DummyRegularEnemy/HealthComponent") as HealthComponent
 	var world_hud := main.get_node("HUDLayer/WorldStatusHUD") as WorldStatusHUD
