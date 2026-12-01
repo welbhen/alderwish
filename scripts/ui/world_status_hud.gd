@@ -242,7 +242,7 @@ func _enqueue_event(
 	var duration := duration_override if duration_override > 0.0 else _default_event_duration(priority)
 	if not is_finite(duration) or duration <= 0.0:
 		return
-\tif not aggregation_key.is_empty():
+	if not aggregation_key.is_empty():
 		for entry in _event_queue:
 			if entry["aggregation_key"] == aggregation_key and entry["message"] == clean_message:
 				entry["remaining"] = maxf(float(entry["remaining"]), duration)
