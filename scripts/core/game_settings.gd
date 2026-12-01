@@ -106,9 +106,8 @@ func _load_settings() -> void:
 		)
 		if typeof(stored_value) != TYPE_BOOL:
 			push_warning("GameSettings found an invalid enemy health-bar preference; default will be used.")
-			return
-
-		_show_enemy_health_bars = stored_value
+		else:
+			_show_enemy_health_bars = stored_value
 	else:
 		_migrate_legacy_preference(config)
 
