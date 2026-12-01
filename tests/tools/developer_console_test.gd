@@ -31,10 +31,15 @@ func _run() -> void:
 	_assert(console != null and console.visible, "console is visible on startup")
 	_assert(is_zero_approx(console.get_node("ConsolePanel").anchor_left), "console is anchored to the left edge")
 	_assert(is_zero_approx(console.get_node("ConsolePanel").anchor_right), "console does not use a right-edge anchor")
+	var pointer_presenter := main.get_node("HUDLayer/PointerPresenter") as PointerPresenter
+	_assert(pointer_presenter.z_index > console.z_index, "custom pointer is layered above the console")
+	var output_scroll := console.find_child("OutputScroll", true, false) as ScrollContainer
+	_assert(output_scroll != null and is_equal_approx(output_scroll.custom_minimum_size.y, 48.0), "console history uses a fixed-height scroll viewport")
 	_assert(bool(game_settings.get("developer_console_enabled")), "developer mode defaults to enabled")
 	_assert(not bool(game_settings.get("achievements_allowed")), "achievements are disabled in developer mode")
 
 	var command_input := console.find_child("CommandInput", true, false) as LineEdit
+	_assert(command_input.mouse_default_cursor_shape == Control.CURSOR_IBEAM, "command input uses the text I-beam cursor")
 	command_input.grab_focus()
 	await process_frame
 	var player := main.get_node("Player") as PlayerController
@@ -96,6 +101,10 @@ func _run() -> void:
 	_assert(bool(console.execute_command("weather rain")["success"]), "supported weather command executes")
 	_assert(world_hud._current_weather_id == "rain", "weather command updates HUD state")
 	_assert(bool(console.execute_command("notification magic A portal opens")["success"]), "notification command accepts multi-word text")
+	for index in range(6):
+		console._append_output("History entry %d" % index)
+	await process_frame
+	_assert(output_scroll.get_v_scroll_bar().max_value > 0.0, "console retains older history in a scrollable output area")
 	_assert(world_hud._event_queue.any(func(entry: Dictionary) -> bool: return entry["message"] == "A portal opens"), "notification is published through World Status HUD")
 
 	_assert(not bool(console.execute_command("weather fog")["success"]), "unsupported weather is rejected")
