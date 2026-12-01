@@ -46,10 +46,12 @@ const LOCATION_IMAGE_PATHS := {
 @export_range(0.1, 2.0, 0.05) var celestial_crossfade_seconds: float = 0.45
 @export_range(1, 4, 1) var visible_event_capacity: int = 4
 @export_range(1, 99999, 1) var initial_day_count: int = 1
+@export var show_preview_content: bool = false
 
 var _camera: Camera3D
 var _root: VBoxContainer
 var _main_badge: PanelContainer
+var _weather_label: Label
 var _day_count_label: Label
 var _notifications_panel: PanelContainer
 var _celestial_day: TextureRect
@@ -80,6 +82,8 @@ func _ready() -> void:
 	set_day_count(initial_day_count)
 	set_location("")
 	set_current_objective("")
+	if show_preview_content:
+		_show_preview_content()
 
 
 func _process(delta: float) -> void:
@@ -116,6 +120,10 @@ func set_weather_state(weather_id: String) -> void:
 	var path: String = ICON_PATHS.get(_current_weather_id, "")
 	_weather_icon.texture = _load_texture(path)
 	_weather_icon.visible = _weather_icon.texture != null
+	_weather_label.text = _current_weather_id.capitalize() if not _current_weather_id.is_empty() else ""
+	_weather_label.visible = _weather_icon.visible
+	if not _current_weather_id.is_empty() and _weather_icon.texture == null:
+		push_warning("WorldStatusHUD could not load weather icon: " + path)
 	weather_state_changed.emit(_current_weather_id)
 
 
@@ -246,6 +254,35 @@ func clear_events() -> void:
 	_rebuild_event_feed()
 
 
+func _show_preview_content() -> void:
+	# Temporary scene-only sample data so the HUD can be visually reviewed
+	# before world clock, weather, and quest systems are integrated.
+	set_day_night_state(DayNightState.DAY, false)
+	set_weather_state("cloudy")
+	set_current_objective("Reach the old watchtower and light its beacon.", "A Light in the Mist")
+	publish_event(
+		EventCategory.DISCOVERY,
+		EventPriority.IMPORTANT,
+		"Discovered: Whispering Woods",
+		3600.0,
+		"preview:discovery"
+	)
+	publish_event(
+		EventCategory.POSITIVE,
+		EventPriority.NORMAL,
+		"The village gate is now open.",
+		3600.0,
+		"preview:village-gate"
+	)
+	publish_event(
+		EventCategory.MAGIC,
+		EventPriority.NORMAL,
+		"A distant presence stirs beyond the trees.",
+		3600.0,
+		"preview:presence"
+	)
+
+
 func _build_hud() -> void:
 	_root = VBoxContainer.new()
 	_root.name = "WorldStatusLayout"
@@ -268,53 +305,94 @@ func _build_main_badge() -> void:
 	_main_badge = PanelContainer.new()
 	_main_badge.name = "MainBadge"
 	_main_badge.size_flags_horizontal = Control.SIZE_SHRINK_END
-	_main_badge.add_theme_stylebox_override("panel", _make_surface_style())
+	_main_badge.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	_root.add_child(_main_badge)
 
 	var content := HBoxContainer.new()
 	content.name = "MainBadgeContent"
-	content.add_theme_constant_override("separation", 12)
+	content.add_theme_constant_override("separation", 10)
 	_main_badge.add_child(content)
+
+	# Match the PlayerHUD hero portrait card exactly: 112x112, gold 3px
+	# border, 18px corners, warm brown fill, and soft drop shadow.
+	var celestial_card := PanelContainer.new()
+	celestial_card.name = "DayNightCard"
+	celestial_card.custom_minimum_size = Vector2(112.0, 112.0)
+	celestial_card.size = Vector2(112.0, 112.0)
+	celestial_card.add_theme_stylebox_override(
+		"panel",
+		_make_hero_card_style()
+	)
+	content.add_child(celestial_card)
+
+	var celestial_center := CenterContainer.new()
+	celestial_center.name = "DayNightCenter"
+	celestial_card.add_child(celestial_center)
 
 	var celestial_stack := Control.new()
 	celestial_stack.name = "DayNightIndicator"
-	celestial_stack.custom_minimum_size = Vector2(30.0, 30.0)
-	content.add_child(celestial_stack)
-	_celestial_day = _make_icon_texture_rect("DayIcon", Vector2(28.0, 28.0))
+	celestial_stack.custom_minimum_size = Vector2(78.0, 78.0)
+	celestial_center.add_child(celestial_stack)
+	_celestial_day = _make_icon_texture_rect("DayIcon", Vector2(78.0, 78.0))
 	_celestial_day.texture = _load_texture(ICON_PATHS["day"])
-	_celestial_day.position = Vector2(1.0, 1.0)
+	_celestial_day.position = Vector2.ZERO
 	celestial_stack.add_child(_celestial_day)
-	_celestial_night = _make_icon_texture_rect("NightIcon", Vector2(28.0, 28.0))
+	_celestial_night = _make_icon_texture_rect("NightIcon", Vector2(78.0, 78.0))
 	_celestial_night.texture = _load_texture(ICON_PATHS["night"])
-	_celestial_night.position = Vector2(1.0, 1.0)
 	celestial_stack.add_child(_celestial_night)
 
-	_add_badge_separator(content, "DaySeparator")
+	var status_panel := PanelContainer.new()
+	status_panel.name = "WorldStatusDetails"
+	status_panel.custom_minimum_size = Vector2(300.0, 112.0)
+	status_panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	status_panel.add_theme_stylebox_override("panel", _make_surface_style())
+	content.add_child(status_panel)
+
+	var details := HBoxContainer.new()
+	details.name = "WorldStatusDetailsContent"
+	details.add_theme_constant_override("separation", 16)
+	status_panel.add_child(details)
+
 	_day_count_label = Label.new()
 	_day_count_label.name = "DayCounter"
 	_day_count_label.text = "Day 1"
+	_day_count_label.custom_minimum_size.x = 72.0
+	_day_count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_day_count_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_day_count_label.add_theme_font_size_override("font_size", 15)
+	_day_count_label.add_theme_font_size_override("font_size", 19)
 	_day_count_label.add_theme_color_override("font_color", Color("#E9E2CC"))
-	content.add_child(_day_count_label)
+	details.add_child(_day_count_label)
 
-	_add_badge_separator(content, "WeatherSeparator")
-	_weather_icon = _make_icon_texture_rect("WeatherIcon", Vector2(28.0, 28.0))
-	_weather_icon.visible = false
-	content.add_child(_weather_icon)
+	var weather_stack := VBoxContainer.new()
+	weather_stack.name = "WeatherIndicator"
+	weather_stack.custom_minimum_size.x = 68.0
+	weather_stack.alignment = BoxContainer.ALIGNMENT_CENTER
+	weather_stack.add_theme_constant_override("separation", 1)
+	details.add_child(weather_stack)
+	_weather_icon = _make_icon_texture_rect("WeatherIcon", Vector2(52.0, 52.0))
+	weather_stack.add_child(_weather_icon)
+	_weather_label = Label.new()
+	_weather_label.name = "WeatherLabel"
+	_weather_label.text = "Cloudy"
+	_weather_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_weather_label.add_theme_font_size_override("font_size", 11)
+	_weather_label.add_theme_color_override("font_color", Color("#E9E2CC"))
+	weather_stack.add_child(_weather_label)
 
-	_compass_icon = _make_icon_texture_rect("CompassIcon", Vector2(28.0, 28.0))
+	_compass_icon = _make_icon_texture_rect("CompassIcon", Vector2(76.0, 76.0))
 	_compass_icon.texture = _load_texture(ICON_PATHS["compass"])
-	content.add_child(_compass_icon)
+	details.add_child(_compass_icon)
 
 
-func _add_badge_separator(parent: HBoxContainer, node_name: String) -> void:
-	var separator := ColorRect.new()
-	separator.name = node_name
-	separator.custom_minimum_size = Vector2(1.0, 22.0)
-	separator.color = Color("#E9E2CC", 0.28)
-	separator.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	parent.add_child(separator)
+func _make_hero_card_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("#58413A")
+	style.border_color = Color("#F0D9A8")
+	style.set_border_width_all(3)
+	style.set_corner_radius_all(18)
+	style.shadow_color = Color(0.0, 0.0, 0.0, 0.5)
+	style.shadow_size = 5
+	return style
 
 
 func _build_notifications_panel() -> void:
