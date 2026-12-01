@@ -34,7 +34,7 @@ This document tracks implementation progress across the project's development ph
 - [ ] First complete gameplay loop implemented.
 - [ ] First vertical slice completed.
 
-**Current milestone:** Pre-Phase 1 — Developer Tools Foundation  
+**Current milestone:** Forest Ground Prototype — initial implementation in progress  
 **Completed milestone:** Phase 0 — Pointer & Interaction Foundation. Implementation, automated CI checks, asset integration, and project-owner Godot runtime/visual validation are complete.  
 **Next recommended task:** Complete developer console validation, then begin Phase 1 production character asset integration.
 
@@ -134,6 +134,32 @@ Specification: [Developer Console Architecture](docs/architecture/DEVELOPER_CONS
 - [x] Validate basic playable environment.
 
 **Deliverable:** Basic playable environment.
+
+
+---
+
+# Forest Ground Prototype
+
+**Goal:** Build the first playable forest clearing as the environment foundation for the Forgotten Forest.
+
+**Status:** Initial implementation in progress on `feature/forest-ground-prototype`.
+
+- [x] Confirm the prototype footprint: 30 × 30 meters.
+- [x] Add a dedicated forest-ground scene and replace the oversized placeholder plane in the main scene.
+- [x] Generate one continuous terrain mesh with subtle height variation.
+- [x] Blend grass, moss, and exposed soil with a defined dirt path.
+- [x] Generate terrain collision from the same mesh geometry.
+- [x] Add a small group of provisional tree blockouts around the clearing.
+- [x] Add automated forest-ground scene coverage and a CI test step.
+- [ ] Run Godot 4.7.2 project import and forest-ground automated test.
+- [ ] Validate player traversal and collision in the running game.
+- [ ] Review the clearing and path in the orthographic isometric camera.
+- [ ] Review the provisional tree framing and visual readability.
+- [ ] Select and integrate approved production environment assets after license review.
+
+Specification: [Forest Ground Prototype](docs/architecture/FOREST_GROUND_PROTOTYPE.md).
+
+**Deliverable:** A traversable, readable 30 × 30 meter forest clearing blockout. Production art and environment polish remain separate follow-up work.
 
 ---
 
