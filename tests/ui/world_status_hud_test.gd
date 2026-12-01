@@ -68,7 +68,7 @@ func _test_visual_hierarchy(hud: WorldStatusHUD) -> void:
 	_assert(details.get_node("DayCounterCenter") is CenterContainer, "day counter is centered vertically")
 	_assert(details.get_node("CompassCenter") is CenterContainer, "compass is centered vertically alongside the day and weather indicators")
 	_assert(details.get_node("CompassCenter/CompassPivot").size == Vector2(64.0, 64.0), "compass rotation pivot keeps a fixed centered footprint")
-	_assert(hud._notifications_panel.custom_minimum_size.x == 462.0, "notifications panel matches the combined badge width")
+	_assert(hud._notifications_panel.custom_minimum_size.x == 438.0, "notifications panel width matches the combined day/weather/compass badge")
 	_assert(hud._main_badge.get_child(0).get_node("WorldStatusDetails").custom_minimum_size.x == 340.0, "status panel is compact")
 	_assert(hud._compass_icon.custom_minimum_size == Vector2(64.0, 64.0), "compass has a compact display size")
 	_assert(hud._compass_icon.pivot_offset == Vector2(32.0, 32.0), "compass rotates around its fixed center")
@@ -227,6 +227,13 @@ func _test_location_discovery(hud: WorldStatusHUD) -> void:
 				str(discovery_event["illustration_path"]).ends_with("location_" + location_id + ".png"),
 				"location discovery references the matching illustration"
 			)
+			var rendered_row := hud._event_list.get_child(0)
+			var rendered_icon := rendered_row.get_node("HBoxContainer/LocationIllustration") as TextureRect
+			_assert(rendered_icon.texture != null, "location discovery renders its type-specific icon")
+			_assert(
+				rendered_icon.texture.resource_path.ends_with("location_" + location_id + ".png"),
+				"rendered location icon matches the location type"
+			)
 		hud.clear_events()
 	var previous_size := hud._event_queue.size()
 	hud.publish_location_discovery("unknown_biome", "Unknown")
@@ -246,6 +253,19 @@ func _test_preview_content() -> void:
 	_assert(preview_hud._objective_label.text == "Reach the old watchtower and light its beacon.", "preview includes a sample quest objective")
 	_assert(preview_hud._quest_label.text == "A Light in the Mist", "preview includes a sample quest title")
 	_assert(preview_hud._event_queue.size() == 3, "preview includes three sample notifications")
+	var preview_location_event: Dictionary = {}
+	for entry in preview_hud._event_queue:
+		if entry.get("type", "") == "location_discovery":
+			preview_location_event = entry
+			break
+	_assert(not preview_location_event.is_empty(), "preview woodland discovery uses the location-discovery event type")
+	if not preview_location_event.is_empty():
+		_assert(
+			str(preview_location_event["illustration_path"]).ends_with("location_forest.png"),
+			"preview woodland discovery uses the forest location icon"
+		)
+		var preview_location_icon := preview_hud._event_list.get_child(0).get_node("HBoxContainer/LocationIllustration") as TextureRect
+		_assert(preview_location_icon.texture != null, "preview woodland discovery displays its forest icon")
 	_assert(preview_hud._notifications_panel.visible, "preview notifications panel is visible")
 	preview_hud.queue_free()
 	await process_frame
