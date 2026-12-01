@@ -59,7 +59,7 @@ func _test_visual_hierarchy(hud: WorldStatusHUD) -> void:
 	_assert(hud._weather_icon.custom_minimum_size == Vector2(64.0, 64.0), "weather icon has an enlarged display size")
 	_assert(hud._compass_icon.custom_minimum_size == Vector2(96.0, 96.0), "compass has an enlarged display size")
 	_assert(hud._compass_icon.texture != null, "compass texture is loaded")
-	_assert(not badge_content.find_child("LocationIcon", true, false), "badge does not include a location indicator")
+	_assert(badge_content.find_child("LocationIcon", true, false) == null, "badge does not include a location indicator")
 	var panel_style := hud._notifications_panel.get_theme_stylebox("panel") as StyleBoxFlat
 	_assert(panel_style != null, "notifications panel uses a shared rounded surface")
 	if panel_style != null:
