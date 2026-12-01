@@ -15,6 +15,7 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var hud := HUDScene.instantiate() as WorldStatusHUD
+	hud.show_preview_content = false
 	root.add_child(hud)
 	await process_frame
 
@@ -29,6 +30,7 @@ func _run() -> void:
 
 	hud.queue_free()
 	await process_frame
+	await _test_preview_content()
 	if _failures.is_empty():
 		print("PASS: world status HUD tests")
 		quit(0)
@@ -43,15 +45,21 @@ func _test_visual_hierarchy(hud: WorldStatusHUD) -> void:
 	_assert(hud._root.get_child(0).name == "MainBadge", "main badge is the first top-right component")
 	_assert(hud._root.get_child(1).name == "NotificationsPanel", "notifications panel is stacked below the badge")
 	var badge_content := hud._main_badge.get_child(0) as HBoxContainer
-	var badge_names: Array[String] = []
-	for child in badge_content.get_children():
-		if child is TextureRect or child is Control:
-			badge_names.append(child.name)
-	_assert(badge_names.has("DayNightIndicator"), "badge contains day/night indicator")
-	_assert(badge_names.has("DayCounter"), "badge contains the Day X counter")
-	_assert(badge_names.has("WeatherIcon"), "badge contains weather indicator")
-	_assert(badge_names.has("CompassIcon"), "badge contains compass")
-	_assert(not badge_names.has("LocationIcon"), "badge does not include a location indicator")
+	var celestial_card := badge_content.get_node("DayNightCard") as PanelContainer
+	_assert(celestial_card.custom_minimum_size == Vector2(112.0, 112.0), "day/night card matches hero portrait dimensions")
+	var hero_style := celestial_card.get_theme_stylebox("panel") as StyleBoxFlat
+	_assert(hero_style != null, "day/night card uses hero portrait styling")
+	if hero_style != null:
+		_assert(hero_style.bg_color.is_equal_approx(Color("#58413A")), "day/night card matches hero portrait fill")
+		_assert(hero_style.border_color.is_equal_approx(Color("#F0D9A8")), "day/night card matches hero portrait border")
+	var celestial_indicator := celestial_card.get_node("DayNightCenter/DayNightIndicator") as Control
+	_assert(celestial_indicator.get_node("DayIcon").custom_minimum_size == Vector2(78.0, 78.0), "sun/moon icon is prominent inside the hero card")
+	var status_panel := badge_content.get_node("WorldStatusDetails") as PanelContainer
+	_assert(status_panel.custom_minimum_size == Vector2(380.0, 112.0), "status details panel has the enlarged layout width")
+	_assert(hud._weather_icon.custom_minimum_size == Vector2(64.0, 64.0), "weather icon has an enlarged display size")
+	_assert(hud._compass_icon.custom_minimum_size == Vector2(96.0, 96.0), "compass has an enlarged display size")
+	_assert(hud._compass_icon.texture != null, "compass texture is loaded")
+	_assert(not badge_content.find_child("LocationIcon", true, false), "badge does not include a location indicator")
 	var panel_style := hud._notifications_panel.get_theme_stylebox("panel") as StyleBoxFlat
 	_assert(panel_style != null, "notifications panel uses a shared rounded surface")
 	if panel_style != null:
@@ -82,7 +90,9 @@ func _test_objective_contract(hud: WorldStatusHUD) -> void:
 
 func _test_weather_contract(hud: WorldStatusHUD) -> void:
 	hud.set_weather_state("rain")
-	_assert(hud._weather_icon.visible, "rain uses its supported weather icon")
+	_assert(hud._weather_icon.visible or hud._weather_fallback.visible, "rain displays a weather texture or glyph fallback")
+	_assert(hud._weather_label.visible and hud._weather_label.text == "Rain", "weather label is visible")
+	_assert(hud._weather_icon.texture != null or not hud._weather_fallback.text.is_empty(), "weather indicator has visible artwork")
 	hud.set_weather_state("unsupported_weather")
 	_assert(not hud._weather_icon.visible, "unsupported weather state hides the indicator")
 	hud.set_weather_state("")
@@ -169,6 +179,22 @@ func _test_location_discovery(hud: WorldStatusHUD) -> void:
 	_assert(hud._event_queue.size() == previous_size, "unsupported location illustrations are ignored")
 	hud.publish_location_discovery("forest", "   ")
 	_assert(hud._event_queue.size() == previous_size, "empty location names are ignored")
+
+
+func _test_preview_content() -> void:
+	var preview_hud := HUDScene.instantiate() as WorldStatusHUD
+	root.add_child(preview_hud)
+	await process_frame
+	_assert(preview_hud.show_preview_content, "preview content is enabled by default for the main scene")
+	_assert(preview_hud._current_weather_id == "cloudy", "preview sets cloudy weather")
+	_assert(preview_hud._weather_icon.visible or preview_hud._weather_fallback.visible, "preview weather indicator is visible")
+	_assert(preview_hud._compass_icon.texture != null, "preview compass texture is loaded")
+	_assert(preview_hud._objective_label.text == "Reach the old watchtower and light its beacon.", "preview includes a sample quest objective")
+	_assert(preview_hud._quest_label.text == "A Light in the Mist", "preview includes a sample quest title")
+	_assert(preview_hud._event_queue.size() == 3, "preview includes three sample notifications")
+	_assert(preview_hud._notifications_panel.visible, "preview notifications panel is visible")
+	preview_hud.queue_free()
+	await process_frame
 
 
 func _assert(condition: bool, message: String) -> void:
