@@ -53,7 +53,11 @@ func _test_visual_hierarchy(hud: WorldStatusHUD) -> void:
 		_assert(hero_style.bg_color.is_equal_approx(Color("#58413A")), "day/night card matches hero portrait fill")
 		_assert(hero_style.border_color.is_equal_approx(Color("#F0D9A8")), "day/night card matches hero portrait border")
 	var celestial_indicator := celestial_card.get_node("DayNightCenter/DayNightIndicator") as Control
-	_assert(celestial_indicator.get_node("DayIcon").custom_minimum_size == Vector2(78.0, 78.0), "sun/moon icon is prominent inside the hero card")
+	var day_icon := celestial_indicator.get_node("DayIcon") as TextureRect
+	var night_icon := celestial_indicator.get_node("NightIcon") as TextureRect
+	_assert(day_icon.custom_minimum_size == Vector2(78.0, 78.0), "sun icon is prominent inside the hero card")
+	_assert(night_icon.custom_minimum_size == Vector2(78.0, 78.0), "moon icon is prominent inside the hero card")
+	_assert(day_icon.texture != null and night_icon.texture != null, "both celestial textures are loaded")
 	var status_panel := badge_content.get_node("WorldStatusDetails") as PanelContainer
 	_assert(status_panel.custom_minimum_size == Vector2(380.0, 112.0), "status details panel has the enlarged layout width")
 	_assert(hud._weather_icon.custom_minimum_size == Vector2(64.0, 64.0), "weather icon has an enlarged display size")
@@ -94,9 +98,13 @@ func _test_weather_contract(hud: WorldStatusHUD) -> void:
 	_assert(hud._weather_label.visible and hud._weather_label.text == "Rain", "weather label is visible")
 	_assert(hud._weather_icon.texture != null or not hud._weather_fallback.text.is_empty(), "weather indicator has visible artwork")
 	hud.set_weather_state("unsupported_weather")
-	_assert(not hud._weather_icon.visible, "unsupported weather state hides the indicator")
+	_assert(not hud._weather_icon.visible, "unsupported weather state hides the weather texture")
+	_assert(not hud._weather_fallback.visible, "unsupported weather state hides the fallback glyph")
+	_assert(not hud._weather_label.visible, "unsupported weather state hides the weather label")
 	hud.set_weather_state("")
-	_assert(not hud._weather_icon.visible, "unavailable weather hides the indicator")
+	_assert(not hud._weather_icon.visible, "unavailable weather hides the weather texture")
+	_assert(not hud._weather_fallback.visible, "unavailable weather hides the fallback glyph")
+	_assert(not hud._weather_label.visible, "unavailable weather hides the weather label")
 
 
 func _test_event_priority_and_capacity(hud: WorldStatusHUD) -> void:
@@ -110,6 +118,23 @@ func _test_event_priority_and_capacity(hud: WorldStatusHUD) -> void:
 	_assert(hud._event_queue[0]["message"] == "Critical", "critical event is ordered ahead of normal events")
 	_assert(hud._event_queue.any(func(entry: Dictionary) -> bool: return entry["message"] == "Critical"), "normal events do not evict a critical event")
 	_assert(hud._notifications_panel.visible, "shared panel appears when temporary notifications exist")
+
+	hud.clear_events()
+	for index in range(5):
+		hud.publish_event(
+			WorldStatusHUD.EventCategory.CRITICAL,
+			WorldStatusHUD.EventPriority.CRITICAL,
+			"Critical event %d" % index
+		)
+	_assert(hud._event_queue.size() == 5, "critical events are retained even when they exceed visible capacity")
+	_assert(
+		hud._event_queue.all(
+			func(entry: Dictionary) -> bool:
+				return int(entry["priority"]) == WorldStatusHUD.EventPriority.CRITICAL
+		),
+		"queue overflow never discards a critical event"
+	)
+	hud.clear_events()
 
 
 func _test_event_validation(hud: WorldStatusHUD) -> void:
