@@ -106,12 +106,18 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	_assert(output_scroll.get_v_scroll_bar().max_value > 0.0, "console retains older history in a scrollable output area")
-	_assert(is_equal_approx(output_scroll.scroll_vertical, output_scroll.get_v_scroll_bar().max_value), "console history automatically scrolls to the bottom after output is appended")
+	_assert(is_equal_approx(
+		output_scroll.scroll_vertical,
+		maxf(0.0, output_scroll.get_v_scroll_bar().max_value - output_scroll.get_v_scroll_bar().page)
+	), "console history automatically scrolls to the bottom after output is appended")
 	command_input.text = "help"
 	command_input.text_submitted.emit("help")
 	await process_frame
 	await process_frame
-	_assert(is_equal_approx(output_scroll.scroll_vertical, output_scroll.get_v_scroll_bar().max_value), "console scrolls to the bottom after a command and its result are displayed")
+	_assert(is_equal_approx(
+		output_scroll.scroll_vertical,
+		maxf(0.0, output_scroll.get_v_scroll_bar().max_value - output_scroll.get_v_scroll_bar().page)
+	), "console scrolls to the bottom after a command and its result are displayed")
 	_assert(world_hud._event_queue.any(func(entry: Dictionary) -> bool: return entry["message"] == "A portal opens"), "notification is published through World Status HUD")
 
 	_assert(not bool(console.execute_command("weather fog")["success"]), "unsupported weather is rejected")
