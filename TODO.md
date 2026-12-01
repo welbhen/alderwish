@@ -34,7 +34,7 @@ This document tracks implementation progress across the project's development ph
 - [ ] First vertical slice completed.
 
 **Current milestone:** Phase 0 — Pointer & Interaction Foundation  
-**Next recommended task:** Install the six approved cursor PNGs, run the Phase 0 tests, and validate target resolution and cursor presentation in Godot.
+**Next recommended task:** Install the approved pointer and World Status HUD PNG assets, then review both HUDs in Godot 4.7.2.
 
 ## Player Movement, Camera Rotation & Animation Foundation
 
@@ -70,6 +70,11 @@ Specification: [Player Movement, Camera Rotation & Animation Foundation](docs/ar
 - [ ] Connect combat lifecycle to `PointerPresenter.set_attack_active()` so the reticle appears during active attacks.
 - [ ] Integrate skill, item-use, inventory, and pause requests with their owning gameplay/UI systems.
 - [ ] Run automated tests and validate the main scene in Godot 4.7.2.
+- [x] Implement API-first World Status HUD presenter and mount it independently in the main HUD layer.
+- [x] Add day/night crossfade, weather/location/contextual indicator APIs, camera-relative compass, persistent objective, and prioritized temporary event feed.
+- [x] Add World Status HUD contract tests and CI step (execution pending).
+- [ ] Install the designer-supplied World Status HUD icons and panel PNGs at the documented paths.
+- [ ] Review layout, compass direction, icon scale, and notification timing in Godot 4.7.2.
 
 **Deliverable:** A functional, replaceable pointer and input-request foundation. It does not implement weapon attacks, object behavior, inventory, pause UI, skill execution, or item consumption.
 
