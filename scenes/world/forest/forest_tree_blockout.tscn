@@ -2,7 +2,7 @@
 # github.com/welbhen/alderwish
 # SPDX-License-Identifier: LicenseRef-Alderwish-Proprietary
 
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_trunk"]
 top_radius = 0.16
@@ -23,6 +23,10 @@ roughness = 1.0
 albedo_color = Color(0.22, 0.43, 0.28, 1)
 roughness = 1.0
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_trunk"]
+radius = 0.27
+height = 2.5
+
 [node name="ForestTreeBlockout" type="Node3D"]
 
 [node name="TrunkBody" type="StaticBody3D" parent="."]
@@ -34,10 +38,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_bark")
 
 [node name="TrunkCollision" type="CollisionShape3D" parent="TrunkBody"]
 position = Vector3(0, 1.25, 0)
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_trunk"]
-radius = 0.27
-height = 2.5
+shape = SubResource("CylinderShape3D_trunk")
 
 [node name="LowerCanopy" type="MeshInstance3D" parent="."]
 position = Vector3(0, 2.75, 0)
