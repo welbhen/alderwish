@@ -6,6 +6,7 @@ extends Control
 class_name WorldStatusHUD
 
 signal day_night_state_changed(state: int)
+signal day_count_changed(day_count: int)
 signal weather_state_changed(weather_id: String)
 signal location_changed(location_name: String)
 signal compass_heading_changed(screen_angle: float)
@@ -53,24 +54,21 @@ const PANEL_PATHS := {
 @export var camera_path: NodePath = NodePath("../../CameraRig/Camera3D")
 @export_range(0.1, 2.0, 0.05) var celestial_crossfade_seconds: float = 0.45
 @export_range(1, 4, 1) var visible_event_capacity: int = 4
-@export var objective_panel_size := Vector2(480.0, 45.0)
-@export var event_feed_size := Vector2(480.0, 220.0)
-@export var indicator_icon_size := Vector2(42.0, 42.0)
-@export var compass_icon_size := Vector2(42.0, 42.0)
+@export_range(1, 99999, 1) var initial_day_count: int = 1
 
 var _camera: Camera3D
 var _root: VBoxContainer
-var _top_row: HBoxContainer
+var _main_badge: PanelContainer
+var _day_count_label: Label
+var _notifications_panel: PanelContainer
 var _celestial_day: TextureRect
 var _celestial_night: TextureRect
 var _weather_icon: TextureRect
-var _location_icon: TextureRect
-var _location_label: Label
 var _compass_icon: TextureRect
 var _objective_label: Label
 var _quest_label: Label
-var _objective_panel: TextureRect
-var _event_panel: TextureRect
+var _objective_panel: PanelContainer
+var _event_panel: PanelContainer
 var _event_list: VBoxContainer
 var _context_container: HBoxContainer
 var _event_queue: Array[Dictionary] = []
@@ -78,6 +76,7 @@ var _active_tweens: Dictionary = {}
 var _context_icons: Dictionary = {}
 var _last_compass_angle: float = INF
 var _current_day_night_state: int = DayNightState.DAY
+var _current_day_count: int = 1
 var _current_weather_id: String = ""
 var _current_location_name: String = ""
 
@@ -89,6 +88,7 @@ func _ready() -> void:
 	_build_hud()
 	set_day_night_state(DayNightState.DAY, false)
 	set_weather_state("")
+	set_day_count(initial_day_count)
 	set_location("")
 	set_current_objective("")
 
@@ -131,16 +131,22 @@ func set_weather_state(weather_id: String) -> void:
 
 
 ## Area/biome systems provide a display name. An optional icon supports future variants.
-func set_location(location_name: String, location_texture: Texture2D = null) -> void:
+func set_location(location_name: String, _location_texture: Texture2D = null) -> void:
+	# Location names are retained as HUD state for discovery/event publishers, but
+	# intentionally are not displayed in the Main Badge.
 	_current_location_name = location_name.strip_edges()
-	_location_label.text = _current_location_name
-	_location_label.visible = not _current_location_name.is_empty()
-	if location_texture != null:
-		_location_icon.texture = location_texture
-	else:
-		_location_icon.texture = _load_texture(ICON_PATHS["location"])
-	_location_icon.visible = not _current_location_name.is_empty() and _location_icon.texture != null
 	location_changed.emit(_current_location_name)
+
+
+## World/time systems supply the authoritative in-world day number.
+func set_day_count(day_count: int) -> void:
+	if day_count < 1:
+		push_warning("WorldStatusHUD ignored a day count below one.")
+		return
+	_current_day_count = day_count
+	if is_instance_valid(_day_count_label):
+		_day_count_label.text = "Day %d" % _current_day_count
+	day_count_changed.emit(_current_day_count)
 
 
 ## The HUD observes the camera; it never rotates or controls it.
@@ -157,6 +163,7 @@ func set_current_objective(objective: String, quest_title: String = "") -> void:
 	_quest_label.text = quest_title.strip_edges()
 	_quest_label.visible = not _quest_label.text.is_empty() and not clean_objective.is_empty()
 	_objective_panel.visible = not clean_objective.is_empty()
+	_notifications_panel.visible = _has_notification_content()
 	objective_changed.emit(clean_objective, _quest_label.text)
 
 
@@ -484,19 +491,11 @@ func _update_event_lifetimes(delta: float) -> void:
 func _rebuild_event_feed() -> void:
 	for child in _event_list.get_children():
 		child.queue_free()
-	_event_panel.visible = not _event_queue.is_empty()
+	_event_panel.visible = _has_notification_content()
 	for entry in _event_queue:
 		var is_location_discovery: bool = entry.get("type", "message") == "location_discovery"
 		var row := Control.new()
 		row.custom_minimum_size.y = 62.0 if is_location_discovery else 34.0
-		var panel_path: String = PANEL_PATHS.get(int(entry["category"]), PANEL_PATHS[EventCategory.NOTIFICATION])
-		var background := TextureRect.new()
-		background.texture = _load_texture(panel_path)
-		background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		background.stretch_mode = TextureRect.STRETCH_SCALE
-		background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		background.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(background)
 		var content := HBoxContainer.new()
 		content.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		content.offset_left = 8.0
@@ -537,13 +536,31 @@ func _rebuild_event_feed() -> void:
 			message.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			message.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			message.add_theme_font_size_override("font_size", 12)
-			message.add_theme_color_override("font_color", Color("#E9E2CC"))
+			message.add_theme_color_override("font_color", _category_color(int(entry["category"])))
 			content.add_child(message)
 		_event_list.add_child(row)
 		var fade_delay := maxf(0.0, float(entry["remaining"]) - 0.7)
 		var fade := create_tween()
 		fade.tween_interval(fade_delay)
 		fade.tween_property(row, "modulate:a", 0.0, minf(0.7, float(entry["remaining"])))
+
+
+func _has_notification_content() -> bool:
+	return _objective_panel.visible or not _event_queue.is_empty()
+
+
+func _category_color(category: int) -> Color:
+	match category:
+		EventCategory.DISCOVERY, EventCategory.IMPORTANT:
+			return Color("#8EC9E8")
+		EventCategory.CRITICAL:
+			return Color("#E67A7A")
+		EventCategory.POSITIVE:
+			return Color("#8FD49A")
+		EventCategory.MAGIC:
+			return Color("#C19AE8")
+		_:
+			return Color("#E9E2CC")
 
 
 func _category_key(category: int) -> String:
