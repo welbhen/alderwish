@@ -42,7 +42,7 @@ func _process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if get_tree().paused:
+	if get_tree().paused or _is_text_input_focused():
 		return
 	if event is InputEventMouseButton:
 		var mouse_button := event as InputEventMouseButton
@@ -74,6 +74,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		inventory_toggle_requested.emit()
 	elif event.is_action_pressed("pause_game"):
 		pause_toggle_requested.emit()
+
+
+func _is_text_input_focused() -> bool:
+	var focus_owner := get_viewport().gui_get_focus_owner()
+	return focus_owner is LineEdit or focus_owner is TextEdit
 
 
 func _notification(what: int) -> void:
