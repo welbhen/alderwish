@@ -279,104 +279,142 @@ func _build_hud() -> void:
 	_root.anchor_right = 1.0
 	_root.anchor_top = 0.0
 	_root.anchor_bottom = 0.0
-	_root.offset_left = -500.0
+	_root.offset_left = -504.0
 	_root.offset_top = 18.0
 	_root.offset_right = -24.0
 	_root.add_theme_constant_override("separation", 8)
 	add_child(_root)
 
-	_top_row = HBoxContainer.new()
-	_top_row.name = "WorldIndicators"
-	_top_row.alignment = BoxContainer.ALIGNMENT_END
-	_top_row.add_theme_constant_override("separation", 8)
-	_root.add_child(_top_row)
+	_build_main_badge()
+	_build_notifications_panel()
 
-	var celestial_frame := PanelContainer.new()
-	celestial_frame.name = "DayNightFrame"
-	celestial_frame.custom_minimum_size = Vector2(74.0, 74.0)
-	var frame_style := StyleBoxFlat.new()
-	frame_style.bg_color = Color("#263A42")
-	frame_style.border_color = Color("#F0D9A8")
-	frame_style.set_border_width_all(3)
-	frame_style.set_corner_radius_all(12)
-	celestial_frame.add_theme_stylebox_override("panel", frame_style)
-	_top_row.add_child(celestial_frame)
+
+func _build_main_badge() -> void:
+	_main_badge = PanelContainer.new()
+	_main_badge.name = "MainBadge"
+	_main_badge.size_flags_horizontal = Control.SIZE_SHRINK_END
+	_main_badge.add_theme_stylebox_override("panel", _make_surface_style())
+	_root.add_child(_main_badge)
+
+	var content := HBoxContainer.new()
+	content.name = "MainBadgeContent"
+	content.add_theme_constant_override("separation", 12)
+	_main_badge.add_child(content)
+
 	var celestial_stack := Control.new()
-	celestial_stack.custom_minimum_size = Vector2(64.0, 64.0)
-	celestial_frame.add_child(celestial_stack)
-	_celestial_day = _make_icon_texture_rect("DayIcon", Vector2(60.0, 60.0))
+	celestial_stack.name = "DayNightIndicator"
+	celestial_stack.custom_minimum_size = Vector2(30.0, 30.0)
+	content.add_child(celestial_stack)
+	_celestial_day = _make_icon_texture_rect("DayIcon", Vector2(28.0, 28.0))
 	_celestial_day.texture = _load_texture(ICON_PATHS["day"])
-	_celestial_day.position = Vector2(2.0, 2.0)
+	_celestial_day.position = Vector2(1.0, 1.0)
 	celestial_stack.add_child(_celestial_day)
-	_celestial_night = _make_icon_texture_rect("NightIcon", Vector2(60.0, 60.0))
+	_celestial_night = _make_icon_texture_rect("NightIcon", Vector2(28.0, 28.0))
 	_celestial_night.texture = _load_texture(ICON_PATHS["night"])
-	_celestial_night.position = Vector2(2.0, 2.0)
+	_celestial_night.position = Vector2(1.0, 1.0)
 	celestial_stack.add_child(_celestial_night)
 
-	_weather_icon = _make_icon_texture_rect("WeatherIcon", indicator_icon_size)
-	_top_row.add_child(_weather_icon)
-	_location_icon = _make_icon_texture_rect("LocationIcon", indicator_icon_size)
-	_top_row.add_child(_location_icon)
-	_location_label = Label.new()
-	_location_label.custom_minimum_size.x = 110.0
-	_location_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	_location_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_location_label.add_theme_color_override("font_color", Color("#E9E2CC"))
-	_location_label.add_theme_font_size_override("font_size", 16)
-	_top_row.add_child(_location_label)
-	_compass_icon = _make_icon_texture_rect("CompassIcon", compass_icon_size)
-	_compass_icon.texture = _load_texture(ICON_PATHS["compass"])
-	_top_row.add_child(_compass_icon)
-	_context_container = HBoxContainer.new()
-	_context_container.name = "ContextualIndicators"
-	_context_container.add_theme_constant_override("separation", 4)
-	_top_row.add_child(_context_container)
+	_add_badge_separator(content, "DaySeparator")
+	_day_count_label = Label.new()
+	_day_count_label.name = "DayCounter"
+	_day_count_label.text = "Day 1"
+	_day_count_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_day_count_label.add_theme_font_size_override("font_size", 15)
+	_day_count_label.add_theme_color_override("font_color", Color("#E9E2CC"))
+	content.add_child(_day_count_label)
 
-	_objective_panel = _make_panel_texture("CurrentObjectivePanel", ASSET_ROOT + "panels/panel_current_objective.png", objective_panel_size)
-	_root.add_child(_objective_panel)
-	var objective_stack := VBoxContainer.new()
-	objective_stack.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	objective_stack.offset_left = 14.0
-	objective_stack.offset_right = -14.0
-	objective_stack.offset_top = 4.0
-	objective_stack.offset_bottom = -4.0
-	objective_stack.alignment = BoxContainer.ALIGNMENT_CENTER
-	objective_stack.add_theme_constant_override("separation", 0)
-	_objective_panel.add_child(objective_stack)
-	var objective_heading := Label.new()
-	objective_heading.text = "CURRENT OBJECTIVE"
-	objective_heading.add_theme_font_size_override("font_size", 10)
-	objective_heading.add_theme_color_override("font_color", Color("#F0D9A8"))
-	objective_stack.add_child(objective_heading)
+	_add_badge_separator(content, "WeatherSeparator")
+	_weather_icon = _make_icon_texture_rect("WeatherIcon", Vector2(28.0, 28.0))
+	_weather_icon.visible = false
+	content.add_child(_weather_icon)
+
+	_compass_icon = _make_icon_texture_rect("CompassIcon", Vector2(28.0, 28.0))
+	_compass_icon.texture = _load_texture(ICON_PATHS["compass"])
+	content.add_child(_compass_icon)
+
+
+func _add_badge_separator(parent: HBoxContainer, node_name: String) -> void:
+	var separator := ColorRect.new()
+	separator.name = node_name
+	separator.custom_minimum_size = Vector2(1.0, 22.0)
+	separator.color = Color("#E9E2CC", 0.28)
+	separator.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	parent.add_child(separator)
+
+
+func _build_notifications_panel() -> void:
+	_notifications_panel = PanelContainer.new()
+	_notifications_panel.name = "NotificationsPanel"
+	_notifications_panel.custom_minimum_size = Vector2(480.0, 0.0)
+	_notifications_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_notifications_panel.add_theme_stylebox_override("panel", _make_surface_style())
+	_root.add_child(_notifications_panel)
+	_event_panel = _notifications_panel
+
+	var content := VBoxContainer.new()
+	content.name = "NotificationsContent"
+	content.add_theme_constant_override("separation", 7)
+	_notifications_panel.add_child(content)
+
+	_objective_panel = PanelContainer.new()
+	_objective_panel.name = "CurrentQuestRow"
+	var objective_style := StyleBoxFlat.new()
+	objective_style.bg_color = Color("#2A4E3E", 0.32)
+	objective_style.set_corner_radius_all(7)
+	objective_style.content_margin_left = 8.0
+	objective_style.content_margin_right = 8.0
+	objective_style.content_margin_top = 6.0
+	objective_style.content_margin_bottom = 6.0
+	_objective_panel.add_theme_stylebox_override("panel", objective_style)
+	content.add_child(_objective_panel)
+
+	var objective_row := HBoxContainer.new()
+	objective_row.name = "CurrentQuestContent"
+	objective_row.add_theme_constant_override("separation", 10)
+	_objective_panel.add_child(objective_row)
+
+	var quest_icon := _make_icon_texture_rect("QuestIcon", Vector2(24.0, 24.0))
+	quest_icon.texture = _load_texture(ASSET_ROOT + "icons/icon_quest_scroll.png")
+	objective_row.add_child(quest_icon)
+
+	var objective_text_stack := VBoxContainer.new()
+	objective_text_stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	objective_text_stack.add_theme_constant_override("separation", 1)
+	objective_row.add_child(objective_text_stack)
+
 	_quest_label = Label.new()
+	_quest_label.name = "QuestTitle"
 	_quest_label.add_theme_font_size_override("font_size", 10)
 	_quest_label.add_theme_color_override("font_color", Color("#B8C6B5"))
-	objective_stack.add_child(_quest_label)
-	_objective_label = Label.new()
-	_objective_label.add_theme_font_size_override("font_size", 14)
-	_objective_label.add_theme_color_override("font_color", Color("#E9E2CC"))
-	_objective_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	objective_stack.add_child(_objective_label)
+	_quest_label.visible = false
+	objective_text_stack.add_child(_quest_label)
 
-	_event_panel = _make_panel_texture("RecentEventsPanel", ASSET_ROOT + "panels/panel_recent_events.png", event_feed_size)
-	_root.add_child(_event_panel)
-	var event_stack := VBoxContainer.new()
-	event_stack.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	event_stack.offset_left = 12.0
-	event_stack.offset_right = -12.0
-	event_stack.offset_top = 8.0
-	event_stack.offset_bottom = -8.0
-	event_stack.add_theme_constant_override("separation", 3)
-	_event_panel.add_child(event_stack)
-	var event_heading := Label.new()
-	event_heading.text = "RECENT EVENTS"
-	event_heading.add_theme_font_size_override("font_size", 10)
-	event_heading.add_theme_color_override("font_color", Color("#F0D9A8"))
-	event_stack.add_child(event_heading)
+	_objective_label = Label.new()
+	_objective_label.name = "ObjectiveText"
+	_objective_label.add_theme_font_size_override("font_size", 14)
+	_objective_label.add_theme_color_override("font_color", Color("#F0D9A8"))
+	_objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_objective_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	objective_text_stack.add_child(_objective_label)
+
 	_event_list = VBoxContainer.new()
-	_event_list.add_theme_constant_override("separation", 2)
-	event_stack.add_child(_event_list)
-	_event_panel.visible = false
+	_event_list.name = "TemporaryNotifications"
+	_event_list.add_theme_constant_override("separation", 5)
+	content.add_child(_event_list)
+
+	_notifications_panel.visible = false
+	_objective_panel.visible = false
+
+
+func _make_surface_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("#233030", 0.80)
+	style.set_corner_radius_all(12)
+	style.content_margin_left = 12.0
+	style.content_margin_right = 12.0
+	style.content_margin_top = 9.0
+	style.content_margin_bottom = 9.0
+	return style
 
 
 func _make_icon_texture_rect(node_name: String, minimum_size: Vector2) -> TextureRect:
@@ -388,18 +426,6 @@ func _make_icon_texture_rect(node_name: String, minimum_size: Vector2) -> Textur
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return icon
-
-
-func _make_panel_texture(node_name: String, path: String, minimum_size: Vector2) -> TextureRect:
-	var panel := TextureRect.new()
-	panel.name = node_name
-	panel.custom_minimum_size = minimum_size
-	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	panel.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	panel.stretch_mode = TextureRect.STRETCH_SCALE
-	panel.texture = _load_texture(path)
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return panel
 
 
 func _load_texture(path: String) -> Texture2D:
