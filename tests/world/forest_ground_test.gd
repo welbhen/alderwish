@@ -14,12 +14,13 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	var ground := ForestGroundScene.instantiate() as StaticBody3D
+	var ground := ForestGroundScene.instantiate() as Node3D
 	root.add_child(ground)
 	await process_frame
 
-	var terrain_mesh := ground.get_node("TerrainMesh") as MeshInstance3D
-	var terrain_collision := ground.get_node("TerrainCollision") as CollisionShape3D
+	var terrain := ground.get_node("Terrain") as StaticBody3D
+	var terrain_mesh := terrain.get_node("TerrainMesh") as MeshInstance3D
+	var terrain_collision := terrain.get_node("TerrainCollision") as CollisionShape3D
 	var generated_mesh := terrain_mesh.mesh as ArrayMesh
 	_expect(generated_mesh != null, "terrain mesh is generated during scene initialization")
 	if generated_mesh != null:
