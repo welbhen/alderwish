@@ -82,7 +82,6 @@ The following work is intentionally delegated to later gameplay owners and does 
 
 - No exact attack or interaction range is invented; gameplay owners must validate requests authoritatively.
 - The resolver currently uses a first-hit query; world-geometry occlusion and target overlap policy remain future design work.
-- Pointer image size (32 × 32) and reticle size (28 × 28) are prototype defaults, not final approved dimensions.
 - Pointer image size (32 × 32) and reticle size (28 × 28) remain configurable prototype defaults; further tuning can happen alongside combat implementation.
 - Right-click and held-primary behavior remain unassigned.
 - No automatic approach or click-to-move is implemented.
