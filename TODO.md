@@ -33,8 +33,9 @@ This document tracks implementation progress across the project's development ph
 - [ ] First complete gameplay loop implemented.
 - [ ] First vertical slice completed.
 
-**Current milestone:** Phase 0 — Pointer & Interaction Foundation  
-**Next recommended task:** Install the approved pointer and World Status HUD PNG assets, then review both HUDs in Godot 4.7.2.
+**Current milestone:** Phase 1 — Technical Foundation  
+**Completed milestone:** Phase 0 — Pointer & Interaction Foundation. Implementation, automated CI checks, asset integration, and project-owner Godot runtime/visual validation are complete.  
+**Next recommended task:** Acquire and integrate the approved production player character assets.
 
 ## Player Movement, Camera Rotation & Animation Foundation
 
@@ -53,7 +54,7 @@ Specification: [Player Movement, Camera Rotation & Animation Foundation](docs/ar
 
 **Goal:** Establish the approved keyboard/mouse interaction foundation before Phase 1.
 
-**Status:** Implementation and designer asset integration are in PR #17. Pointer and World Status PNG assets are present in the branch; Godot runtime validation and remaining integrations are pending.
+**Status:** COMPLETE. Pointer/input foundation and World Status HUD are implemented, designer assets are integrated, automated CI checks passed, and the project owner has completed Godot runtime and visual validation.
 
 - [x] Consolidate approved point-and-click controls from the v2.0 design handoff.
 - [x] Add skill slots 1–5, item slots R/T, inventory TAB/I, pause ESC/P input actions.
@@ -65,20 +66,26 @@ Specification: [Player Movement, Camera Rotation & Animation Foundation](docs/ar
 - [x] Add target markers to the temporary regular and boss test actors.
 - [x] Add initial automated target/action-dispatch tests.
 - [x] Add the six approved pointer PNG files to `assets/ui/cursor/`.
-- [ ] Add authoritative range/availability providers from combat and interaction systems.
-- [ ] Define overlap priority and occlusion behavior after a focused prototype/design decision.
-- [ ] Connect combat lifecycle to `PointerPresenter.set_attack_active()` so the reticle appears during active attacks.
-- [ ] Integrate skill, item-use, inventory, and pause requests with their owning gameplay/UI systems.
-- [ ] Run automated tests and validate the main scene in Godot 4.7.2.
+- [x] Run automated tests and validate the main scene in Godot 4.7.2 (CI passed; project-owner runtime/visual validation completed).
 - [x] Implement API-first World Status HUD presenter and mount it independently in the main HUD layer.
-- [x] Add day/night crossfade, hero-matched 112×112 day/night card, enlarged weather/compass indicators, Day X counter, persistent quest, and temporary notification feed.
-- [x] Add World Status HUD contract tests and CI step (execution pending).
+- [x] Add day/night crossfade, compact 88×88 day/night card, 340×88 day/weather/compass panel, Day X counter, persistent quest, and temporary notification feed.
+- [x] Add World Status HUD contract tests and CI step (passed on the completed Phase 0 revision).
 - [x] Add all supplied World Status HUD icon, panel, and six location illustration PNG assets to the documented asset paths.
 - [x] Add location discovery notifications to the Recent Events feed with illustration, name, optional subtitle, priority, aggregation, and timed dismissal.
 - [x] Document World Status HUD ownership boundaries, scene integration, public APIs, signals, event behavior, asset mapping, and validation status in [World Status HUD Specification](docs/architecture/WORLD_STATUS_HUD_SPEC.md).
-- [ ] Verify enlarged HUD at 1920×1080 and smaller window sizes, including weather fallback, compass legibility, quest/notification layout, and discovery illustration cropping in Godot 4.7.2.
+- [x] Verify final HUD layout, weather fallback, compass direction/pivot, quest/notification readability and alignment, and location discovery artwork in Godot 4.7.2 (project-owner validation).
 
-**Deliverable:** A functional, replaceable pointer and input-request foundation plus an API-first World Status HUD. It does not implement weapon attacks, object behavior, inventory, pause UI, skill execution, item consumption, world simulation, quest progression, or area-discovery persistence.
+**Deliverable:** A validated, replaceable pointer and input-request foundation plus an API-first World Status HUD. Phase 0 is complete. It does not implement weapon attacks, object behavior, inventory, pause UI, skill execution, item consumption, world simulation, quest progression, or area-discovery persistence.
+
+### Deferred integrations (owned by later gameplay phases)
+
+These are intentionally outside the completed Phase 0 deliverable because their authoritative owners are not implemented yet:
+- Combat/interaction systems provide authoritative range and availability validation.
+- Pointer resolver overlap priority and world-geometry occlusion receive a dedicated design decision before production interaction complexity.
+- Combat attack lifecycle drives `PointerPresenter.set_attack_active()`.
+- Skill, item-use, inventory, and pause request signals connect to their respective owning systems.
+
+Do not treat these deferred integrations as unfinished Phase 0 validation; implement them alongside their owning systems in the relevant later phase.
 
 World Status HUD specification: [World Status HUD Architecture & Integration](docs/architecture/WORLD_STATUS_HUD_SPEC.md).  
 Pointer specification: [Pointer & Interaction Foundation](docs/architecture/POINTER_INTERACTION_FOUNDATION.md).
@@ -89,7 +96,7 @@ Pointer specification: [Pointer & Interaction Foundation](docs/architecture/POIN
 
 **Goal:** Establish a playable technical foundation.
 
-**Status:** Not the active milestone. Initial movement foundation is implemented; production character asset integration remains pending. Resume after Phase 0 is closed.
+**Status:** ACTIVE. Phase 0 is complete. Initial movement foundation is implemented; production character asset integration remains pending.
 
 - [x] Create GitHub repository.
 - [x] Configure Godot project.
@@ -267,5 +274,5 @@ Specification: [Health & Damage Foundation](docs/architecture/HEALTH_AND_DAMAGE_
 
 ---
 
-**Last update:** 2026-12-01  
+**Last update:** 2026-12-02  
 **Project status:** Active Development
