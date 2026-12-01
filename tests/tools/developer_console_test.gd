@@ -19,6 +19,7 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 
+	var game_settings := root.get_node("GameSettings")
 	var console := main.get_node("HUDLayer/DeveloperConsole") as DeveloperConsole
 	var player_health := main.get_node("Player/HealthComponent") as HealthComponent
 	var enemy_health := main.get_node("DummyRegularEnemy/HealthComponent") as HealthComponent
@@ -27,8 +28,8 @@ func _run() -> void:
 	_assert(console != null and console.visible, "console is visible on startup")
 	_assert(is_zero_approx(console.get_node("ConsolePanel").anchor_left), "console is anchored to the left edge")
 	_assert(is_zero_approx(console.get_node("ConsolePanel").anchor_right), "console does not use a right-edge anchor")
-	_assert(GameSettings.developer_console_enabled, "developer mode defaults to enabled")
-	_assert(not GameSettings.achievements_allowed, "achievements are disabled in developer mode")
+	_assert(bool(game_settings.get("developer_console_enabled")), "developer mode defaults to enabled")
+	_assert(not bool(game_settings.get("achievements_allowed")), "achievements are disabled in developer mode")
 
 	var command_input := console.find_child("CommandInput", true, false) as LineEdit
 	command_input.grab_focus()
