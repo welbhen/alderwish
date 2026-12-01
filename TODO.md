@@ -136,7 +136,16 @@ Pointer specification: [Pointer & Interaction Foundation](docs/architecture/POIN
 
 Specification: [Health & Damage Foundation](docs/architecture/HEALTH_AND_DAMAGE_SPEC.md).
 
-## Enemy Health UI\n\n- [x] Implement regular enemy health-bar presentation (runtime rendering validation pending).\n- [x] Implement boss health-bar presentation and encounter lifecycle binding (runtime rendering validation pending).\n- [x] Add automated boss health-bar lifecycle, name presentation, and health-ratio tests.\n- [x] Align the portrait/resource group and hotbar to a shared bottom baseline (automated layout validation added).\n\nSpecifications: [Regular Enemy Health Bar](docs/architecture/ENEMY_HEALTH_BAR_SPEC.md), [Boss Health Bar](docs/architecture/BOSS_HEALTH_BAR_SPEC.md).\n\n## Weapons
+## Enemy Health UI
+
+- [x] Implement regular enemy health-bar presentation (runtime rendering validation pending).
+- [x] Implement boss health-bar presentation and encounter lifecycle binding (runtime rendering validation pending).
+- [x] Add automated boss health-bar lifecycle, name presentation, and health-ratio tests.
+- [x] Align the portrait/resource group and hotbar to a shared bottom baseline (automated layout validation added).
+
+Specifications: [Regular Enemy Health Bar](docs/architecture/ENEMY_HEALTH_BAR_SPEC.md), [Boss Health Bar](docs/architecture/BOSS_HEALTH_BAR_SPEC.md).
+
+## Weapons
 
 - [ ] Implement WeaponData resources.
 - [ ] Implement WeaponController.
