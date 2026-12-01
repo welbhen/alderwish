@@ -1,6 +1,6 @@
 # World Status HUD — Architecture & Integration Specification
 
-**Status:** Design-aligned implementation committed to PR #17; CI and in-engine visual verification pending.  
+**Status:** Enlarged HUD review revision committed to PR #17; CI and in-engine visual verification pending.  
 **Engine:** Godot 4.7.2 Standard / GDScript  
 **Scene:** `res://scenes/ui/world_status_hud.tscn`  
 **Implementation:** `res://scripts/ui/world_status_hud.gd`  
@@ -14,7 +14,7 @@ The World Status HUD is a reusable presentation component mounted under the main
 
 The HUD is anchored to the top-right with two vertically stacked components, aligned to a common right edge:
 
-1. **Main Badge** — persistent compact rounded surface. Its contents are exactly:
+1. **Main Badge** — persistent top-right composition. The day/night card is exactly 112×112 px and matches the PlayerHUD hero portrait styling (warm brown fill, 3 px gold border, 18 px corners, soft shadow). The sun/moon artwork is 78×78 px. Beside it, a 380×112 px status panel contains the Day X counter, a 64×64 px weather icon and label, and a 96×96 px compass. Its contents are exactly:
    - Day/night icon (crossfaded sun/moon).
    - A textual `Day X` counter.
    - Current weather icon.
@@ -71,7 +71,7 @@ The world/time system supplies the authoritative in-world day number. Values bel
 set_weather_state(weather_id: String) -> void
 ```
 
-Supported keys: `cloudy`, `rain`, `snow`, `storm`. Keys are normalized to lowercase. Empty or unsupported values hide the weather icon. Emits `weather_state_changed(weather_id)`.
+Supported keys: `cloudy`, `rain`, `snow`, `storm`. Keys are normalized to lowercase. Empty or unsupported weather values hide the weather indicator. Supported weather keys display their authored texture; if the texture cannot load, a large glyph fallback and label remain visible. Emits `weather_state_changed(weather_id)`.
 
 ### Location
 
@@ -146,4 +146,4 @@ The GitHub Actions workflow runs the project tests using Godot 4.7.2. In-engine 
 
 ## 7. Ownership boundaries
 
-The world clock owns day count and day/night state; weather simulation owns weather; player/camera systems supply orientation; quest systems own active objectives; gameplay systems publish transient notifications. The HUD is presentation-only.
+The world clock owns day count and day/night state; weather simulation owns weather; player/camera systems supply orientation; quest systems own active objectives; gameplay systems publish transient notifications. The HUD is presentation-only. `show_preview_content` is enabled by default for the current review and displays cloudy weather, a sample quest, and three long-lived sample notifications. Disable it when real world-clock, weather, quest, and notification publishers are integrated.
