@@ -55,7 +55,7 @@ func _test_visual_hierarchy(hud: WorldStatusHUD) -> void:
 	var panel_style := hud._notifications_panel.get_theme_stylebox("panel") as StyleBoxFlat
 	_assert(panel_style != null, "notifications panel uses a shared rounded surface")
 	if panel_style != null:
-		_assert(panel_style.bg_color.to_html() == "#233030cc", "shared panel uses translucent green-charcoal")
+		_assert(panel_style.bg_color.is_equal_approx(Color("#233030", 0.8)), "shared panel uses translucent green-charcoal")
 	_assert(hud._objective_panel.get_parent() == hud._notifications_panel.get_child(0), "quest row is inside the shared notifications panel")
 	_assert(hud._event_list.get_parent() == hud._notifications_panel.get_child(0), "temporary events share the notifications panel")
 
@@ -73,7 +73,7 @@ func _test_objective_contract(hud: WorldStatusHUD) -> void:
 	_assert(hud._objective_panel.visible, "active objective row is visible")
 	_assert(hud._notifications_panel.visible, "shared notifications panel appears for an active objective")
 	_assert(hud._objective_label.text == "Find the old shrine", "objective text is supplied by the caller")
-	_assert(hud._objective_label.get_theme_color("font_color").to_html() == "#f0d9a8", "objective uses warm highlight text")
+	_assert(hud._objective_label.get_theme_color("font_color").is_equal_approx(Color("#F0D9A8")), "objective uses warm highlight text")
 	_assert(hud._quest_label.text == "The Forgotten Forest", "optional quest title is presented separately")
 	hud.set_current_objective("")
 	_assert(not hud._objective_panel.visible, "empty objective hides the row instead of inventing content")
