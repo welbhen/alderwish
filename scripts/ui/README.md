@@ -29,13 +29,13 @@ The World Status HUD is independent of PlayerHUD and is mounted under the main s
 |---|---|
 | `set_day_night_state(state, animate)` | World clock publishes DAY/NIGHT |
 | `set_weather_state(weather_id)` | Weather system publishes cloudy/rain/snow/storm or empty |
-| `set_location(name, texture)` | Area system updates compact location label/icon |
+| `set_location(name, texture)` | Area system publishes current location state; name is retained/signaled but not shown in the badge |
 | `set_camera(camera)` | Camera owner replaces observed compass camera |
 | `set_current_objective(objective, quest_title)` | Quest/tracking system updates persistent objective |
 | `set_contextual_indicator(id, texture, tooltip)` | Gameplay/UI owner adds or updates a contextual icon |
 | `clear_contextual_indicator(id)` | Owner hides its contextual icon |
 | `publish_event(category, priority, message, duration, aggregation_key)` | Any gameplay owner publishes a short-lived feed event |
-| `publish_location_discovery(id, name, subtitle, duration)` | Area/biome owner publishes a location discovery card |
+| `publish_location_discovery(location_type, name, subtitle, duration)` | Area/biome owner publishes a location discovery card using its typed illustration |
 | `clear_events()` | Owner clears the transient event feed |
 
 Signals:
@@ -48,7 +48,7 @@ Signals:
 
 ### Location discovery
 
-Location discoveries appear inside the existing Recent Events feed, not in a separate popup. The publisher supplies one of the supported IDs: `sand_desert`, `snow`, `city`, `forest`, `mountains`, or `ruins_dungeon`. The card shows the corresponding large illustration, location name, and optional subtitle. The default duration is eight seconds.
+Location discoveries appear inside the existing Recent Events feed, not in a separate popup. The publisher supplies a location type: `sand_desert`, `snow`, `city`, `forest`, `mountains`, or `ruins_dungeon`. The card shows the corresponding large illustration, location name, and optional subtitle. The default duration is eight seconds.
 
 The area system—not the HUD—decides whether an entry is a first discovery and when to publish it. The HUD does not persist visited locations.
 
@@ -62,6 +62,4 @@ The area system—not the HUD—decides whether an entry is a first discovery an
 
 ## Validation
 
-Automated contract tests are in `tests/ui/world_status_hud_test.gd` and are included in `.github/workflows/godot-tests.yml`. The test runner covers objective and weather states, event queue capacity/priority/validation, and location discovery mappings/rejections.
-
-Tests have been added but are not claimed as passing until the CI workflow or Godot 4.7.2 runner has actually executed. Runtime visual review remains required at 1920 × 1080 and a smaller window size, including compass direction, layout, texture cropping, and notification fade behavior.
+Automated contract tests are in `tests/ui/world_status_hud_test.gd` and are included in `.github/workflows/godot-tests.yml`. The test runner covers visual hierarchy/layout contracts, compass heading and fixed pivot, objective and weather states, event queue capacity/priority/validation/aggregation, preview content, and typed location discovery artwork. The completed Phase 0 revision passed GitHub Actions. The project owner also completed Godot 4.7.2 runtime and visual validation.
