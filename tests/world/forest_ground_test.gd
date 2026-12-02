@@ -46,6 +46,23 @@ func _run() -> void:
 	if collision != null:
 		_expect(collision.get_faces().size() == generated_mesh.get_faces().size(), "terrain collision uses the exact generated mesh triangles")
 
+	var details := ground.get_node("GroundDetails") as Node3D
+	_expect(details != null, "forest ground includes the authored nature-detail scene")
+	if details != null:
+		var grass := details.get_node("Grass")
+		var flowers := details.get_node("Flowers")
+		var rocks := details.get_node("SmallRocks")
+		var boulders := details.get_node("Boulders")
+		var understory := details.get_node("Understory")
+		var mushrooms := details.get_node("Mushrooms")
+		_expect(grass.get_child_count() >= 6, "meadow has grouped grass clumps")
+		_expect(flowers.get_child_count() >= 3, "clearing has authored flower patches")
+		_expect(rocks.get_child_count() >= 3, "path edges have small rock groupings")
+		_expect(boulders.get_child_count() >= 3, "clearing perimeter has boulders")
+		_expect(understory.get_child_count() >= 3, "tree margins have fern undergrowth")
+		_expect(mushrooms.get_child_count() >= 3, "shaded margins have mushroom clusters")
+		_expect(details.find_children("*", "Node3D", true, false).size() >= 20, "nature details are placed as separate scene instances")
+
 	var trees := ground.get_node("Trees")
 	_expect(trees.get_child_count() == 7, "forest perimeter contains a small group of seven trees")
 	for tree in trees.get_children():
