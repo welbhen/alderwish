@@ -34,7 +34,7 @@ The following work remains planned:
 - Implement weapon attacks, hit detection, and the first production enemy combat loop in Phase 2.
 - Build the first exploration area for the _Forgotten Forest_ vertical slice.
 
-The first 30 × 30 meter Forgotten Forest clearing is now under implementation as a dedicated scene, with generated terrain, a defined path, matching collision, and provisional perimeter trees. Godot runtime validation and production environment art remain pending.
+The first 30 × 30 meter Forgotten Forest clearing is implemented on the current feature branch as a dedicated scene, with generated terrain, a defined path, matching collision, provisional perimeter trees, authored nature details, and a denser procedural grass surface. The project owner has accepted the current grass density and HUD text contrast. Godot 4.7.2 import, automated tests, traversal/collision checks, and the remaining path/tree composition review are still pending; production environment art remains future work.
 
 These are development goals, not a claim that the features are already implemented.
 
