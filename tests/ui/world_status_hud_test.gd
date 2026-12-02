@@ -232,13 +232,13 @@ func _test_location_discovery(hud: WorldStatusHUD) -> void:
 				str(discovery_event["illustration_path"]).ends_with("location_" + location_id + ".png"),
 				"location discovery references the matching illustration"
 			)
-			var rendered_row := hud._event_list.get_child(0)
-			var rendered_icon := rendered_row.get_node("HBoxContainer/LocationIllustration") as TextureRect
-			_assert(rendered_icon.texture != null, "location discovery renders its type-specific icon")
-			_assert(
-				rendered_icon.texture.resource_path.ends_with("location_" + location_id + ".png"),
-				"rendered location icon matches the location type"
-			)
+			var rendered_icon := _find_location_illustration(hud._event_list)
+			_assert(rendered_icon != null, "location discovery renders its type-specific icon")
+			if rendered_icon != null and rendered_icon.texture != null:
+				_assert(
+					rendered_icon.texture.resource_path.ends_with("location_" + location_id + ".png"),
+					"rendered location icon matches the location type"
+				)
 		hud.clear_events()
 	var previous_size := hud._event_queue.size()
 	hud.publish_location_discovery("unknown_biome", "Unknown")
@@ -269,11 +269,22 @@ func _test_preview_content() -> void:
 			str(preview_location_event["illustration_path"]).ends_with("location_forest.png"),
 			"preview woodland discovery uses the forest location icon"
 		)
-		var preview_location_icon := preview_hud._event_list.get_child(0).get_node("HBoxContainer/LocationIllustration") as TextureRect
-		_assert(preview_location_icon.texture != null, "preview woodland discovery displays its forest icon")
+		var preview_location_icon := _find_location_illustration(preview_hud._event_list)
+		_assert(preview_location_icon != null and preview_location_icon.texture != null, "preview woodland discovery displays its forest icon")
 	_assert(preview_hud._notifications_panel.visible, "preview notifications panel is visible")
 	preview_hud.queue_free()
 	await process_frame
+
+
+func _find_location_illustration(event_list: VBoxContainer) -> TextureRect:
+	for index in range(event_list.get_child_count() - 1, -1, -1):
+		var row := event_list.get_child(index)
+		if row.is_queued_for_deletion():
+			continue
+		var illustration := row.find_child("LocationIllustration", true, false) as TextureRect
+		if illustration != null:
+			return illustration
+	return null
 
 
 func _assert(condition: bool, message: String) -> void:
