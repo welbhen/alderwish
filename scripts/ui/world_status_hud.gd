@@ -3,9 +3,9 @@
 # SPDX-License-Identifier: LicenseRef-Alderwish-Proprietary
 
 extends Control
+class_name WorldStatusHUD
 
 const HUDTextStyle = preload("res://scripts/ui/hud_text_style.gd")
-class_name WorldStatusHUD
 
 signal day_night_state_changed(state: int)
 signal day_count_changed(day_count: int)
