@@ -410,7 +410,7 @@ func _build_main_badge() -> void:
 	_weather_label.name = "WeatherLabel"
 	_weather_label.text = "Cloudy"
 	_weather_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	HUDTextStyle.apply_outline(_weather_label)
+	HUDTextStyle.apply_outline(_weather_label, HUDTextStyle.SMALL_OUTLINE_SIZE)
 	_weather_label.add_theme_font_size_override("font_size", 14)
 	_weather_label.add_theme_color_override("font_color", Color("#E9E2CC"))
 	weather_stack.add_child(_weather_label)
@@ -485,7 +485,7 @@ func _build_notifications_panel() -> void:
 
 	_quest_label = Label.new()
 	_quest_label.name = "QuestTitle"
-	HUDTextStyle.apply_outline(_quest_label)
+	HUDTextStyle.apply_outline(_quest_label, HUDTextStyle.SMALL_OUTLINE_SIZE)
 	_quest_label.add_theme_font_size_override("font_size", 14)
 	_quest_label.add_theme_color_override("font_color", Color("#D5E3D0"))
 	_quest_label.visible = false
@@ -641,7 +641,7 @@ func _rebuild_event_feed() -> void:
 			text_stack.add_child(title)
 			var subtitle := Label.new()
 			subtitle.text = str(entry["subtitle"])
-			HUDTextStyle.apply_outline(subtitle)
+			HUDTextStyle.apply_outline(subtitle, HUDTextStyle.SMALL_OUTLINE_SIZE)
 			subtitle.visible = not subtitle.text.is_empty()
 			subtitle.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			subtitle.add_theme_font_size_override("font_size", 13)
