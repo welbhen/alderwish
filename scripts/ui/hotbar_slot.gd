@@ -3,9 +3,9 @@
 # SPDX-License-Identifier: LicenseRef-Alderwish-Proprietary
 
 extends PanelContainer
+class_name HUDHotbarSlot
 
 const HUDTextStyle = preload("res://scripts/ui/hud_text_style.gd")
-class_name HUDHotbarSlot
 
 var _icon_label: Label
 var _caption_label: Label
