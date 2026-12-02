@@ -34,9 +34,9 @@ This document tracks implementation progress across the project's development ph
 - [ ] First complete gameplay loop implemented.
 - [ ] First vertical slice completed.
 
-**Current milestone:** Forest Ground Prototype — initial implementation in progress  
+**Current milestone:** Forest Ground Prototype — implementation complete; Godot import, automated tests, and traversal validation pending  
 **Completed milestone:** Phase 0 — Pointer & Interaction Foundation. Implementation, automated CI checks, asset integration, and project-owner Godot runtime/visual validation are complete.  
-**Next recommended task:** Complete developer console validation, then begin Phase 1 production character asset integration.
+**Next recommended task:** Complete the pending developer-console and forest-ground validation; then proceed with Phase 1 production character asset integration.
 
 ## Player Movement, Camera Rotation & Animation Foundation
 
@@ -142,7 +142,7 @@ Specification: [Developer Console Architecture](docs/architecture/DEVELOPER_CONS
 
 **Goal:** Build the first playable forest clearing as the environment foundation for the Forgotten Forest.
 
-**Status:** Initial implementation in progress on `feature/forest-ground-prototype`.
+**Status:** Implementation complete on `feature/forest-ground-prototype`; Godot import, automated tests, and traversal/collision validation pending.
 
 - [x] Confirm the prototype footprint: 30 × 30 meters.
 - [x] Add a dedicated forest-ground scene and replace the oversized placeholder plane in the main scene.
@@ -157,7 +157,7 @@ Specification: [Developer Console Architecture](docs/architecture/DEVELOPER_CONS
 - [ ] Run Godot 4.7.2 project import and forest-ground automated test.
 - [ ] Validate player traversal and collision in the running game.
 - [ ] Review the clearing and path in the orthographic isometric camera.
-- [ ] Review grass/moss/soil readability and HUD text contrast in the orthographic isometric camera.
+- [x] Review grass/moss/soil readability and HUD text contrast in the orthographic isometric camera (project-owner visual review accepted the current density and contrast).
 - [ ] Review the provisional tree framing and visual readability.
 - [ ] Select and integrate approved production environment assets after license review.
 
