@@ -28,8 +28,10 @@ The first blockout replaces the previous 40 × 40 meter plane in the main scene.
 - Vertex colors blend meadow green, moss green, and warm soil. A dedicated spatial shader adds layered procedural grain and subtle painterly variation at multiple scales; back-face culling is disabled and the ground normal is explicitly oriented upward so the surface remains visible. The dirt path is part of the continuous surface rather than a raised overlay.
 - A concave collision shape is generated from the same mesh faces, keeping collision aligned with the terrain geometry.
 - Seven simple low-poly tree blockouts frame the perimeter. Their trunks have collision; canopies are visual-only.
+- Six Cozy Nature Kit GLBs are imported directly from `assets/environments/cozy_nature/`: grass clumps, daisy patches, ferns, boulder set, small rock set, and forest mushrooms. Their original embedded PBR textures/materials are retained.
+- A dedicated `forest_ground_details.tscn` places these assets in authored clusters near the clearing perimeter and selected path edges, keeping the central traversal area open.
+- Asset provenance and CC0 1.0 license notes are recorded in `assets/environments/cozy_nature/README.md`.
 - Tree geometry and terrain colors are temporary blockout assets, not final production art.
-- No external asset packs have been imported. Grab3D assets remain subject to individual suitability and license review.
 
 ## Scene ownership
 
@@ -38,8 +40,13 @@ ForestGround (Node3D)
 ├── Terrain (StaticBody3D)
 │   ├── TerrainMesh (MeshInstance3D)
 │   └── TerrainCollision (CollisionShape3D)
-└── Trees (Node3D)
-    └── ForestTreeBlockout instances
+├── Trees (Node3D)
+│   └── ForestTreeBlockout instances
+└── GroundDetails (Node3D)
+    └── ForestGroundDetails scene
+        ├── Boulders and small rocks
+        ├── Grass and flower patches
+        └── Fern and mushroom understory
 ```
 
 The terrain builder owns the generated mesh, material, and matching collision. Tree instances own their trunk collision and visual canopy. Decorative canopies do not create extra physics bodies.
@@ -53,14 +60,15 @@ Automated coverage is added for:
 - Presence of mesh and collision faces.
 - Collision generated from the terrain.
 - Perimeter tree count.
+- Authored nature-detail groups and placement scene.
 
 The Godot 4.7.2 import, headless test, and in-game visual/movement checks must still be run before this prototype is considered validated. In particular, review tree placement, path readability, collision edges, camera composition, and whether the terrain undulation feels appropriate while moving.
 
 ## Deferred
 
-- Production vegetation, rocks, roots, flowers, mushrooms, and ferns.
+- Additional production vegetation, roots, and environmental variation beyond the first authored placement pass.
 - Authored painterly texture maps and further material polish.
-- Grab3D asset selection and license records.
+- Review and tune the imported asset placement in the gameplay camera; adjust scales, ground contact, and density based on in-game feedback.
 - Final environment lighting and atmospheric polish.
 - Procedural terrain generation or procedural prop placement.
 - Biome systems, weather, and day/night simulation.
