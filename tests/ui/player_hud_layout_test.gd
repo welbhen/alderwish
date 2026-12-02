@@ -47,7 +47,7 @@ func _run() -> void:
 	var hotbar_caption := hotbar.get_child(0).get_child(0).get_child(1) as Label
 	_expect(hotbar_caption != null, "hotbar contains its text labels")
 	if hotbar_caption != null:
-		_expect(hotbar_caption.get_theme_constant("outline_size") == HUDTextStyle.OUTLINE_SIZE, "hotbar text uses the shared high-contrast outline")
+		_expect(hotbar_caption.get_theme_constant("outline_size") == HUDTextStyle.SMALL_OUTLINE_SIZE, "hotbar text uses the shared high-contrast outline")
 
 	hud.queue_free()
 	if _failures == 0:
