@@ -27,8 +27,8 @@ func _run() -> void:
 	_expect(terrain_material != null and terrain_material.shader != null, "terrain uses its procedural ground shader")
 	if terrain_material != null:
 		_expect(
-			is_equal_approx(float(terrain_material.get_shader_parameter("grass_detail_strength")), 0.88),
-			"terrain enables the visible stylized grass surface detail"
+			is_equal_approx(float(terrain_material.get_shader_parameter("grass_detail_strength")), 1.0),
+			"terrain enables full-strength stylized grass surface detail"
 		)
 	if generated_mesh != null:
 		var bounds := generated_mesh.get_aabb()
