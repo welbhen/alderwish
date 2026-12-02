@@ -54,7 +54,7 @@ float grass_blade_pattern(vec2 position) {
 		float blade_height = mix(0.28, 0.52, blade_seed);
 		vec2 blade_root = vec2(mix(0.12, 0.88, shape_seed), mix(0.82, 0.98, blade_seed));
 		vec2 blade_tip = blade_root + vec2((blade_seed - 0.5) * 0.42, -blade_height);
-		float blade_width = mix(0.022, 0.038, shape_seed);
+		float blade_width = mix(0.035, 0.060, shape_seed);
 		float distance_to_blade = segment_distance(local_position_in_cell, blade_root, blade_tip);
 		float blade = 1.0 - smoothstep(blade_width * 0.35, blade_width, distance_to_blade);
 		blade_coverage = max(blade_coverage, blade);
@@ -79,7 +79,7 @@ void fragment() {
 	// Vertex colors still define the continuous grass/moss/soil layout.
 	// The shader adds readable surface marks without changing terrain geometry.
 	float soil_mask = 1.0 - smoothstep(0.04, 0.14, vertex_tint.g - vertex_tint.r);
-	float moss_weight = clamp((0.31 - vertex_tint.r) * 5.25, 0.0, 0.42);
+	float moss_weight = clamp((0.31 - vertex_tint.r) * 12.5, 0.0, 0.42);
 	float moss_noise = value_noise(ground_position * 2.1 + vec2(13.0, -7.0));
 	float moss_patch = smoothstep(0.34, 0.72, moss_noise) * moss_weight;
 	float moss_grain = value_noise(ground_position * 11.0 + vec2(-4.0, 19.0));
