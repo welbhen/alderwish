@@ -25,7 +25,7 @@ The first blockout replaces the previous 40 × 40 meter plane in the main scene.
 
 - A dedicated forest-ground scene owns the terrain and perimeter props.
 - The terrain builder creates a subdivided 30 × 30 meter mesh with deterministic, low-amplitude height variation.
-- Vertex colors blend meadow green, moss green, and warm soil. The dirt path is part of the continuous surface rather than a raised overlay.
+- Vertex colors blend meadow green, moss green, and warm soil. A dedicated spatial shader adds layered procedural grain and subtle painterly variation at multiple scales; back-face culling is disabled and the ground normal is explicitly oriented upward so the surface remains visible. The dirt path is part of the continuous surface rather than a raised overlay.
 - A concave collision shape is generated from the same mesh faces, keeping collision aligned with the terrain geometry.
 - Seven simple low-poly tree blockouts frame the perimeter. Their trunks have collision; canopies are visual-only.
 - Tree geometry and terrain colors are temporary blockout assets, not final production art.
@@ -59,7 +59,7 @@ The Godot 4.7.2 import, headless test, and in-game visual/movement checks must s
 ## Deferred
 
 - Production vegetation, rocks, roots, flowers, mushrooms, and ferns.
-- Painterly texture authoring and material polish.
+- Authored painterly texture maps and further material polish.
 - Grab3D asset selection and license records.
 - Final environment lighting and atmospheric polish.
 - Procedural terrain generation or procedural prop placement.
