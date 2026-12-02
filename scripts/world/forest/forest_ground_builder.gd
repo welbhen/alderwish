@@ -17,6 +17,7 @@ const PATH_COLOR := Color(0.48, 0.35, 0.24)
 
 const TERRAIN_MESH_PATH := NodePath("TerrainMesh")
 const TERRAIN_COLLISION_PATH := NodePath("TerrainCollision")
+const TERRAIN_SHADER: Shader = preload("res://shaders/world/forest_ground.gdshader")
 
 
 func _ready() -> void:
@@ -107,8 +108,7 @@ func _add_vertex(surface: SurfaceTool, position: Vector3, color: Color) -> void:
 	surface.add_vertex(position)
 
 
-func _create_terrain_material() -> StandardMaterial3D:
-	var material := StandardMaterial3D.new()
-	material.vertex_color_use_as_albedo = true
-	material.roughness = 0.96
+func _create_terrain_material() -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = TERRAIN_SHADER
 	return material
