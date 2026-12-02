@@ -76,6 +76,10 @@ func _test_visual_hierarchy(hud: WorldStatusHUD) -> void:
 	_assert(hud._quest_label.get_theme_font_size("font_size") >= 14, "quest title uses readable typography")
 	_assert(hud._objective_label.get_theme_font_size("font_size") >= 16, "objective uses readable typography")
 	_assert(hud._weather_label.get_theme_font_size("font_size") >= 14, "weather label uses readable typography")
+	_assert(hud._weather_label.get_theme_constant("outline_size") == HUDTextStyle.OUTLINE_SIZE, "weather label uses the shared high-contrast outline")
+	_assert(hud._day_count_label.get_theme_constant("outline_size") == HUDTextStyle.OUTLINE_SIZE, "day counter uses the shared high-contrast outline")
+	_assert(hud._quest_label.get_theme_constant("outline_size") == HUDTextStyle.OUTLINE_SIZE, "quest title uses the shared high-contrast outline")
+	_assert(hud._objective_label.get_theme_constant("outline_size") == HUDTextStyle.OUTLINE_SIZE, "objective text uses the shared high-contrast outline")
 	_assert(badge_content.find_child("LocationIcon", true, false) == null, "badge does not include a location indicator")
 	var panel_style := hud._notifications_panel.get_theme_stylebox("panel") as StyleBoxFlat
 	_assert(panel_style != null, "notifications panel uses a shared rounded surface")
