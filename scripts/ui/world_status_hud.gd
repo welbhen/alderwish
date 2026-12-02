@@ -435,7 +435,7 @@ func _build_main_badge() -> void:
 func _make_hero_card_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("#58413A")
-	style.border_color = Color("#FFE8B0")
+	style.border_color = Color("#F0D9A8")
 	style.set_border_width_all(3)
 	style.set_corner_radius_all(18)
 	style.shadow_color = Color(0.0, 0.0, 0.0, 0.5)
@@ -460,7 +460,7 @@ func _build_notifications_panel() -> void:
 	_objective_panel = PanelContainer.new()
 	_objective_panel.name = "CurrentQuestRow"
 	var objective_style := StyleBoxFlat.new()
-	objective_style.bg_color = Color("#2A4E3E", 0.22)
+	objective_style.bg_color = Color("#2A4E3E", 0.42)
 	objective_style.set_corner_radius_all(7)
 	objective_style.content_margin_left = 8.0
 	objective_style.content_margin_right = 8.0
@@ -511,7 +511,7 @@ func _build_notifications_panel() -> void:
 
 func _make_surface_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#233030", 0.30)
+	style.bg_color = Color("#18251F", 0.58)
 	style.set_corner_radius_all(12)
 	style.content_margin_left = 16.0
 	style.content_margin_right = 16.0
