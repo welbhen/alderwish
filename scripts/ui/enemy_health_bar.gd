@@ -141,7 +141,7 @@ func _create_visual() -> void:
 	_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_name_label.add_theme_color_override("font_color", NAME_COLOR)
-	HUDTextStyle.apply_outline(_name_label)
+	HUDTextStyle.apply_outline(_name_label, HUDTextStyle.SMALL_OUTLINE_SIZE)
 	_name_label.add_theme_font_size_override("font_size", 12)
 	_name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	canvas.add_child(_name_label)
