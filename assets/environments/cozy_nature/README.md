@@ -11,7 +11,7 @@ All six source model pages identify the assets as **CC0 1.0 (public domain)**, p
 | `fern.glb` | https://grab3d.com/models/nature/fern/ |
 | `boulder-rock-set.glb` | https://grab3d.com/models/nature/boulder-rock-set/ |
 | `small-rock-set.glb` | https://grab3d.com/models/nature/small-rock-set/ |
-| `forest-mushroom.glb` | https://grab3d.com/models/nature/forest-mushrooms/ |
+| `forest-mushroom.glb` | https://grab3d.com/models/nature/forest-mushroom/ |
 
 Source collection: https://grab3d.com/kits/cozy-nature/
 
