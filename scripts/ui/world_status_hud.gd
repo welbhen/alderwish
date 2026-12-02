@@ -435,7 +435,7 @@ func _build_main_badge() -> void:
 func _make_hero_card_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("#58413A")
-	style.border_color = Color("#F0D9A8")
+	style.border_color = Color("#FFE8B0")
 	style.set_border_width_all(3)
 	style.set_corner_radius_all(18)
 	style.shadow_color = Color(0.0, 0.0, 0.0, 0.5)
@@ -487,7 +487,7 @@ func _build_notifications_panel() -> void:
 	_quest_label.name = "QuestTitle"
 	HUDTextStyle.apply_outline(_quest_label)
 	_quest_label.add_theme_font_size_override("font_size", 14)
-	_quest_label.add_theme_color_override("font_color", Color("#B8C6B5"))
+	_quest_label.add_theme_color_override("font_color", Color("#D5E3D0"))
 	_quest_label.visible = false
 	objective_text_stack.add_child(_quest_label)
 
@@ -674,15 +674,15 @@ func _has_notification_content() -> bool:
 func _category_color(category: int) -> Color:
 	match category:
 		EventCategory.DISCOVERY, EventCategory.IMPORTANT:
-			return Color("#8EC9E8")
+			return Color("#A8E0FA")
 		EventCategory.CRITICAL:
-			return Color("#E67A7A")
+			return Color("#FF9696")
 		EventCategory.POSITIVE:
-			return Color("#8FD49A")
+			return Color("#A5F0AD")
 		EventCategory.MAGIC:
-			return Color("#C19AE8")
+			return Color("#D7B7FF")
 		_:
-			return Color("#E9E2CC")
+			return Color("#F4EBDD")
 
 
 func _category_key(category: int) -> String:
