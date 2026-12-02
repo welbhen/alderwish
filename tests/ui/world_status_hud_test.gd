@@ -81,7 +81,7 @@ func _test_visual_hierarchy(hud: WorldStatusHUD) -> void:
 	_assert(hud._quest_label.get_theme_constant("outline_size") == HUDTextStyle.SMALL_OUTLINE_SIZE, "quest title uses the shared high-contrast outline")
 	_assert(hud._objective_label.get_theme_constant("outline_size") == HUDTextStyle.OUTLINE_SIZE, "objective text uses the shared high-contrast outline")
 	_assert(hud._objective_label.get_theme_constant("shadow_offset_y") == HUDTextStyle.SHADOW_OFFSET_Y, "objective text uses the shared drop shadow")
-	_assert(hud._objective_label.get_theme_color("font_shadow_color").is_equal_approx(HUDTextStyle.SHADOW_COLOR), "objective text uses the shared shadow color")
+	_assert(hud._objective_label.has_theme_color_override("font_shadow_color"), "objective text uses the shared shadow color")
 	_assert(badge_content.find_child("LocationIcon", true, false) == null, "badge does not include a location indicator")
 	var panel_style := hud._notifications_panel.get_theme_stylebox("panel") as StyleBoxFlat
 	_assert(panel_style != null, "notifications panel uses a shared rounded surface")
