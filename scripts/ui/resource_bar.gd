@@ -3,9 +3,9 @@
 # SPDX-License-Identifier: LicenseRef-Alderwish-Proprietary
 
 extends Control
+class_name HUDResourceBar
 
 const HUDTextStyle = preload("res://scripts/ui/hud_text_style.gd")
-class_name HUDResourceBar
 
 var value_label: Label
 var bar: ProgressBar
