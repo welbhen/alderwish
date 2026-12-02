@@ -25,6 +25,11 @@ func _run() -> void:
 	_expect(generated_mesh != null, "terrain mesh is generated during scene initialization")
 	var terrain_material := terrain_mesh.material_override as ShaderMaterial
 	_expect(terrain_material != null and terrain_material.shader != null, "terrain uses its procedural ground shader")
+	if terrain_material != null:
+		_expect(
+			is_equal_approx(float(terrain_material.get_shader_parameter("grass_detail_strength")), 0.88),
+			"terrain enables the visible stylized grass surface detail"
+		)
 	if generated_mesh != null:
 		var bounds := generated_mesh.get_aabb()
 		_expect(is_equal_approx(bounds.size.x, 30.0), "terrain width is 30 meters")
