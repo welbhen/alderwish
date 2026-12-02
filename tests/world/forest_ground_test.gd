@@ -23,6 +23,8 @@ func _run() -> void:
 	var terrain_collision := terrain.get_node("TerrainCollision") as CollisionShape3D
 	var generated_mesh := terrain_mesh.mesh as ArrayMesh
 	_expect(generated_mesh != null, "terrain mesh is generated during scene initialization")
+	var terrain_material := terrain_mesh.material_override as ShaderMaterial
+	_expect(terrain_material != null and terrain_material.shader != null, "terrain uses its procedural ground shader")
 	if generated_mesh != null:
 		var bounds := generated_mesh.get_aabb()
 		_expect(is_equal_approx(bounds.size.x, 30.0), "terrain width is 30 meters")
