@@ -151,9 +151,13 @@ Specification: [Developer Console Architecture](docs/architecture/DEVELOPER_CONS
 - [x] Generate terrain collision from the same mesh geometry.
 - [x] Add a small group of provisional tree blockouts around the clearing.
 - [x] Add automated forest-ground scene coverage and a CI test step.
+- [x] Add a readable procedural grass surface pattern with moss mottling and dirt-path grain/pebble detail.
+- [x] Strengthen shared HUD text contrast with dark outlines and drop shadows across player, world-status, enemy, and boss labels.
+- [x] Increase world-status panel opacity to reduce background interference while preserving the existing HUD layout.
 - [ ] Run Godot 4.7.2 project import and forest-ground automated test.
 - [ ] Validate player traversal and collision in the running game.
 - [ ] Review the clearing and path in the orthographic isometric camera.
+- [ ] Review grass/moss/soil readability and HUD text contrast in the orthographic isometric camera.
 - [ ] Review the provisional tree framing and visual readability.
 - [ ] Select and integrate approved production environment assets after license review.
 
