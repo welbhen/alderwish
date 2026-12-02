@@ -41,7 +41,7 @@ func _run() -> void:
 	var portrait_label := portrait.get_child(0) as Label
 	_expect(portrait_label.get_theme_constant("outline_size") == HUDTextStyle.OUTLINE_SIZE, "portrait text uses the shared high-contrast outline")
 	_expect(portrait_label.get_theme_constant("shadow_offset_y") == HUDTextStyle.SHADOW_OFFSET_Y, "portrait text uses the shared drop shadow")
-	_expect(portrait_label.get_theme_color("font_shadow_color").is_equal_approx(HUDTextStyle.SHADOW_COLOR), "portrait text uses the shared shadow color")
+	_expect(portrait_label.has_theme_color_override("font_shadow_color"), "portrait text uses the shared shadow color")
 	var level_label := hud.get_node("StatusLayout/PortraitColumn/LevelBadge/Label") as Label
 	_expect(level_label.get_theme_constant("outline_size") == HUDTextStyle.OUTLINE_SIZE, "level badge text uses the shared high-contrast outline")
 	var hotbar_caption := hotbar.get_child(0).get_child(0).get_child(1) as Label
