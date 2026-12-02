@@ -80,15 +80,17 @@ func _test_visual_hierarchy(hud: WorldStatusHUD) -> void:
 	_assert(hud._day_count_label.get_theme_constant("outline_size") == HUDTextStyle.OUTLINE_SIZE, "day counter uses the shared high-contrast outline")
 	_assert(hud._quest_label.get_theme_constant("outline_size") == HUDTextStyle.OUTLINE_SIZE, "quest title uses the shared high-contrast outline")
 	_assert(hud._objective_label.get_theme_constant("outline_size") == HUDTextStyle.OUTLINE_SIZE, "objective text uses the shared high-contrast outline")
+	_assert(hud._objective_label.get_theme_constant("shadow_offset_y") == HUDTextStyle.SHADOW_OFFSET_Y, "objective text uses the shared drop shadow")
+	_assert(hud._objective_label.get_theme_color("font_shadow_color").is_equal_approx(HUDTextStyle.SHADOW_COLOR), "objective text uses the shared shadow color")
 	_assert(badge_content.find_child("LocationIcon", true, false) == null, "badge does not include a location indicator")
 	var panel_style := hud._notifications_panel.get_theme_stylebox("panel") as StyleBoxFlat
 	_assert(panel_style != null, "notifications panel uses a shared rounded surface")
 	if panel_style != null:
-		_assert(panel_style.bg_color.is_equal_approx(Color("#233030", 0.30)), "shared panel uses translucent green-charcoal")
+		_assert(panel_style.bg_color.is_equal_approx(Color("#18251F", 0.58)), "shared panel uses translucent green-charcoal")
 	_assert(hud._objective_panel.get_parent() == hud._notifications_panel.get_child(0), "quest row is inside the shared notifications panel")
 	_assert(hud._event_list.get_parent() == hud._notifications_panel.get_child(0), "temporary events share the notifications panel")
 	var quest_row_style := hud._objective_panel.get_theme_stylebox("panel") as StyleBoxFlat
-	_assert(quest_row_style != null and is_equal_approx(quest_row_style.bg_color.a, 0.22), "quest row background remains subtle")
+	_assert(quest_row_style != null and is_equal_approx(quest_row_style.bg_color.a, 0.42), "quest row background remains subtle")
 
 
 func _test_compass_heading(hud: WorldStatusHUD) -> void:
