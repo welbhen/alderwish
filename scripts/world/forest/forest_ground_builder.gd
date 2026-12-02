@@ -111,5 +111,5 @@ func _add_vertex(surface: SurfaceTool, position: Vector3, color: Color) -> void:
 func _create_terrain_material() -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = TERRAIN_SHADER
-	material.set_shader_parameter("grass_detail_strength", 0.88)
+	material.set_shader_parameter("grass_detail_strength", 1.0)
 	return material
