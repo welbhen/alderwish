@@ -3,6 +3,8 @@
 # SPDX-License-Identifier: LicenseRef-Alderwish-Proprietary
 
 extends Control
+
+const HUDTextStyle = preload("res://scripts/ui/hud_text_style.gd")
 class_name WorldStatusHUD
 
 signal day_night_state_changed(state: int)
@@ -379,6 +381,7 @@ func _build_main_badge() -> void:
 	_day_count_label.text = "Day 1"
 	_day_count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_day_count_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	HUDTextStyle.apply_outline(_day_count_label)
 	_day_count_label.add_theme_font_size_override("font_size", 19)
 	_day_count_label.add_theme_color_override("font_color", Color("#E9E2CC"))
 	day_counter_center.add_child(_day_count_label)
@@ -396,6 +399,7 @@ func _build_main_badge() -> void:
 	weather_visual.add_child(_weather_icon)
 	_weather_fallback = Label.new()
 	_weather_fallback.name = "WeatherFallback"
+	HUDTextStyle.apply_outline(_weather_fallback)
 	_weather_fallback.add_theme_font_size_override("font_size", 36)
 	_weather_fallback.add_theme_color_override("font_color", Color("#E9E2CC"))
 	_weather_fallback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -406,6 +410,7 @@ func _build_main_badge() -> void:
 	_weather_label.name = "WeatherLabel"
 	_weather_label.text = "Cloudy"
 	_weather_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	HUDTextStyle.apply_outline(_weather_label)
 	_weather_label.add_theme_font_size_override("font_size", 14)
 	_weather_label.add_theme_color_override("font_color", Color("#E9E2CC"))
 	weather_stack.add_child(_weather_label)
@@ -480,6 +485,7 @@ func _build_notifications_panel() -> void:
 
 	_quest_label = Label.new()
 	_quest_label.name = "QuestTitle"
+	HUDTextStyle.apply_outline(_quest_label)
 	_quest_label.add_theme_font_size_override("font_size", 14)
 	_quest_label.add_theme_color_override("font_color", Color("#B8C6B5"))
 	_quest_label.visible = false
@@ -487,6 +493,7 @@ func _build_notifications_panel() -> void:
 
 	_objective_label = Label.new()
 	_objective_label.name = "ObjectiveText"
+	HUDTextStyle.apply_outline(_objective_label)
 	_objective_label.add_theme_font_size_override("font_size", 17)
 	_objective_label.add_theme_color_override("font_color", Color("#F0D9A8"))
 	_objective_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -627,12 +634,14 @@ func _rebuild_event_feed() -> void:
 			content.add_child(text_stack)
 			var title := Label.new()
 			title.text = str(entry["message"])
+			HUDTextStyle.apply_outline(title)
 			title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			title.add_theme_font_size_override("font_size", 16)
 			title.add_theme_color_override("font_color", _category_color(int(entry["category"])))
 			text_stack.add_child(title)
 			var subtitle := Label.new()
 			subtitle.text = str(entry["subtitle"])
+			HUDTextStyle.apply_outline(subtitle)
 			subtitle.visible = not subtitle.text.is_empty()
 			subtitle.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			subtitle.add_theme_font_size_override("font_size", 13)
@@ -645,6 +654,7 @@ func _rebuild_event_feed() -> void:
 			content.add_child(icon)
 			var message := Label.new()
 			message.text = str(entry["message"])
+			HUDTextStyle.apply_outline(message)
 			message.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			message.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 			message.add_theme_font_size_override("font_size", 16)
