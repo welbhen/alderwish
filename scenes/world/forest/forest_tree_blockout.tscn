@@ -45,11 +45,11 @@ surface_material_override/0 = SubResource("StandardMaterial3D_leaves")
 [node name="MiddleCanopy" type="MeshInstance3D" parent="."]
 position = Vector3(0, 3.45, 0)
 scale = Vector3(0.78, 0.82, 0.78)
-mesh = SubResource("ConeMesh_canopy")
+mesh = SubResource("CylinderMesh_canopy")
 surface_material_override/0 = SubResource("StandardMaterial3D_leaves")
 
 [node name="UpperCanopy" type="MeshInstance3D" parent="."]
 position = Vector3(0, 4.05, 0)
 scale = Vector3(0.58, 0.68, 0.58)
-mesh = SubResource("ConeMesh_canopy")
+mesh = SubResource("CylinderMesh_canopy")
 surface_material_override/0 = SubResource("StandardMaterial3D_leaves")
