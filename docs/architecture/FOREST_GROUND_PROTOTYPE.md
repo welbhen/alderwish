@@ -4,7 +4,7 @@
 
 # Forest Ground Prototype
 
-**Status:** Initial implementation in progress  
+**Status:** Implementation complete; Godot import, automated tests, and traversal/collision validation pending  
 **Scene:** `scenes/world/forest/forest_ground.tscn`  
 **Target footprint:** 30 × 30 meters
 
@@ -51,9 +51,9 @@ ForestGround (Node3D)
 
 The terrain builder owns the generated mesh, material, and matching collision. Tree instances own their trunk collision and visual canopy. Decorative canopies do not create extra physics bodies.
 
-## Visual feedback implementation
+## Visual feedback refinements
 
-The first visual-feedback pass adds readable procedural grass strokes, stronger moss variation, and warmer soil/path grain while preserving the original mesh, path layout, terrain dimensions, and collision source. The shared HUD text helper now applies a heavier dark outline and a subtle offset shadow to player, world-status, regular-enemy, and boss labels. World-status surfaces are also less transparent so their text is less dependent on the scene visible behind them. HUD positioning and sizing are unchanged.
+The visual-feedback iterations increase procedural grass density and contrast, strengthen moss variation, and add warmer soil/path grain while preserving the original mesh, path layout, terrain dimensions, and collision source. The shared HUD text helper applies a dark outline and subtle offset shadow to player, world-status, regular-enemy, and boss labels. World-status surfaces are less transparent so their text is less dependent on the scene visible behind them. HUD positioning and sizing are unchanged. The project owner has reviewed and accepted the current grass density and HUD text contrast.
 
 ## Validation
 
@@ -67,12 +67,12 @@ Automated coverage is added for:
 - Authored nature-detail groups and placement scene.
 - Configured grass-detail strength on the terrain material.
 
-The Godot 4.7.2 import, headless test, and in-game visual/movement checks must still be run before this prototype is considered validated. Confirm that the procedural grass strokes remain legible (not noisy) at the gameplay camera distance and that the text outline/shadow remains clear without appearing too heavy. Also review tree placement, path readability, collision edges, camera composition, and whether the terrain undulation feels appropriate while moving.
+The project owner's visual review of the current grass density and HUD text contrast is complete. The remaining validation is still required before this prototype is considered fully validated: Godot 4.7.2 project import, the forest-ground headless test, player traversal/collision review, path readability, tree placement, camera composition, and terrain feel while moving. The automated scene test is included in the workflow; execution for the current branch revision remains pending.
 
 ## Deferred
 
 - Additional production vegetation, roots, and environmental variation beyond the first authored placement pass.
-- Optional authored painterly texture maps and further material polish after reviewing the procedural material in-game.
+- Optional authored painterly texture maps and further material polish only if a future visual review calls for them.
 - Review and tune the imported asset placement in the gameplay camera; adjust scales, ground contact, and density based on in-game feedback.
 - Final environment lighting and atmospheric polish.
 - Procedural terrain generation or procedural prop placement.
