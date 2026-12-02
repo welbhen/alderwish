@@ -38,6 +38,14 @@ func _run() -> void:
 		"resource bars align with the status group baseline"
 	)
 	_expect(resources.alignment == BoxContainer.ALIGNMENT_END, "resource bars are bottom-aligned inside their group")
+	var portrait_label := portrait.get_child(0) as Label
+	_expect(portrait_label.get_theme_constant("outline_size") == HUDTextStyle.OUTLINE_SIZE, "portrait text uses the shared high-contrast outline")
+	var level_label := hud.get_node("StatusLayout/PortraitColumn/LevelBadge/Label") as Label
+	_expect(level_label.get_theme_constant("outline_size") == HUDTextStyle.OUTLINE_SIZE, "level badge text uses the shared high-contrast outline")
+	var hotbar_caption := hotbar.get_child(0).find_child("*", true, false) as Label
+	_expect(hotbar_caption != null, "hotbar contains its text labels")
+	if hotbar_caption != null:
+		_expect(hotbar_caption.get_theme_constant("outline_size") == HUDTextStyle.OUTLINE_SIZE, "hotbar text uses the shared high-contrast outline")
 
 	hud.queue_free()
 	if _failures == 0:
