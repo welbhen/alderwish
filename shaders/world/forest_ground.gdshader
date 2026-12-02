@@ -5,7 +5,7 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_burley, specular_schlick_ggx;
 
-uniform float grass_detail_strength : hint_range(0.0, 1.0) = 0.88;
+uniform float grass_detail_strength : hint_range(0.0, 1.0) = 1.0;
 
 varying vec3 local_position;
 
@@ -43,20 +43,29 @@ float segment_distance(vec2 point, vec2 start, vec2 end) {
 }
 
 float grass_blade_pattern(vec2 position) {
-	vec2 grid_position = position * 3.4;
+	// Each half-meter patch contains a loose tuft of broad, varied blades.
+	// Wider strokes survive the isometric camera's downsampling better than
+	// the original sparse, hairline pattern.
+	vec2 grid_position = position * 2.1;
 	vec2 cell = floor(grid_position);
 	vec2 local_position_in_cell = fract(grid_position);
 	float blade_coverage = 0.0;
 
-	for (int index = 0; index < 3; index++) {
+	for (int index = 0; index < 6; index++) {
 		float blade_seed = hash21(cell + vec2(float(index) * 17.13, float(index) * 31.71));
 		float shape_seed = hash21(cell + vec2(43.17 + float(index) * 9.2, 7.31 + float(index) * 21.4));
-		float blade_height = mix(0.28, 0.52, blade_seed);
-		vec2 blade_root = vec2(mix(0.12, 0.88, shape_seed), mix(0.82, 0.98, blade_seed));
-		vec2 blade_tip = blade_root + vec2((blade_seed - 0.5) * 0.42, -blade_height);
-		float blade_width = mix(0.035, 0.060, shape_seed);
+		float root_seed = hash21(cell + vec2(61.7 + float(index) * 13.1, 19.3 + float(index) * 7.7));
+		float blade_height = mix(0.34, 0.72, blade_seed);
+		float blade_angle = (shape_seed - 0.5) * 1.25;
+		vec2 blade_root = vec2(
+			mix(0.12, 0.88, shape_seed),
+			mix(0.12, 0.88, root_seed)
+		);
+		vec2 blade_direction = vec2(sin(blade_angle), -cos(blade_angle));
+		vec2 blade_tip = blade_root + blade_direction * blade_height;
+		float blade_width = mix(0.055, 0.095, root_seed);
 		float distance_to_blade = segment_distance(local_position_in_cell, blade_root, blade_tip);
-		float blade = 1.0 - smoothstep(blade_width * 0.35, blade_width, distance_to_blade);
+		float blade = 1.0 - smoothstep(blade_width * 0.30, blade_width, distance_to_blade);
 		blade_coverage = max(blade_coverage, blade);
 	}
 
@@ -86,15 +95,20 @@ void fragment() {
 	vec3 moss_color = mix(vec3(0.19, 0.34, 0.22), vec3(0.29, 0.46, 0.30), moss_grain);
 	ground_color = mix(ground_color, moss_color, moss_patch);
 
-	float grass_blades = grass_blade_pattern(ground_position);
-	float blade_variation = hash21(floor(ground_position * 3.4));
-	vec3 blade_color = mix(vec3(0.25, 0.43, 0.27), vec3(0.43, 0.64, 0.36), blade_variation);
 	float grass_mask = (1.0 - soil_mask) * (1.0 - moss_patch * 0.55);
+	float grass_patch_noise = layered_noise(ground_position * 1.7 + vec2(31.0, -23.0));
+	float grass_patch = smoothstep(0.30, 0.76, grass_patch_noise) * grass_mask;
+	vec3 grass_patch_color = mix(vec3(0.24, 0.39, 0.25), vec3(0.39, 0.56, 0.31), grass_patch_noise);
+	ground_color = mix(ground_color, grass_patch_color, grass_patch * 0.42);
+
+	float grass_blades = grass_blade_pattern(ground_position);
+	float blade_variation = hash21(floor(ground_position * 2.1));
+	vec3 blade_color = mix(vec3(0.20, 0.38, 0.22), vec3(0.50, 0.70, 0.39), blade_variation);
 	ground_color = mix(ground_color, blade_color, grass_blades * grass_detail_strength * grass_mask);
 
-	float grass_flecks = smoothstep(0.68, 0.88, fine_grain);
-	vec3 fleck_color = vec3(0.47, 0.65, 0.38);
-	ground_color = mix(ground_color, fleck_color, grass_flecks * 0.13 * grass_mask);
+	float grass_flecks = smoothstep(0.60, 0.86, fine_grain);
+	vec3 fleck_color = vec3(0.52, 0.71, 0.42);
+	ground_color = mix(ground_color, fleck_color, grass_flecks * 0.24 * grass_mask);
 
 	float soil_grain = value_noise(ground_position * 13.0);
 	float soil_detail = smoothstep(0.58, 0.9, soil_grain);
