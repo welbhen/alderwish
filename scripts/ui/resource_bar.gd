@@ -3,6 +3,8 @@
 # SPDX-License-Identifier: LicenseRef-Alderwish-Proprietary
 
 extends Control
+
+const HUDTextStyle = preload("res://scripts/ui/hud_text_style.gd")
 class_name HUDResourceBar
 
 var value_label: Label
@@ -27,6 +29,7 @@ func configure(fill_color: Color, current: float, maximum: float) -> void:
 	value_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	value_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	value_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	HUDTextStyle.apply_outline(value_label)
 	value_label.add_theme_color_override("font_color", Color("#FFF8E8"))
 	value_label.add_theme_color_override("font_shadow_color", Color("#241A1D"))
 	value_label.add_theme_constant_override("shadow_offset_x", 1)
