@@ -25,7 +25,7 @@ The first blockout replaces the previous 40 × 40 meter plane in the main scene.
 
 - A dedicated forest-ground scene owns the terrain and perimeter props.
 - The terrain builder creates a subdivided 30 × 30 meter mesh with deterministic, low-amplitude height variation.
-- Vertex colors blend meadow green, moss green, and warm soil. A dedicated spatial shader adds layered procedural grain and subtle painterly variation at multiple scales; back-face culling is disabled and the ground normal is explicitly oriented upward so the surface remains visible. The dirt path is part of the continuous surface rather than a raised overlay.
+- Vertex colors define the continuous meadow, moss, and warm-soil regions. A dedicated spatial shader adds a tiled procedural grass-surface pattern with visible blade-like strokes, natural moss mottling, fine soil grain, and small path pebbles. The surface detail is generated in the existing material pass without adding terrain geometry or draw calls. Back-face culling is disabled and the ground normal is explicitly oriented upward; the dirt path remains part of the continuous surface rather than a raised overlay.
 - A concave collision shape is generated from the same mesh faces, keeping collision aligned with the terrain geometry.
 - Seven simple low-poly tree blockouts frame the perimeter. Their trunks have collision; canopies are visual-only.
 - Six Cozy Nature Kit GLBs are imported directly from `assets/environments/cozy_nature/`: grass clumps, daisy patches, ferns, boulder set, small rock set, and forest mushrooms. Their original embedded PBR textures/materials are retained.
@@ -51,6 +51,10 @@ ForestGround (Node3D)
 
 The terrain builder owns the generated mesh, material, and matching collision. Tree instances own their trunk collision and visual canopy. Decorative canopies do not create extra physics bodies.
 
+## Visual feedback implementation
+
+The first visual-feedback pass adds readable procedural grass strokes, stronger moss variation, and warmer soil/path grain while preserving the original mesh, path layout, terrain dimensions, and collision source. The shared HUD text helper now applies a heavier dark outline and a subtle offset shadow to player, world-status, regular-enemy, and boss labels. World-status surfaces are also less transparent so their text is less dependent on the scene visible behind them. HUD positioning and sizing are unchanged.
+
 ## Validation
 
 Automated coverage is added for:
@@ -60,14 +64,14 @@ Automated coverage is added for:
 - Presence of mesh and collision faces.
 - Collision generated from the terrain.
 - Perimeter tree count.
-- Authored nature-detail groups and placement scene.
+- Authored nature-detail groups and placement scene.\n- Configured grass-detail strength on the terrain material..
 
-The Godot 4.7.2 import, headless test, and in-game visual/movement checks must still be run before this prototype is considered validated. In particular, review tree placement, path readability, collision edges, camera composition, and whether the terrain undulation feels appropriate while moving.
+The Godot 4.7.2 import, headless test, and in-game visual/movement checks must still be run before this prototype is considered validated. In particular, confirm that the procedural grass strokes remain legible (not noisy) at the gameplay camera distance and that the text outline/shadow remains clear without appearing too heavy. In particular, review tree placement, path readability, collision edges, camera composition, and whether the terrain undulation feels appropriate while moving.
 
 ## Deferred
 
 - Additional production vegetation, roots, and environmental variation beyond the first authored placement pass.
-- Authored painterly texture maps and further material polish.
+- Optional authored painterly texture maps and further material polish after reviewing the procedural material in-game.
 - Review and tune the imported asset placement in the gameplay camera; adjust scales, ground contact, and density based on in-game feedback.
 - Final environment lighting and atmospheric polish.
 - Procedural terrain generation or procedural prop placement.
