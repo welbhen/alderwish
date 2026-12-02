@@ -64,9 +64,10 @@ Automated coverage is added for:
 - Presence of mesh and collision faces.
 - Collision generated from the terrain.
 - Perimeter tree count.
-- Authored nature-detail groups and placement scene.\n- Configured grass-detail strength on the terrain material..
+- Authored nature-detail groups and placement scene.
+- Configured grass-detail strength on the terrain material.
 
-The Godot 4.7.2 import, headless test, and in-game visual/movement checks must still be run before this prototype is considered validated. In particular, confirm that the procedural grass strokes remain legible (not noisy) at the gameplay camera distance and that the text outline/shadow remains clear without appearing too heavy. In particular, review tree placement, path readability, collision edges, camera composition, and whether the terrain undulation feels appropriate while moving.
+The Godot 4.7.2 import, headless test, and in-game visual/movement checks must still be run before this prototype is considered validated. Confirm that the procedural grass strokes remain legible (not noisy) at the gameplay camera distance and that the text outline/shadow remains clear without appearing too heavy. Also review tree placement, path readability, collision edges, camera composition, and whether the terrain undulation feels appropriate while moving.
 
 ## Deferred
 
