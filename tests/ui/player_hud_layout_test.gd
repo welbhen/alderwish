@@ -38,6 +38,21 @@ func _run() -> void:
 		"resource bars align with the status group baseline"
 	)
 	_expect(resources.alignment == BoxContainer.ALIGNMENT_END, "resource bars are bottom-aligned inside their group")
+	var portrait_label := portrait.get_child(0) as Label
+	_expect(portrait_label.get_theme_constant("outline_size") == HUDTextStyle.OUTLINE_SIZE, "portrait text uses the shared high-contrast outline")
+	_expect(portrait_label.get_theme_constant("shadow_offset_y") == HUDTextStyle.SHADOW_OFFSET_Y, "portrait text uses the shared drop shadow")
+	var level_badge := hud.get_node_or_null("StatusLayout/PortraitColumn/LevelBadge") as PanelContainer
+	_expect(level_badge != null, "portrait column contains the level badge")
+	if level_badge != null:
+		var level_label := level_badge.get_child(0) as Label
+		_expect(level_label != null, "level badge contains its text label")
+		if level_label != null:
+			_expect(level_label.get_theme_constant("outline_size") == HUDTextStyle.OUTLINE_SIZE, "level badge text uses the shared high-contrast outline")
+			_expect(level_label.get_theme_constant("shadow_offset_y") == HUDTextStyle.SHADOW_OFFSET_Y, "level badge text uses the shared drop shadow")
+	var hotbar_caption := hotbar.get_child(0).get_child(0).get_child(1) as Label
+	_expect(hotbar_caption != null, "hotbar contains its text labels")
+	if hotbar_caption != null:
+		_expect(hotbar_caption.get_theme_constant("outline_size") == HUDTextStyle.SMALL_OUTLINE_SIZE, "hotbar text uses the shared high-contrast outline")
 
 	hud.queue_free()
 	if _failures == 0:

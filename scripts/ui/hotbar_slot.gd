@@ -5,6 +5,8 @@
 extends PanelContainer
 class_name HUDHotbarSlot
 
+const HUDTextStyle = preload("res://scripts/ui/hud_text_style.gd")
+
 var _icon_label: Label
 var _caption_label: Label
 
@@ -21,6 +23,7 @@ func configure(caption: String, symbol: String, accent: Color) -> void:
 	_icon_label.text = symbol
 	_icon_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_icon_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	HUDTextStyle.apply_outline(_icon_label)
 	_icon_label.add_theme_font_size_override("font_size", 28)
 	_icon_label.add_theme_color_override("font_color", accent)
 	content.add_child(_icon_label)
@@ -28,6 +31,7 @@ func configure(caption: String, symbol: String, accent: Color) -> void:
 	_caption_label = Label.new()
 	_caption_label.text = caption
 	_caption_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	HUDTextStyle.apply_outline(_caption_label, HUDTextStyle.SMALL_OUTLINE_SIZE)
 	_caption_label.add_theme_font_size_override("font_size", 11)
 	_caption_label.add_theme_color_override("font_color", Color("#F7E8C9"))
 	content.add_child(_caption_label)

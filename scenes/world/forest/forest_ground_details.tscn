@@ -1,0 +1,117 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/environments/cozy_nature/grass-clump.glb" id="1_grass"]
+[ext_resource type="PackedScene" path="res://assets/environments/cozy_nature/daisy-patch.glb" id="2_daisies"]
+[ext_resource type="PackedScene" path="res://assets/environments/cozy_nature/fern.glb" id="3_fern"]
+[ext_resource type="PackedScene" path="res://assets/environments/cozy_nature/boulder-rock-set.glb" id="4_boulders"]
+[ext_resource type="PackedScene" path="res://assets/environments/cozy_nature/small-rock-set.glb" id="5_small_rocks"]
+[ext_resource type="PackedScene" path="res://assets/environments/cozy_nature/forest-mushroom.glb" id="6_mushrooms"]
+
+[node name="ForestGroundDetails" type="Node3D"]
+
+[node name="Boulders" type="Node3D" parent="."]
+
+[node name="BoulderWest" parent="Boulders" instance=ExtResource("4_boulders")]
+position = Vector3(-10.0, 0.0, -5.5)
+rotation = Vector3(0.0, 0.35, 0.0)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="BoulderEast" parent="Boulders" instance=ExtResource("4_boulders")]
+position = Vector3(10.2, 0.0, -7.0)
+rotation = Vector3(0.0, -0.6, 0.0)
+scale = Vector3(0.72, 0.72, 0.72)
+
+[node name="BoulderSouth" parent="Boulders" instance=ExtResource("4_boulders")]
+position = Vector3(8.8, 0.0, 10.0)
+rotation = Vector3(0.0, 1.1, 0.0)
+scale = Vector3(0.68, 0.68, 0.68)
+
+[node name="SmallRocks" type="Node3D" parent="."]
+
+[node name="WestPathRocks" parent="SmallRocks" instance=ExtResource("5_small_rocks")]
+position = Vector3(-4.6, 0.0, -7.5)
+rotation = Vector3(0.0, 0.4, 0.0)
+
+[node name="EastPathRocks" parent="SmallRocks" instance=ExtResource("5_small_rocks")]
+position = Vector3(4.5, 0.0, -2.0)
+rotation = Vector3(0.0, -0.8, 0.0)
+
+[node name="SouthPathRocks" parent="SmallRocks" instance=ExtResource("5_small_rocks")]
+position = Vector3(-3.8, 0.0, 7.5)
+rotation = Vector3(0.0, 1.4, 0.0)
+
+[node name="Grass" type="Node3D" parent="."]
+
+[node name="GrassNorthWest" parent="Grass" instance=ExtResource("1_grass")]
+position = Vector3(-7.0, 0.0, -10.0)
+rotation = Vector3(0.0, 0.7, 0.0)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="GrassNorthEast" parent="Grass" instance=ExtResource("1_grass")]
+position = Vector3(7.0, 0.0, -9.0)
+rotation = Vector3(0.0, -0.4, 0.0)
+
+[node name="GrassWest" parent="Grass" instance=ExtResource("1_grass")]
+position = Vector3(-8.0, 0.0, 1.5)
+rotation = Vector3(0.0, 1.8, 0.0)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="GrassEast" parent="Grass" instance=ExtResource("1_grass")]
+position = Vector3(8.0, 0.0, 2.5)
+rotation = Vector3(0.0, 2.2, 0.0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="GrassSouthWest" parent="Grass" instance=ExtResource("1_grass")]
+position = Vector3(-7.0, 0.0, 10.0)
+rotation = Vector3(0.0, -1.1, 0.0)
+
+[node name="GrassSouthEast" parent="Grass" instance=ExtResource("1_grass")]
+position = Vector3(6.5, 0.0, 10.5)
+rotation = Vector3(0.0, 0.9, 0.0)
+scale = Vector3(1.2, 1.2, 1.2)
+
+[node name="Flowers" type="Node3D" parent="."]
+
+[node name="DaisiesWest" parent="Flowers" instance=ExtResource("2_daisies")]
+position = Vector3(-8.2, 0.0, -6.5)
+rotation = Vector3(0.0, 0.5, 0.0)
+
+[node name="DaisiesEast" parent="Flowers" instance=ExtResource("2_daisies")]
+position = Vector3(8.1, 0.0, -3.8)
+rotation = Vector3(0.0, -0.7, 0.0)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="DaisiesSouth" parent="Flowers" instance=ExtResource("2_daisies")]
+position = Vector3(-7.8, 0.0, 8.0)
+rotation = Vector3(0.0, 1.1, 0.0)
+
+[node name="Understory" type="Node3D" parent="."]
+
+[node name="FernNorthWest" parent="Understory" instance=ExtResource("3_fern")]
+position = Vector3(-10.0, 0.0, -10.5)
+rotation = Vector3(0.0, 0.8, 0.0)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="FernEast" parent="Understory" instance=ExtResource("3_fern")]
+position = Vector3(10.8, 0.0, 4.8)
+rotation = Vector3(0.0, -0.5, 0.0)
+
+[node name="FernSouthWest" parent="Understory" instance=ExtResource("3_fern")]
+position = Vector3(-10.0, 0.0, 10.0)
+rotation = Vector3(0.0, 1.4, 0.0)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Mushrooms" type="Node3D" parent="."]
+
+[node name="MushroomsWest" parent="Mushrooms" instance=ExtResource("6_mushrooms")]
+position = Vector3(-11.0, 0.0, 0.5)
+rotation = Vector3(0.0, 0.6, 0.0)
+scale = Vector3(1.1, 1.1, 1.1)
+
+[node name="MushroomsEast" parent="Mushrooms" instance=ExtResource("6_mushrooms")]
+position = Vector3(11.0, 0.0, -1.0)
+rotation = Vector3(0.0, -0.9, 0.0)
+
+[node name="MushroomsSouth" parent="Mushrooms" instance=ExtResource("6_mushrooms")]
+position = Vector3(9.0, 0.0, 11.0)
+rotation = Vector3(0.0, 1.7, 0.0)

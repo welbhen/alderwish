@@ -1,10 +1,10 @@
 # ALDERWISH — Brand Book
 
-**Version:** 0.1  
+**Version:** 0.2  
 **Status:** Working brand specification — name and visual direction approved; logo/icon artwork is still conceptual.  
 **Project:** Single-player fantasy adventure action RPG  
-**Engine:** Godot 4.x  
-**Platform:** PC (initial target: Windows)
+**Engine:** Godot 4.7.2 Standard  
+**Platform:** Windows PC (initial target)
 
 ---
 
@@ -37,7 +37,7 @@ The tagline is a creative proposal and can be revised independently of the appro
 - **UI approach:** Hybrid — immersive gameplay HUD and parchment-style menus
 - **Game structure:** Single-player
 - **Genre:** Classic fantasy adventure RPG with real-time action combat
-- **Camera:** Fixed isometric orthographic
+- **Camera:** Orthographic isometric presentation; horizontal yaw rotation is supported while projection, elevation, and camera distance remain fixed.
 - **World rendering:** Stylized 3D / 2.5D presentation
 - **Character fantasy:** Players should be able to shape their own adventurer; avoid imposing a fixed protagonist identity.
 
@@ -152,7 +152,7 @@ Magic effects may use green, blue, pink, and purple as visual families. Specific
 
 ## 9. Technical art constraints
 
-- Engine: Godot 4.x
+- Engine: Godot 4.7.2 Standard
 - 3D interchange: GLB / glTF
 - UI implementation: Godot `Control`, `Container`, and `Theme` resources
 - Raster concept art is reference material, not final UI production assets

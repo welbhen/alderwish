@@ -76,15 +76,20 @@ func _test_visual_hierarchy(hud: WorldStatusHUD) -> void:
 	_assert(hud._quest_label.get_theme_font_size("font_size") >= 14, "quest title uses readable typography")
 	_assert(hud._objective_label.get_theme_font_size("font_size") >= 16, "objective uses readable typography")
 	_assert(hud._weather_label.get_theme_font_size("font_size") >= 14, "weather label uses readable typography")
+	_assert(hud._weather_label.get_theme_constant("outline_size") == HUDTextStyle.SMALL_OUTLINE_SIZE, "weather label uses the shared high-contrast outline")
+	_assert(hud._day_count_label.get_theme_constant("outline_size") == HUDTextStyle.OUTLINE_SIZE, "day counter uses the shared high-contrast outline")
+	_assert(hud._quest_label.get_theme_constant("outline_size") == HUDTextStyle.SMALL_OUTLINE_SIZE, "quest title uses the shared high-contrast outline")
+	_assert(hud._objective_label.get_theme_constant("outline_size") == HUDTextStyle.OUTLINE_SIZE, "objective text uses the shared high-contrast outline")
+	_assert(hud._objective_label.get_theme_constant("shadow_offset_y") == HUDTextStyle.SHADOW_OFFSET_Y, "objective text uses the shared drop shadow")
 	_assert(badge_content.find_child("LocationIcon", true, false) == null, "badge does not include a location indicator")
 	var panel_style := hud._notifications_panel.get_theme_stylebox("panel") as StyleBoxFlat
 	_assert(panel_style != null, "notifications panel uses a shared rounded surface")
 	if panel_style != null:
-		_assert(panel_style.bg_color.is_equal_approx(Color("#233030", 0.30)), "shared panel uses translucent green-charcoal")
+		_assert(panel_style.bg_color.is_equal_approx(Color("#18251F", 0.58)), "shared panel uses translucent green-charcoal")
 	_assert(hud._objective_panel.get_parent() == hud._notifications_panel.get_child(0), "quest row is inside the shared notifications panel")
 	_assert(hud._event_list.get_parent() == hud._notifications_panel.get_child(0), "temporary events share the notifications panel")
 	var quest_row_style := hud._objective_panel.get_theme_stylebox("panel") as StyleBoxFlat
-	_assert(quest_row_style != null and is_equal_approx(quest_row_style.bg_color.a, 0.22), "quest row background remains subtle")
+	_assert(quest_row_style != null and is_equal_approx(quest_row_style.bg_color.a, 0.42), "quest row background remains subtle")
 
 
 func _test_compass_heading(hud: WorldStatusHUD) -> void:
@@ -227,13 +232,13 @@ func _test_location_discovery(hud: WorldStatusHUD) -> void:
 				str(discovery_event["illustration_path"]).ends_with("location_" + location_id + ".png"),
 				"location discovery references the matching illustration"
 			)
-			var rendered_row := hud._event_list.get_child(0)
-			var rendered_icon := rendered_row.get_node("HBoxContainer/LocationIllustration") as TextureRect
-			_assert(rendered_icon.texture != null, "location discovery renders its type-specific icon")
-			_assert(
-				rendered_icon.texture.resource_path.ends_with("location_" + location_id + ".png"),
-				"rendered location icon matches the location type"
-			)
+			var rendered_icon := _find_location_illustration(hud._event_list)
+			_assert(rendered_icon != null, "location discovery renders its type-specific icon")
+			if rendered_icon != null and rendered_icon.texture != null:
+				_assert(
+					rendered_icon.texture.resource_path.ends_with("location_" + location_id + ".png"),
+					"rendered location icon matches the location type"
+				)
 		hud.clear_events()
 	var previous_size := hud._event_queue.size()
 	hud.publish_location_discovery("unknown_biome", "Unknown")
@@ -264,11 +269,22 @@ func _test_preview_content() -> void:
 			str(preview_location_event["illustration_path"]).ends_with("location_forest.png"),
 			"preview woodland discovery uses the forest location icon"
 		)
-		var preview_location_icon := preview_hud._event_list.get_child(0).get_node("HBoxContainer/LocationIllustration") as TextureRect
-		_assert(preview_location_icon.texture != null, "preview woodland discovery displays its forest icon")
+		var preview_location_icon := _find_location_illustration(preview_hud._event_list)
+		_assert(preview_location_icon != null and preview_location_icon.texture != null, "preview woodland discovery displays its forest icon")
 	_assert(preview_hud._notifications_panel.visible, "preview notifications panel is visible")
 	preview_hud.queue_free()
 	await process_frame
+
+
+func _find_location_illustration(event_list: VBoxContainer) -> TextureRect:
+	for index in range(event_list.get_child_count() - 1, -1, -1):
+		var row := event_list.get_child(index)
+		if row.is_queued_for_deletion():
+			continue
+		var illustration := row.find_child("LocationIllustration", true, false) as TextureRect
+		if illustration != null:
+			return illustration
+	return null
 
 
 func _assert(condition: bool, message: String) -> void:

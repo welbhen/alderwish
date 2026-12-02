@@ -5,6 +5,8 @@
 extends Control
 class_name BossHealthBar
 
+const HUDTextStyle = preload("res://scripts/ui/hud_text_style.gd")
+
 const BAR_SIZE := Vector2(640.0, 24.0)
 const TOTAL_SIZE := Vector2(640.0, 44.0)
 const NAME_COLOR := Color("#F0D9A8")
@@ -75,8 +77,7 @@ func _build_visual() -> void:
 	_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_name_label.add_theme_color_override("font_color", NAME_COLOR)
-	_name_label.add_theme_color_override("font_outline_color", BACKGROUND_COLOR)
-	_name_label.add_theme_constant_override("outline_size", 2)
+	HUDTextStyle.apply_outline(_name_label)
 	_name_label.add_theme_font_size_override("font_size", 16)
 	_name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_name_label)

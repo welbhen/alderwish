@@ -7,6 +7,7 @@ class_name PlayerHUD
 
 const ResourceBarScript = preload("res://scripts/ui/resource_bar.gd")
 const HotbarSlotScript = preload("res://scripts/ui/hotbar_slot.gd")
+const HUDTextStyle = preload("res://scripts/ui/hud_text_style.gd")
 
 const HEALTH_COLOR := Color("#4F8A5B")
 const MANA_COLOR := Color("#397FA6")
@@ -62,6 +63,7 @@ func _build_hud() -> void:
 	portrait_label.text = "HERO"
 	portrait_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	portrait_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	HUDTextStyle.apply_outline(portrait_label)
 	portrait_label.add_theme_font_size_override("font_size", 20)
 	portrait_label.add_theme_color_override("font_color", Color("#E9E2CC"))
 	portrait.add_child(portrait_label)
@@ -78,6 +80,7 @@ func _build_hud() -> void:
 	level_label.text = "1"
 	level_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	level_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	HUDTextStyle.apply_outline(level_label)
 	level_label.add_theme_font_size_override("font_size", 14)
 	level_label.add_theme_color_override("font_color", Color("#F0D9A8"))
 	level_badge.add_child(level_label)

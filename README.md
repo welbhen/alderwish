@@ -29,9 +29,12 @@ Phase 0 — Pointer & Interaction Foundation is complete. Its pointer/input requ
 Phase 1 — Technical Foundation is the active project phase. The initial movement, isometric camera, and mouse-aim foundation has been implemented; production character asset integration remains pending. The Health & Damage foundation and its automated tests have been implemented; this does not mean the weapon/hit-detection combat loop is complete.
 
 The following work remains planned:
+- Run Godot 4.7.2 import, automated, and in-game traversal validation for the forest clearing.
 - Acquire and integrate the production player character assets for Phase 1.
 - Implement weapon attacks, hit detection, and the first production enemy combat loop in Phase 2.
 - Build the first exploration area for the _Forgotten Forest_ vertical slice.
+
+The first 30 × 30 meter Forgotten Forest clearing is implemented on the current feature branch as a dedicated scene, with generated terrain, a defined path, matching collision, provisional perimeter trees, authored nature details, and a denser procedural grass surface. The project owner has accepted the current grass density and HUD text contrast. Godot 4.7.2 import, automated tests, traversal/collision checks, and the remaining path/tree composition review are still pending; production environment art remains future work.
 
 These are development goals, not a claim that the features are already implemented.
 
@@ -99,12 +102,14 @@ You can also open the repository folder directly from Godot's Project Manager.
 ## Documentation
 
 - [docs/architecture/](docs/architecture/) — technical architecture and decisions.
+- [Forest Ground Prototype](docs/architecture/FOREST_GROUND_PROTOTYPE.md) — initial forest clearing design and implementation notes.
 - [World Status HUD Specification](docs/architecture/WORLD_STATUS_HUD_SPEC.md) — ownership boundaries, public API, signals, event queue, location discovery, assets, and validation.
 - [World Status HUD Asset Handoff](docs/ui/WORLD_STATUS_HUD_ASSETS.md) — exact designer PNG paths and location illustration mapping.
 - [Pointer & Interaction Foundation](docs/architecture/POINTER_INTERACTION_FOUNDATION.md) — pointer target, resolver, input request, and cursor presentation contracts.
 - [Health & Damage Foundation](docs/architecture/HEALTH_AND_DAMAGE_SPEC.md) — approved health, damage, modifier, healing, buff/debuff, and death rules.
 - [docs/brand/](docs/brand/) — visual identity, brand constraints, and approved palette.
-- [docs/game-design/](docs/game-design/) — game vision, concepts, and prototype scope.
+- [Project Plan & Technical Concepts](docs/game-design/PROJECT_PLAN.md) — approved project direction, prototype scope, roadmap, and open decisions.
+- [docs/game-design/](docs/game-design/) — game vision and design references.
 
 ## Repository Layout
 

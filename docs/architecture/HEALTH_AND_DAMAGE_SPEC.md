@@ -1,10 +1,10 @@
 # Health & Damage Foundation
 
-**Status:** Gameplay rules approved; technical specification for the first implementation  
+**Status:** Implemented; automated tests added and CI validation recorded as complete  
 **Engine baseline:** Godot 4.7.2 Standard / GDScript  
 **Milestone:** Phase 2 — Combat Foundation
 
-This document records the approved Health & Damage gameplay rules and technical boundaries. It is a specification, not an implementation. Do not introduce gameplay behavior beyond these decisions without approval.
+This document records the approved Health & Damage gameplay rules and the technical contract implemented by `HealthComponent`, `CombatMath`, `DamageTypes`, and `StatusEffectData`. The health foundation is implemented and its automated tests have been validated through CI. Weapon attacks, hit detection, actor-specific death behavior, and the complete combat loop remain separate work. Do not introduce gameplay behavior beyond these approved decisions without approval.
 
 ## 1. Goals and boundaries
 
@@ -159,26 +159,26 @@ Use a deterministic, testable timing approach. The implementation may use a cent
 
 Damage-over-time and healing-over-time durations must be positive whole numbers of seconds. Fractional durations (for example, 2.5 seconds) are invalid and must be rejected. An N-second effect produces exactly N ticks, with the first tick one second after application or reapplication.
 
-## 7. Proposed technical responsibilities
+## 7. Implemented technical responsibilities
 
 | Responsibility | Owner |
 | --- | --- |
 | Current/maximum health state | HealthComponent |
 | Damage calculation and one-decimal normalization | Shared combat calculation utility |
-| Damage category identifiers/definitions | Extensible category definition |
+| Damage category identifiers/definitions | `DamageTypes` |
 | One modifier per category and replacement | HealthComponent |
 | Applying damage and healing | HealthComponent |
-| Active effect lifecycle and ticks | Health/effect implementation, with clear internal separation |
+| Active effect lifecycle and ticks | `HealthComponent`, using `StatusEffectData` definitions |
 | Death notification | HealthComponent |
 | Death reactions and actor-specific behavior | Player/enemy actor systems |
 | Attack source and hit confirmation | Weapon and hit-detection systems |
 | Health presentation | UI observing signals |
 
-A regular Node is the proposed starting point for HealthComponent, attached to actor scenes through composition. Do not create separate global services for buffs, debuffs, or damage at this stage.
+`HealthComponent` is implemented as a regular Node and attached to actor scenes through composition. `CombatMath` centralizes decimal normalization and damage calculation; `DamageTypes` owns category identifiers; `StatusEffectData` defines validated effect data. No separate global services are used for buffs, debuffs, or damage.
 
-## 8. Proposed public contract
+## 8. Implemented public contract
 
-The following is an interface sketch, not final code. Names and signal payloads may be refined during implementation as long as approved behavior is preserved.
+The implemented component exposes the following signals and methods:
 
     class_name HealthComponent
     extends Node
@@ -188,9 +188,8 @@ The following is an interface sketch, not final code. Names and signal payloads 
     signal healed(amount: float)
     signal died
 
-    var current_health: float
-    var maximum_health: float
-    var is_dead: bool
+    func initialize(maximum: float, initial: float) -> bool:
+        pass
 
     func receive_damage(base_damage: float, damage_type: StringName) -> void:
         pass
@@ -201,22 +200,25 @@ The following is an interface sketch, not final code. Names and signal payloads 
     func set_damage_modifier(
         damage_type: StringName,
         modifier_percent: float
-    ) -> void:
+    ) -> bool:
         pass
 
-    func apply_effect(effect: StatusEffectData) -> void:
+    func apply_effect(effect: StatusEffectData) -> bool:
         pass
 
-    func remove_effect(effect_id: StringName) -> void:
+    func remove_effect(effect_id: StringName) -> bool:
         pass
 
-The implementation must avoid ambiguous duplicate modifier entries. A category-keyed mapping is suitable because setting a value replaces the existing modifier for that category.
+    func advance_time(delta: float) -> void:
+        pass
 
-A status-effect definition should contain at least a stable ID, BUFF/DEBUFF category, HOT/DOT behavior, magnitude, duration, and (for DOT) damage category. Use Resources for authored effect definitions if that fits existing project data conventions.
+`maximum_health`, `starting_health`, `current_health`, and `is_dead` expose the component's configured and runtime state. `advance_time()` provides deterministic effect-time advancement and is also driven by `_process()` during gameplay.
+
+Damage modifiers are stored by category, so setting a modifier for an existing category replaces its previous value. `StatusEffectData` is a Resource with a stable effect ID, BUFF/DEBUFF category, HOT/DOT behavior, magnitude, duration, and damage category for DOT effects.
 
 ## 9. Validation and automated tests
 
-Add automated tests before connecting the component to weapons or enemy behavior.
+Automated coverage is implemented in `tests/combat/health_component_test.gd` and included in the Godot 4.7.2 test workflow. CI validation for this foundation is recorded as complete. The tests cover the following cases:
 
 ### Health and calculations
 
@@ -253,6 +255,8 @@ Validate non-finite numeric values and invalid inputs at public boundaries. Reje
 Use deterministic time advancement or an injectable/testable clock for effect tests. Do not claim tests or runtime validation passed until they have actually been run in Godot 4.7.2.
 
 ## 10. Implementation sequence
+
+The following sequence was used to deliver the current health foundation:
 
 1. Implement and test the shared one-decimal rounding and damage calculation utilities.
 2. Define and validate the initial extensible damage categories.

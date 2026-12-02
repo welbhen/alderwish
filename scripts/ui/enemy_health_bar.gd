@@ -5,6 +5,8 @@
 extends Node3D
 class_name EnemyHealthBar
 
+const HUDTextStyle = preload("res://scripts/ui/hud_text_style.gd")
+
 const VIEWPORT_SIZE := Vector2i(160, 30)
 const BAR_SIZE := Vector2(112.0, 10.0)
 const BAR_POSITION := Vector2(24.0, 18.0)
@@ -139,8 +141,7 @@ func _create_visual() -> void:
 	_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_name_label.add_theme_color_override("font_color", NAME_COLOR)
-	_name_label.add_theme_color_override("font_outline_color", BACKGROUND_COLOR)
-	_name_label.add_theme_constant_override("outline_size", 2)
+	HUDTextStyle.apply_outline(_name_label, HUDTextStyle.SMALL_OUTLINE_SIZE)
 	_name_label.add_theme_font_size_override("font_size", 12)
 	_name_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	canvas.add_child(_name_label)
