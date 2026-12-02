@@ -1,7 +1,3 @@
-# Copyright 2026 Welberth Marques
-# github.com/welbhen/alderwish
-# SPDX-License-Identifier: LicenseRef-Alderwish-Proprietary
-
 [gd_scene load_steps=6 format=3]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_trunk"]
