@@ -4,4 +4,4 @@ The current project direction is a single-player whimsical fantasy adventure act
 
 The first planned vertical slice is **The Forgotten Forest**. Its scope includes one forest clearing, one playable character, one enemy type, basic resource collection, one NPC, one quest, a reward, and basic persistence.
 
-See the project planning document for the complete draft scope and exclusions.
+See [Project Plan & Technical Concepts](PROJECT_PLAN.md) for the current high-level vision, approved technical direction, prototype scope, roadmap, and open decisions. `TODO.md` remains the authoritative implementation tracker; system-level contracts live under `docs/architecture/`.
