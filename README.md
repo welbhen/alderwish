@@ -108,7 +108,8 @@ You can also open the repository folder directly from Godot's Project Manager.
 - [Pointer & Interaction Foundation](docs/architecture/POINTER_INTERACTION_FOUNDATION.md) — pointer target, resolver, input request, and cursor presentation contracts.
 - [Health & Damage Foundation](docs/architecture/HEALTH_AND_DAMAGE_SPEC.md) — approved health, damage, modifier, healing, buff/debuff, and death rules.
 - [docs/brand/](docs/brand/) — visual identity, brand constraints, and approved palette.
-- [docs/game-design/](docs/game-design/) — game vision, concepts, and prototype scope.
+- [Project Plan & Technical Concepts](docs/game-design/PROJECT_PLAN.md) — approved project direction, prototype scope, roadmap, and open decisions.
+- [docs/game-design/](docs/game-design/) — game vision and design references.
 
 ## Repository Layout
 
