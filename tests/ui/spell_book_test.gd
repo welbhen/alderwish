@@ -72,7 +72,9 @@ func _run() -> void:
 
 	var hud_hotbar_slot := main.get_node("HUDLayer/PlayerHUD/Hotbar").get_child(1) as HUDHotbarSlot
 	_assert(hud_hotbar_slot != null and not hud_hotbar_slot.tooltip_text.is_empty(), "HUD hotbar exposes slot tooltip text")
-	spell_book._on_type_filter_selected(2)
+	var type_filter := spell_book.find_child("TypeFilter", true, false) as OptionButton
+	type_filter.select(2)
+	type_filter.item_selected.emit(2)
 	_assert(spell_book._selected_type_filter == "ice", "type dropdown filters the catalogue by spell type")
 	_assert(spell_book.find_child("SpellRow_ice_pick", true, false) != null, "selected type shows matching spells")
 	_assert(spell_book.find_child("SpellRow_fireball", true, false) == null, "selected type hides nonmatching spells")
