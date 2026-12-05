@@ -14,10 +14,10 @@ const INK_COLOR := Color("#342A24")
 const MUTED_INK_COLOR := Color("#6E6254")
 const GOLD_COLOR := Color("#F0D9A8")
 const CATEGORY_LABELS := {
-	&"fire": "Fire",
-	&"ice": "Ice",
-	&"spark": "Spark",
-	&"poison": "Poison",
+	"fire": "Fire",
+	"ice": "Ice",
+	"spark": "Spark",
+	"poison": "Poison",
 }
 
 @export var progression_path: NodePath = ^"../../Player/SpellProgression"
@@ -34,7 +34,7 @@ var _category_buttons: Dictionary = {}
 var _spell_list: VBoxContainer
 var _hotbar_container: HBoxContainer
 var _feedback_label: Label
-var _last_category: StringName = &"fire"
+var _last_category: String = "fire"
 var _selected_spell_id: StringName = &""
 var _previous_paused_state: bool = false
 
@@ -229,7 +229,7 @@ func _on_inventory_toggle_requested() -> void:
 		_open_book()
 
 
-func _select_category(category: StringName) -> void:
+func _select_category(category: String) -> void:
 	if not SpellCatalogue.CATEGORIES.has(category):
 		return
 	if _last_category == category:
@@ -373,7 +373,7 @@ func _apply_category_style(button: Button, is_selected: bool) -> void:
 	button.add_theme_color_override("font_hover_color", INK_COLOR if not is_selected else Color("#FFF6E4"))
 
 
-func _category_name(category: StringName) -> String:
+func _category_name(category: String) -> String:
 	return String(CATEGORY_LABELS.get(category, String(category).capitalize()))
 
 
