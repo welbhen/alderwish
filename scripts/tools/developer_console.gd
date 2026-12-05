@@ -173,7 +173,7 @@ func execute_command(raw_command: String) -> Dictionary:
 	var command := parts[0].to_lower()
 	match command:
 		"help":
-			return _success("Commands: heal, spawn, give, notification, day, night, weather, level_up, level_down, skill. See docs/development/DEVELOPER_CONSOLE_COMMANDS.md.")
+			return _success("Commands: heal, spawn, give, notification, day, night, weather, spell, level_up, level_down, skill. See docs/development/DEVELOPER_CONSOLE_COMMANDS.md.")
 		"heal":
 			return _execute_heal(parts)
 		"spawn":
@@ -186,10 +186,40 @@ func execute_command(raw_command: String) -> Dictionary:
 			return _execute_day_night(WorldStatusHUD.DayNightState.NIGHT)
 		"weather":
 			return _execute_weather(parts)
+		"spell":
+			return _execute_spell(parts)
 		"give", "level_up", "level_down", "skill":
 			return _failure("'%s' is registered but its gameplay system is not implemented yet." % command)
 		_:
 			return _failure("Unknown command '%s'. Type 'help' for available commands." % command)
+
+
+func _execute_spell(parts: PackedStringArray) -> Dictionary:
+	if parts.size() < 2:
+		return _failure("Usage: spell add <spell_id> OR spell add_all.")
+	var progression := _get_player_spell_progression()
+	if progression == null:
+		return _failure("Player spell progression is not available.")
+
+	match parts[1].to_lower():
+		"add":
+			if parts.size() != 3:
+				return _failure("Usage: spell add <spell_id>.")
+			var spell_id := StringName(parts[2].to_lower())
+			if not SpellCatalogue.has_spell(spell_id):
+				return _failure("Unknown spell ID: %s." % parts[2])
+			if not progression.discover_spell(spell_id):
+				return _failure("Spell '%s' is already discovered." % spell_id)
+			return _success("Discovered spell '%s'." % spell_id)
+		"add_all":
+			if parts.size() != 2:
+				return _failure("Usage: spell add_all.")
+			var discovered_count := progression.discover_all()
+			if discovered_count == 0:
+				return _success("All catalogue spells are already discovered.")
+			return _success("Discovered %d spell(s)." % discovered_count)
+		_:
+			return _failure("Usage: spell add <spell_id> OR spell add_all.")
 
 
 func _execute_heal(parts: PackedStringArray) -> Dictionary:
@@ -277,6 +307,11 @@ func _get_player() -> Node3D:
 	if gameplay_scene == null:
 		return null
 	return gameplay_scene.get_node_or_null("Player") as Node3D
+
+
+func _get_player_spell_progression() -> PlayerSpellProgression:
+	var player := _get_player()
+	return player.get_node_or_null("SpellProgression") as PlayerSpellProgression if player != null else null
 
 
 func _get_player_health() -> HealthComponent:

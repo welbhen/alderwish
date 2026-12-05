@@ -25,12 +25,15 @@ var _health_bar: HUDResourceBar
 var _mana_bar: HUDResourceBar
 var _energy_bar: HUDResourceBar
 var _health_component: HealthComponent
+var _spell_loadout: SpellLoadout
+var _spell_casting_controller: SpellCastingController
+var _skill_slots: Array[HUDHotbarSlot] = []
 
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_build_hud()
-	_connect_health_component()
+	_connect_player_components()
 
 
 func _build_hud() -> void:
@@ -126,9 +129,10 @@ func _build_hotbar() -> void:
 		Color("#DB80B5"), Color("#65B9E8"), Color("#8BCB83"),
 		Color("#DB80B5"), Color("#F0D9A8")
 	]
-	for index in range(5):
+	for index in range(SpellLoadout.SLOT_COUNT):
 		var skill_slot: HUDHotbarSlot = HotbarSlotScript.new()
-		skill_slot.configure(str(index + 1), "✦", skill_accents[index])
+		skill_slot.configure(str(index + 1), "◇", skill_accents[index])
+		_skill_slots.append(skill_slot)
 		hotbar.add_child(skill_slot)
 
 	for _index in range(2):
@@ -137,7 +141,7 @@ func _build_hotbar() -> void:
 		hotbar.add_child(item_slot)
 
 
-func _connect_health_component() -> void:
+func _connect_player_components() -> void:
 	var player := get_node_or_null(player_path)
 	if player == null:
 		return
@@ -145,10 +149,41 @@ func _connect_health_component() -> void:
 	_health_component = player.get_node_or_null("HealthComponent") as HealthComponent
 	if _health_component == null:
 		push_warning("PlayerHUD could not find the player's HealthComponent.")
-		return
+	else:
+		_health_component.health_changed.connect(_on_health_changed)
+		_health_bar.set_values(_health_component.current_health, _health_component.maximum_health)
 
-	_health_component.health_changed.connect(_on_health_changed)
-	_health_bar.set_values(_health_component.current_health, _health_component.maximum_health)
+	_spell_loadout = player.get_node_or_null("SpellLoadout") as SpellLoadout
+	if _spell_loadout == null:
+		return
+	_spell_loadout.slot_changed.connect(_on_spell_slot_changed)
+
+	_spell_casting_controller = player.get_node_or_null("SpellCastingController") as SpellCastingController
+	if _spell_casting_controller != null:
+		_spell_casting_controller.cast_state_changed.connect(_on_cast_state_changed)
+
+	for slot_index in range(SpellLoadout.SLOT_COUNT):
+		_refresh_spell_slot(slot_index)
+
+
+func _refresh_spell_slot(slot_index: int) -> void:
+	if slot_index < 0 or slot_index >= _skill_slots.size() or _spell_loadout == null:
+		return
+	var spell := SpellCatalogue.get_spell(_spell_loadout.get_spell_id(slot_index))
+	_skill_slots[slot_index].set_spell_data(spell)
+	if _spell_casting_controller != null:
+		_skill_slots[slot_index].set_casting(_spell_casting_controller.is_casting(slot_index + 1))
+
+
+func _on_spell_slot_changed(slot_index: int, _spell_id: StringName) -> void:
+	_refresh_spell_slot(slot_index)
+
+
+func _on_cast_state_changed(slot: int, is_casting: bool) -> void:
+	var slot_index := slot - 1
+	if slot_index < 0 or slot_index >= _skill_slots.size():
+		return
+	_skill_slots[slot_index].set_casting(is_casting)
 
 
 func _on_health_changed(current: float, maximum: float) -> void:

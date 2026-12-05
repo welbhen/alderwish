@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://d1q4ig77amsb1"]
+[gd_scene load_steps=15 format=3 uid="uid://d1q4ig77amsb1"]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
 [ext_resource type="Script" uid="uid://etnvd7devd2p" path="res://scripts/world/isometric_camera_controller.gd" id="2_camera"]
@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/world_status_hud.tscn" id="10_world_status_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/developer_console.tscn" id="11_developer_console"]
 [ext_resource type="PackedScene" path="res://scenes/world/forest/forest_ground.tscn" id="12_forest_ground"]
+[ext_resource type="PackedScene" path="res://scenes/ui/spell_book.tscn" id="13_spell_book"]
 
 [sub_resource type="Environment" id="Environment_world"]
 background_mode = 1
@@ -53,6 +54,7 @@ script = ExtResource("9_pointer_presenter")
 
 [node name="DeveloperConsole" parent="HUDLayer" instance=ExtResource("11_developer_console")]
 
+[node name="SpellBook" parent="HUDLayer" instance=ExtResource("13_spell_book")]
 
 [node name="DummyRegularEnemy" parent="." instance=ExtResource("4_regular_enemy")]
 position = Vector3(-2.5, 0, 0)

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SpellDefinition" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/spells/spell_definition.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/spells/bolt_idle.png" id="2_idle"]
+[ext_resource type="Texture2D" path="res://assets/ui/spells/bolt_active.png" id="3_active"]
+
+[resource]
+script = ExtResource("1_script")
+spell_id = &"bolt"
+display_name = "Bolt"
+category = &"spark"
+damage_type = &"bolt_spark"
+delivery_type = &"projectile"
+short_description = "A spark projectile aimed at a target."
+combat_explanation = "Fires a spark projectile that deals direct Spark damage on impact."
+icon_idle = ExtResource("2_idle")
+icon_active = ExtResource("3_active")
