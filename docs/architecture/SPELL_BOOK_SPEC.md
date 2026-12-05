@@ -8,15 +8,17 @@
 
 - The Spell Book is a menu feature, not a literal book or tome interface.
 - The presentation is a refined magical archive using the approved parchment-oriented menu direction.
-- The Spell Book starts empty. Catalogue entries remain hidden until the player discovers them. This project-owner-approved Option B overrides the earlier UI proposal to show undiscovered entries as locked rows.
+- The Spell Book displays the complete spell catalogue from the start. Discovered spells are marked as learned; undiscovered spells remain visible but cannot be equipped. The collection header shows the learned count against the total catalogue size.
+- A single type dropdown filters the catalogue by All Types, Fire, Ice, Spark, or Poison. There is no category sidebar.
 - The catalogue contains the eight initial spells and is the source of truth for spell IDs, names, categories, descriptions, combat explanations, and icon references.
 - Categories are Fire, Ice, Spark, and Poison. The Spark presentation category maps to the existing `bolt_spark` damage type. Spell definitions store the existing damage type separately from the player-facing category and describe delivery as projectile, cone area, radial area, chain, or placed area.
-- The hotbar contains exactly five spell slots. Duplicate assignments are allowed.
+- The hotbar contains exactly five spell slots. Assigned slots display the spell icon without its name; the spell name remains available as tooltip text. Empty slots retain their number label.
+- Duplicate assignments are allowed.
 - Only discovered spells can be equipped. Assigning to an occupied slot replaces that slot's assignment; the previous spell remains discovered.
 - Empty hotbar slots produce no cast request.
 - Number keys `1`–`5` are reserved exclusively for the five spell hotbar slots; temporary combat UI test shortcuts must not consume these inputs.
-- The Spell Book opens through the existing `inventory_toggle_requested` signal (keyboard bindings: `Tab` and `I`) and pauses gameplay. Its UI remains interactive while the SceneTree is paused. Closing restores the prior pause state. The repository has no shared pause/menu manager yet, so the Spell Book is the current single pause owner; if more pause-capable overlays are added, pause ownership should move to a shared coordinator rather than being duplicated.
-- The last viewed category and selected spell remain available when the Spell Book is reopened.
+- The Spell Book opens through the existing `inventory_toggle_requested` signal (keyboard bindings: `Tab` and `I`) and pauses gameplay. Its UI remains interactive while the SceneTree is paused. The native mouse cursor is shown while the Spell Book is open; the custom gameplay pointer is restored when it closes. Closing restores the prior pause state. The repository has no shared pause/menu manager yet, so the Spell Book is the current single pause owner; if more pause-capable overlays are added, pause ownership should move to a shared coordinator rather than being duplicated.
+- The last selected type filter and selected spell remain available when the menu is reopened.
 - Active spell artwork is reserved for a spell currently being cast. The supplied active PNG already contains the 2 px rounded Golden Sand (`#F0D9A8`) border; the UI must not add another runtime border. Selection and equipped state do not use the active artwork.
 - The minimum supported UI resolution is 1280 × 720.
 
@@ -72,10 +74,13 @@ The initial short descriptions and combat explanations use the approved copy fro
 ### SpellBookRow, SpellBookUI, and PlayerHUD
 
 - `SpellBookRow` owns one row's presentation and emits selection/equip requests; it does not own progression or loadout state.
-- Spell Book displays only discovered spells, grouped by category.
-- Each row includes the spell icon, name, short description, combat explanation, discovery state, equipped-slot indicators, and an Equip action.
+- Spell Book displays all catalogue entries in one scrollable list, with the learned count shown above it.
+- A type dropdown filters the list without hiding the catalogue permanently.
+- Each row includes the spell icon, name, short description, combat explanation, learned/undiscovered state, equipped-slot indicators, and an Equip action.
+- Undiscovered rows remain visible, but their slot selector and Equip action are disabled.
 - The Equip action requires an explicit target slot; it never silently chooses or overwrites a slot.
 - The menu's hotbar preview and gameplay HUD both reflect the authoritative SpellLoadout.
+- Assigned hotbar slots show only the spell icon; the name is available through tooltip text.
 - The HUD uses idle icons by default and the supplied active PNG only while the corresponding slot is marked as casting. The active PNG already contains the approved 2 px Golden Sand border; do not add a second runtime border.
 
 ## Developer commands
