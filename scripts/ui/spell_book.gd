@@ -239,6 +239,7 @@ func _on_inventory_toggle_requested() -> void:
 func _on_type_filter_selected(selected_index: int) -> void:
 	if selected_index < 0 or selected_index > SpellCatalogue.CATEGORIES.size():
 		return
+	_type_filter.select(selected_index)
 	_selected_type_filter = "all" if selected_index == 0 else SpellCatalogue.CATEGORIES[selected_index - 1]
 	_selected_spell_id = &""
 	_feedback_label.text = ""
