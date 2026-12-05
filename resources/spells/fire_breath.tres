@@ -8,9 +8,9 @@
 script = ExtResource("1_script")
 spell_id = &"fire_breath"
 display_name = "Fire Breath"
-category = &"fire"
+category = "fire"
 damage_type = &"fire"
-delivery_type = &"cone_area"
+delivery_type = "cone_area"
 short_description = "Releases fire in a forward cone."
 combat_explanation = "Releases fire in a cone, dealing direct Fire damage to characters caught in the area."
 icon_idle = ExtResource("2_idle")
