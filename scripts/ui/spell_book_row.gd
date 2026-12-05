@@ -66,6 +66,8 @@ func _build_row(assigned_slots: Array[int], is_learned: bool, is_selected: bool)
 	name_button.flat = true
 	name_button.add_theme_font_size_override("font_size", 18)
 	name_button.add_theme_color_override("font_color", INK_COLOR)
+	name_button.add_theme_color_override("font_hover_color", MUTED_INK_COLOR)
+	name_button.add_theme_color_override("font_pressed_color", MUTED_INK_COLOR)
 	name_button.pressed.connect(_emit_selected)
 	details.add_child(name_button)
 
