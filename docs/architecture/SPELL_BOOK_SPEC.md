@@ -14,7 +14,8 @@
 - The hotbar contains exactly five spell slots. Duplicate assignments are allowed.
 - Only discovered spells can be equipped. Assigning to an occupied slot replaces that slot's assignment; the previous spell remains discovered.
 - Empty hotbar slots produce no cast request.
-- The Spell Book opens through the existing `inventory_toggle_requested` signal and pauses gameplay. Its UI remains interactive while the SceneTree is paused. Closing restores the prior pause state. The repository has no shared pause/menu manager yet, so the Spell Book is the current single pause owner; if more pause-capable overlays are added, pause ownership should move to a shared coordinator rather than being duplicated.
+- Number keys `1`–`5` are reserved exclusively for the five spell hotbar slots; temporary combat UI test shortcuts must not consume these inputs.
+- The Spell Book opens through the existing `inventory_toggle_requested` signal (keyboard bindings: `Tab` and `I`) and pauses gameplay. Its UI remains interactive while the SceneTree is paused. Closing restores the prior pause state. The repository has no shared pause/menu manager yet, so the Spell Book is the current single pause owner; if more pause-capable overlays are added, pause ownership should move to a shared coordinator rather than being duplicated.
 - The last viewed category and selected spell remain available when the Spell Book is reopened.
 - Active spell artwork is reserved for a spell currently being cast. The supplied active PNG already contains the 2 px rounded Golden Sand (`#F0D9A8`) border; the UI must not add another runtime border. Selection and equipped state do not use the active artwork.
 - The minimum supported UI resolution is 1280 × 720.
