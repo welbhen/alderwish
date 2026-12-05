@@ -33,11 +33,11 @@ func _run() -> void:
 	_assert(fire_breath_definition != null, "Fire Breath definition is available")
 	_assert(poison_cloud_definition != null, "Poison Cloud definition is available")
 	if bolt_definition != null:
-		_assert(bolt_definition.category == &"spark" and bolt_definition.damage_type == &"bolt_spark", "player-facing Spark maps to the existing bolt_spark damage type")
+		_assert(bolt_definition.category == "spark" and bolt_definition.damage_type == &"bolt_spark", "player-facing Spark maps to the existing bolt_spark damage type")
 	if fire_breath_definition != null:
-		_assert(fire_breath_definition.delivery_type == &"cone_area", "Fire Breath catalogue data records its approved cone delivery")
+		_assert(fire_breath_definition.delivery_type == "cone_area", "Fire Breath catalogue data records its approved cone delivery")
 	if poison_cloud_definition != null:
-		_assert(poison_cloud_definition.delivery_type == &"placed_area", "Poison Cloud catalogue data records its stationary placed-area delivery")
+		_assert(poison_cloud_definition.delivery_type == "placed_area", "Poison Cloud catalogue data records its stationary placed-area delivery")
 
 	_assert(progression.get_discovered_spell_ids().is_empty(), "new player progression starts empty")
 	_assert(not loadout.assign_spell(0, &"fireball"), "undiscovered spells cannot be equipped")
