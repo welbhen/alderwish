@@ -8,9 +8,9 @@
 script = ExtResource("1_script")
 spell_id = &"fireball"
 display_name = "Fireball"
-category = &"fire"
+category = "fire"
 damage_type = &"fire"
-delivery_type = &"projectile"
+delivery_type = "projectile"
 short_description = "A fast-moving projectile of concentrated fire."
 combat_explanation = "Launches a fireball projectile that deals direct Fire damage when it hits a character."
 icon_idle = ExtResource("2_idle")
