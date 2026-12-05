@@ -6,14 +6,14 @@ extends Resource
 class_name SpellDefinition
 
 const DamageTypes = preload("res://scripts/combat/damage_types.gd")
-const CATEGORIES: Array[StringName] = [&"fire", &"ice", &"spark", &"poison"]
-const DELIVERY_TYPES: Array[StringName] = [&"projectile", &"cone_area", &"radial_area", &"chain", &"placed_area"]
+const CATEGORIES: Array[String] = ["fire", "ice", "spark", "poison"]
+const DELIVERY_TYPES: Array[String] = ["projectile", "cone_area", "radial_area", "chain", "placed_area"]
 
 @export var spell_id: StringName = &""
 @export var display_name: String = ""
-@export_enum("fire", "ice", "spark", "poison") var category: StringName = &"fire"
+@export_enum("fire", "ice", "spark", "poison") var category: String = "fire"
 @export var damage_type: StringName = DamageTypes.FIRE
-@export_enum("projectile", "cone_area", "radial_area", "chain", "placed_area") var delivery_type: StringName = &"projectile"
+@export_enum("projectile", "cone_area", "radial_area", "chain", "placed_area") var delivery_type: String = "projectile"
 @export_multiline var short_description: String = ""
 @export_multiline var combat_explanation: String = ""
 @export var icon_idle: Texture2D
