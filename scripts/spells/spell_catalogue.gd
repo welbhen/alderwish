@@ -16,7 +16,7 @@ const _SPELLS: Array[SpellDefinition] = [
 	preload("res://resources/spells/venom_dart.tres"),
 ]
 
-const CATEGORIES: Array[StringName] = [&"fire", &"ice", &"spark", &"poison"]
+const CATEGORIES: Array[String] = ["fire", "ice", "spark", "poison"]
 
 
 static func get_all_spells() -> Array[SpellDefinition]:
@@ -33,7 +33,7 @@ static func get_spell(spell_id: StringName) -> SpellDefinition:
 	return null
 
 
-static func get_spells_for_category(category: StringName) -> Array[SpellDefinition]:
+static func get_spells_for_category(category: String) -> Array[SpellDefinition]:
 	var result: Array[SpellDefinition] = []
 	for spell in _SPELLS:
 		if spell.category == category and spell.is_valid():
