@@ -29,6 +29,8 @@ func _run() -> void:
 	var world_hud := main.get_node("HUDLayer/WorldStatusHUD") as WorldStatusHUD
 	var spell_progression := main.get_node("Player/SpellProgression") as PlayerSpellProgression
 	var spell_loadout := main.get_node("Player/SpellLoadout") as SpellLoadout
+	var spell_casting := main.get_node("Player/SpellCastingController") as SpellCastingController
+	_assert(main.get_node_or_null("CombatUITestDriver") == null, "main scene does not mount the temporary combat hotkey driver")
 	_assert(spell_progression.get_discovered_spell_ids().is_empty(), "spell progression starts with an empty collection")
 	_assert(bool(console.execute_command("spell add fireball")["success"]), "spell add discovers a catalogue spell")
 	_assert(spell_progression.has_spell(&"fireball"), "spell add updates the authoritative progression component")
@@ -89,6 +91,11 @@ func _run() -> void:
 	_assert(not player._is_text_input_focused(), "outside click releases text focus and restores gameplay keyboard input")
 
 	command_input.release_focus()
+	_assert(spell_loadout.assign_spell(0, &"fireball"), "discovered spell can be equipped for hotkey integration coverage")
+	var requested_spell_ids: Array[StringName] = []
+	spell_casting.spell_cast_requested.connect(func(spell_id: StringName, _slot: int) -> void: requested_spell_ids.append(spell_id))
+	interaction._unhandled_input(skill_event)
+	_assert(requested_spell_ids == [&"fireball"], "number-key spell action routes to the equipped spell without temporary dummy damage handling")
 	player_health.receive_damage(30.0, &"physical")
 	var heal_result := console.execute_command("heal 20")
 	_assert(bool(heal_result["success"]), "player heal command succeeds")
