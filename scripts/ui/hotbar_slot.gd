@@ -67,6 +67,7 @@ func set_spell_data(spell: SpellDefinition) -> void:
 	if spell == null:
 		_icon_label.visible = true
 		_icon_texture.visible = false
+		_caption_label.visible = true
 		_caption_label.text = _slot_caption
 		_caption_label.add_theme_font_size_override("font_size", 11)
 		tooltip_text = "Slot %s — empty" % _slot_caption
@@ -76,8 +77,7 @@ func set_spell_data(spell: SpellDefinition) -> void:
 	_icon_label.visible = spell.icon_idle == null
 	_icon_texture.visible = spell.icon_idle != null
 	_icon_texture.texture = spell.icon_active if _is_casting and spell.icon_active != null else spell.icon_idle
-	_caption_label.text = spell.display_name
-	_caption_label.add_theme_font_size_override("font_size", 8)
+	_caption_label.visible = false
 	tooltip_text = "Slot %s — %s" % [_slot_caption, spell.display_name]
 
 
