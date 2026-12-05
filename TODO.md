@@ -29,7 +29,7 @@ This document tracks implementation progress across the project's development ph
 - [x] Implement reusable regular enemy health-bar UI component with configurable display names (runtime rendering validation pending).
 - [x] Implement reusable screen-space boss health-bar UI component with configurable display names (runtime rendering validation pending).
 - [x] Add temporary regular-enemy and boss dummy scenes for combat UI testing.
-- [x] Add temporary keyboard controls for damaging/healing the dummy actors.
+- [x] Remove temporary dummy damage/heal keyboard controls after assigning number keys 1–5 to the spell hotbar.
 - [ ] First combat prototype implemented.
 - [ ] First complete gameplay loop implemented.
 - [ ] First vertical slice completed.
@@ -266,6 +266,27 @@ Specifications: [Regular Enemy Health Bar](docs/architecture/ENEMY_HEALTH_BAR_SP
 **Deliverable:** First complete gameplay loop.
 
 ---
+
+## Spell Book & Spell Progression
+
+**Status:** Initial implementation added on `feature/spell-book-progression`; Godot import, automated tests, and in-engine UI validation pending.
+
+- [x] Add the data-driven catalogue for the eight initial spells and their existing idle/active icons.
+- [x] Add player spell discovery and revocation APIs; new players start with an empty collection.
+- [x] Add the five-slot loadout with discovery validation, duplicate assignments, and replacement behavior.
+- [x] Route hotbar input to a spell-cast request without implementing spell effects.
+- [x] Remove the temporary `1`, `2`, and `3` dummy damage/heal shortcuts so number keys are reserved for spell slots.
+- [x] Add the Spell Book UI, category navigation, discovered-only collection, equip controls, and pause/resume behavior.
+- [x] Bind the gameplay hotbar to the authoritative spell loadout and casting presentation state.
+- [x] Add `spell add <spell_id>` and `spell add_all` developer commands.
+- [x] Add architecture documentation and automated test coverage.
+- [ ] Run Godot 4.7.2 project import and the new spell progression, loadout, developer-console, and Spell Book UI tests.
+- [ ] Validate the Spell Book at 1280 × 720 and 16:10 resolutions.
+- [ ] Integrate progression and loadout with the gameplay save/load system when that system exists.
+- [ ] Connect story progression events to spell discovery after the relevant unlock beats are authored.
+- [ ] Connect a spell runtime to `spell_cast_requested` after spell targeting and balance decisions are approved.
+
+Specification: [Spell Catalogue, Progression & Spell Book](docs/architecture/SPELL_BOOK_SPEC.md).
 
 # Phase 5 — Vertical Slice Polish
 

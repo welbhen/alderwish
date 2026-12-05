@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SpellDefinition" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/spells/spell_definition.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/spells/poison_cloud_idle.png" id="2_idle"]
+[ext_resource type="Texture2D" path="res://assets/ui/spells/poison_cloud_active.png" id="3_active"]
+
+[resource]
+script = ExtResource("1_script")
+spell_id = &"poison_cloud"
+display_name = "Poison Cloud"
+category = "poison"
+damage_type = &"poison"
+delivery_type = "placed_area"
+short_description = "A stationary poison cloud placed at a target location."
+combat_explanation = "Places a stationary poison cloud. Characters inside receive Poison damage in fixed one-second ticks while they remain in the cloud."
+icon_idle = ExtResource("2_idle")
+icon_active = ExtResource("3_active")

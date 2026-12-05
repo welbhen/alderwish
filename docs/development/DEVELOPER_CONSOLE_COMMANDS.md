@@ -127,6 +127,29 @@ Supported weather types: `cloudy`, `rain`, `snow`, `storm`.
 
 This command currently changes HUD presentation only. It does not simulate or persist authoritative world weather.
 
+### `spell add <spell_id>` and `spell add_all`
+
+Discovers spells through the player's authoritative `PlayerSpellProgression` component. The command does not equip spells.
+
+```text
+spell add fireball
+spell add chain_lightning
+spell add_all
+```
+
+Supported initial spell IDs:
+
+- `fireball`
+- `fire_breath`
+- `ice_pick`
+- `radial_ice`
+- `bolt`
+- `chain_lightning`
+- `poison_cloud`
+- `venom_dart`
+
+Unknown IDs are rejected. Discovering a spell that is already known returns a clear message. `spell add_all` discovers every spell currently registered in the catalogue.
+
 ## Reserved commands
 
 These commands are part of the intended command vocabulary, but currently return an explicit unavailable-system response. Do not create temporary inventory, item, skill, or progression state inside the console to make them appear functional.

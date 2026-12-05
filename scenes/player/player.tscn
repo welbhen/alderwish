@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_controller"]
 [ext_resource type="Script" path="res://scripts/player/player_aim_controller.gd" id="2_aim"]
@@ -6,6 +6,9 @@
 [ext_resource type="Script" path="res://scripts/player/player_animation_controller.gd" id="4_animation"]
 [ext_resource type="Script" path="res://scripts/player/pointer_target_resolver.gd" id="5_resolver"]
 [ext_resource type="Script" path="res://scripts/player/player_interaction_controller.gd" id="6_interaction"]
+[ext_resource type="Script" path="res://scripts/player/player_spell_progression.gd" id="7_spell_progression"]
+[ext_resource type="Script" path="res://scripts/player/spell_loadout.gd" id="8_spell_loadout"]
+[ext_resource type="Script" path="res://scripts/player/spell_casting_controller.gd" id="9_spell_casting"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
 radius = 0.35
@@ -29,6 +32,15 @@ script = ExtResource("5_resolver")
 
 [node name="PlayerInteractionController" type="Node" parent="."]
 script = ExtResource("6_interaction")
+
+[node name="SpellProgression" type="Node" parent="."]
+script = ExtResource("7_spell_progression")
+
+[node name="SpellLoadout" type="Node" parent="."]
+script = ExtResource("8_spell_loadout")
+
+[node name="SpellCastingController" type="Node" parent="."]
+script = ExtResource("9_spell_casting")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("CapsuleShape_player")

@@ -27,6 +27,18 @@ func _run() -> void:
 	var player_health := main.get_node("Player/HealthComponent") as HealthComponent
 	var enemy_health := main.get_node("DummyRegularEnemy/HealthComponent") as HealthComponent
 	var world_hud := main.get_node("HUDLayer/WorldStatusHUD") as WorldStatusHUD
+	var spell_progression := main.get_node("Player/SpellProgression") as PlayerSpellProgression
+	var spell_loadout := main.get_node("Player/SpellLoadout") as SpellLoadout
+	var spell_casting := main.get_node("Player/SpellCastingController") as SpellCastingController
+	_assert(main.get_node_or_null("CombatUITestDriver") == null, "main scene does not mount the temporary combat hotkey driver")
+	_assert(spell_progression.get_discovered_spell_ids().is_empty(), "spell progression starts with an empty collection")
+	_assert(bool(console.execute_command("spell add fireball")["success"]), "spell add discovers a catalogue spell")
+	_assert(spell_progression.has_spell(&"fireball"), "spell add updates the authoritative progression component")
+	_assert(spell_loadout.get_spell_id(0).is_empty(), "developer spell grants do not auto-equip spells")
+	_assert(not bool(console.execute_command("spell add unknown_spell")["success"]), "unknown spell IDs are rejected")
+	_assert(bool(console.execute_command("spell add_all")["success"]), "spell add_all discovers the catalogue")
+	_assert(spell_progression.get_discovered_spell_ids().size() == 8, "spell add_all discovers all eight initial spells")
+	_assert(spell_loadout.get_slots().all(func(spell_id: StringName) -> bool: return spell_id.is_empty()), "spell add_all leaves all five hotbar slots empty")
 
 	_assert(console != null and console.visible, "console is visible on startup")
 	_assert(is_zero_approx(console.get_node("ConsolePanel").anchor_left), "console is anchored to the left edge")
@@ -79,6 +91,11 @@ func _run() -> void:
 	_assert(not player._is_text_input_focused(), "outside click releases text focus and restores gameplay keyboard input")
 
 	command_input.release_focus()
+	_assert(spell_loadout.assign_spell(0, &"fireball"), "discovered spell can be equipped for hotkey integration coverage")
+	var requested_spell_ids: Array[StringName] = []
+	spell_casting.spell_cast_requested.connect(func(spell_id: StringName, _slot: int) -> void: requested_spell_ids.append(spell_id))
+	interaction._unhandled_input(skill_event)
+	_assert(requested_spell_ids == [&"fireball"], "number-key spell action routes to the equipped spell without temporary dummy damage handling")
 	player_health.receive_damage(30.0, &"physical")
 	var heal_result := console.execute_command("heal 20")
 	_assert(bool(heal_result["success"]), "player heal command succeeds")

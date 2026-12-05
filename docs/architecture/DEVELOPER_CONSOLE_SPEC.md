@@ -45,6 +45,8 @@ The complete command contract, argument formats, examples, supported identifiers
 | `notification <type> <text>` | Publishes a World Status HUD event |
 | `day` / `night` | Changes the World Status HUD celestial presentation |
 | `weather <type>` | Changes the World Status HUD weather presentation |
+| `spell add <spell_id>` | Discovers a catalogue spell through PlayerSpellProgression |
+| `spell add_all` | Discovers all catalogue spells through PlayerSpellProgression |
 
 Registered development enemy IDs: `dummy_regular_enemy`, `dummy_boss_enemy`.
 
@@ -63,6 +65,10 @@ The following requested commands are recognized but intentionally return a clear
 - `skill <skill_id>`
 
 Do not implement temporary parallel inventory, item, skill, or progression state inside the console. Add adapters when the corresponding production APIs are available.
+
+## Spell progression command
+
+The `spell` command routes to the player's `PlayerSpellProgression` component. It bypasses normal story-unlock requirements, does not create state in the console, does not bypass catalogue validation, and does not equip spells. See the canonical command reference for supported spell IDs.
 
 ## Scope and limitations
 

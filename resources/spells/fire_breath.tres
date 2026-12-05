@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SpellDefinition" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/spells/spell_definition.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/ui/spells/fire_breath_idle.png" id="2_idle"]
+[ext_resource type="Texture2D" path="res://assets/ui/spells/fire_breath_active.png" id="3_active"]
+
+[resource]
+script = ExtResource("1_script")
+spell_id = &"fire_breath"
+display_name = "Fire Breath"
+category = "fire"
+damage_type = &"fire"
+delivery_type = "cone_area"
+short_description = "Releases fire in a forward cone."
+combat_explanation = "Releases fire in a cone, dealing direct Fire damage to characters caught in the area."
+icon_idle = ExtResource("2_idle")
+icon_active = ExtResource("3_active")

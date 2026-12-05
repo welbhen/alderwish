@@ -19,13 +19,14 @@ const RETICLE_PATH := "res://assets/ui/cursor/reticle_combat.png"
 ## Prototype sizing only; final dimensions remain subject to visual review.
 @export var pointer_size := Vector2(32.0, 32.0)
 @export var reticle_size := Vector2(28.0, 28.0)
+@export var interaction_controller_path: NodePath = NodePath("../../Player/PlayerInteractionController")
 
 var pointer_state: PointerState = PointerState.DEFAULT
 var attack_active: bool = false
 var _text_input_hovered: bool = false
+var _ui_interaction_active: bool = false
 var _textures: Dictionary = {}
 var _reticle: Texture2D
-@export var interaction_controller_path: NodePath = NodePath("../../Player/PlayerInteractionController")
 
 
 func _ready() -> void:
@@ -56,15 +57,27 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif what == NOTIFICATION_WM_WINDOW_FOCUS_IN:
-		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+		_sync_mouse_mode()
 
 
 func _sync_mouse_mode() -> void:
-	# Show the native I-beam over text input; otherwise use the custom game pointer.
-	var should_show_native_cursor := not DisplayServer.window_is_focused() or _text_input_hovered
+	# Native cursor is required for interacting with menus and text-entry controls.
+	var should_show_native_cursor := (
+		not DisplayServer.window_is_focused()
+		or _text_input_hovered
+		or _ui_interaction_active
+	)
 	var target_mode := Input.MOUSE_MODE_VISIBLE if should_show_native_cursor else Input.MOUSE_MODE_HIDDEN
 	if Input.mouse_mode != target_mode:
 		Input.mouse_mode = target_mode
+
+
+func set_ui_interaction_active(active: bool) -> void:
+	if _ui_interaction_active == active:
+		return
+	_ui_interaction_active = active
+	_sync_mouse_mode()
+	queue_redraw()
 
 
 func set_text_input_hovered(hovered: bool) -> void:
@@ -90,7 +103,7 @@ func set_attack_active(active: bool) -> void:
 
 
 func _draw() -> void:
-	if _text_input_hovered:
+	if _text_input_hovered or _ui_interaction_active:
 		return
 	if attack_active and _reticle != null:
 		draw_texture_rect(
@@ -105,5 +118,4 @@ func _draw() -> void:
 		if source_size.x > 0.0 and source_size.y > 0.0:
 			var scale_factor := minf(pointer_size.x / source_size.x, pointer_size.y / source_size.y)
 			var draw_size := source_size * scale_factor
-			# The Control spans the viewport, so its local mouse position is the UI-space hotspot.
 			draw_texture_rect(texture, Rect2(get_local_mouse_position(), draw_size), false)
