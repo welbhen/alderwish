@@ -8,9 +8,9 @@
 script = ExtResource("1_script")
 spell_id = &"chain_lightning"
 display_name = "Chain Lightning"
-category = &"spark"
+category = "spark"
 damage_type = &"bolt_spark"
-delivery_type = &"chain"
+delivery_type = "chain"
 short_description = "Lightning jumps from one enemy to another."
 combat_explanation = "Strikes an initial enemy, then jumps to the nearest eligible enemy within range. It can hit up to five times and may revisit the same enemies."
 icon_idle = ExtResource("2_idle")
