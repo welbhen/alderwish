@@ -8,9 +8,9 @@
 script = ExtResource("1_script")
 spell_id = &"bolt"
 display_name = "Bolt"
-category = &"spark"
+category = "spark"
 damage_type = &"bolt_spark"
-delivery_type = &"projectile"
+delivery_type = "projectile"
 short_description = "A spark projectile aimed at a target."
 combat_explanation = "Fires a spark projectile that deals direct Spark damage on impact."
 icon_idle = ExtResource("2_idle")
