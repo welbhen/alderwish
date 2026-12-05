@@ -8,9 +8,9 @@
 script = ExtResource("1_script")
 spell_id = &"poison_cloud"
 display_name = "Poison Cloud"
-category = &"poison"
+category = "poison"
 damage_type = &"poison"
-delivery_type = &"placed_area"
+delivery_type = "placed_area"
 short_description = "A stationary poison cloud placed at a target location."
 combat_explanation = "Places a stationary poison cloud. Characters inside receive Poison damage in fixed one-second ticks while they remain in the cloud."
 icon_idle = ExtResource("2_idle")
