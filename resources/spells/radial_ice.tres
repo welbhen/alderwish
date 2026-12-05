@@ -8,9 +8,9 @@
 script = ExtResource("1_script")
 spell_id = &"radial_ice"
 display_name = "Radial Ice"
-category = &"ice"
+category = "ice"
 damage_type = &"ice"
-delivery_type = &"radial_area"
+delivery_type = "radial_area"
 short_description = "An icy burst radiating outward from the caster."
 combat_explanation = "Sends an ice effect outward around the caster, dealing direct Ice damage to characters in its area."
 icon_idle = ExtResource("2_idle")
