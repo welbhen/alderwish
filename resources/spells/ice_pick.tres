@@ -8,9 +8,9 @@
 script = ExtResource("1_script")
 spell_id = &"ice_pick"
 display_name = "Ice Pick"
-category = &"ice"
+category = "ice"
 damage_type = &"ice"
-delivery_type = &"projectile"
+delivery_type = "projectile"
 short_description = "A projectile formed from sharp ice."
 combat_explanation = "Launches an ice projectile that deals direct Ice damage on impact."
 icon_idle = ExtResource("2_idle")
