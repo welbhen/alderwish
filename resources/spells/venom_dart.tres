@@ -8,9 +8,9 @@
 script = ExtResource("1_script")
 spell_id = &"venom_dart"
 display_name = "Venom Dart"
-category = &"poison"
+category = "poison"
 damage_type = &"poison"
-delivery_type = &"projectile"
+delivery_type = "projectile"
 short_description = "A poison projectile that applies damage over time."
 combat_explanation = "Fires a poison projectile that applies a Poison damage-over-time effect. Reapplying it refreshes the existing effect instead of stacking another instance."
 icon_idle = ExtResource("2_idle")
