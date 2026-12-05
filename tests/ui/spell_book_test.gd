@@ -43,6 +43,13 @@ func _run() -> void:
 			selector.select(2)
 			equip_button.pressed.emit()
 			_assert(loadout.get_spell_id(1) == &"fireball", "Spell Book equips the selected spell into the chosen hotbar slot")
+	var casting := main.get_node("Player/SpellCastingController") as SpellCastingController
+	var fireball := SpellCatalogue.get_spell(&"fireball")
+	casting.set_casting(2, true)
+	var assigned_hud_slot := main.get_node("HUDLayer/PlayerHUD/Hotbar").get_child(1) as HUDHotbarSlot
+	_assert(assigned_hud_slot._icon_texture.texture == fireball.icon_active, "HUD uses the active icon only while the spell is casting")
+	casting.set_casting(2, false)
+	_assert(assigned_hud_slot._icon_texture.texture == fireball.icon_idle, "HUD returns to the idle icon when casting ends")
 
 	var hud_hotbar_slot := main.get_node("HUDLayer/PlayerHUD/Hotbar").get_child(1) as HUDHotbarSlot
 	_assert(hud_hotbar_slot != null and not hud_hotbar_slot.tooltip_text.is_empty(), "HUD hotbar exposes slot tooltip text")
