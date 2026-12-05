@@ -17,16 +17,21 @@ var _spell: SpellDefinition
 var _slot_selector: OptionButton
 
 
-func configure(spell: SpellDefinition, assigned_slots: Array[int], is_selected: bool) -> void:
+func configure(
+	spell: SpellDefinition,
+	assigned_slots: Array[int],
+	is_learned: bool,
+	is_selected: bool
+) -> void:
 	_spell = spell
 	name = "SpellRow_%s" % String(spell.spell_id)
 	focus_mode = Control.FOCUS_ALL
 	custom_minimum_size = Vector2(0.0, 116.0)
 	gui_input.connect(_on_gui_input)
-	_build_row(assigned_slots, is_selected)
+	_build_row(assigned_slots, is_learned, is_selected)
 
 
-func _build_row(assigned_slots: Array[int], is_selected: bool) -> void:
+func _build_row(assigned_slots: Array[int], is_learned: bool, is_selected: bool) -> void:
 	var row_style := StyleBoxFlat.new()
 	row_style.bg_color = Color("#F4EBD8") if not is_selected else Color("#F8F0DD")
 	row_style.border_color = GOLD_COLOR if is_selected else Color("#C8B99E")
@@ -90,10 +95,10 @@ func _build_row(assigned_slots: Array[int], is_selected: bool) -> void:
 	row_layout.add_child(actions)
 
 	var learned_label := Label.new()
-	learned_label.text = "LEARNED"
+	learned_label.text = "LEARNED" if is_learned else "UNDISCOVERED"
 	learned_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	learned_label.add_theme_font_size_override("font_size", 10)
-	learned_label.add_theme_color_override("font_color", Color("#4F7650"))
+	learned_label.add_theme_color_override("font_color", Color("#4F7650") if is_learned else MUTED_INK_COLOR)
 	actions.add_child(learned_label)
 
 	_slot_selector = OptionButton.new()
@@ -103,12 +108,14 @@ func _build_row(assigned_slots: Array[int], is_selected: bool) -> void:
 	for slot_index in range(SpellLoadout.SLOT_COUNT):
 		_slot_selector.add_item("Slot %d" % (slot_index + 1), slot_index)
 	_slot_selector.select(0)
+	_slot_selector.disabled = not is_learned
 	actions.add_child(_slot_selector)
 
 	var equip_button := Button.new()
 	equip_button.name = "EquipButton"
 	equip_button.text = "EQUIP"
 	equip_button.custom_minimum_size = Vector2(126.0, 30.0)
+	equip_button.disabled = not is_learned
 	equip_button.pressed.connect(_on_equip_pressed)
 	actions.add_child(equip_button)
 
@@ -138,5 +145,5 @@ func _emit_selected() -> void:
 
 
 func _on_equip_pressed() -> void:
-	if _spell != null:
+	if _spell != null and _slot_selector != null:
 		equip_requested.emit(_spell.spell_id, _slot_selector.get_selected_id())
