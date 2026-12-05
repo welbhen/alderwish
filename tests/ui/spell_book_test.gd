@@ -32,6 +32,7 @@ func _run() -> void:
 	_assert(spell_book.visible, "existing inventory input opens the Spell Book")
 	_assert(paused, "opening the Spell Book pauses gameplay")
 	_assert(pointer._ui_interaction_active, "opening the Spell Book activates native UI cursor mode")
+	_assert(Input.mouse_mode == Input.MOUSE_MODE_VISIBLE, "native mouse cursor is visible over the Spell Book")
 	_assert(spell_book.find_child("LearnedCount", true, false) != null, "collection header displays a learned-spell counter")
 	_assert(spell_book.find_child("TypeFilter", true, false) is OptionButton, "collection exposes a type dropdown instead of a category sidebar")
 	_assert(spell_book.find_child("Category_fire", true, false) == null, "category sidebar is not present")
