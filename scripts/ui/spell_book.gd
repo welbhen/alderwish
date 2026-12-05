@@ -6,6 +6,7 @@ extends Control
 class_name SpellBookUI
 
 const HotbarSlotScript = preload("res://scripts/ui/hotbar_slot.gd")
+const SpellBookRowScript = preload("res://scripts/ui/spell_book_row.gd")
 
 const PANEL_BACKGROUND := Color("#E9E2CC")
 const PANEL_BORDER := Color("#6D573E")
@@ -242,12 +243,14 @@ func _select_category(category: StringName) -> void:
 func _select_spell(spell_id: StringName) -> void:
 	_selected_spell_id = spell_id
 	_refresh_spell_list()
+	var selected_row := _spell_list.find_child("SpellRow_%s" % String(spell_id), false, false) as Control
+	if selected_row != null:
+		selected_row.grab_focus()
 
 
-func _equip_spell(spell_id: StringName, slot_selector: OptionButton) -> void:
+func _equip_spell(spell_id: StringName, slot_index: int) -> void:
 	if _loadout == null:
 		return
-	var slot_index := slot_selector.get_selected_id()
 	if slot_index < 0:
 		_feedback_label.text = "Choose a hotbar slot first."
 		return
@@ -306,116 +309,11 @@ func _refresh_spell_list() -> void:
 
 
 func _build_spell_row(spell: SpellDefinition, is_selected: bool) -> Control:
-	var row := PanelContainer.new()
-	row.name = "SpellRow_%s" % String(spell.spell_id)
-	row.focus_mode = Control.FOCUS_ALL
-	row.gui_input.connect(_on_spell_row_gui_input.bind(spell.spell_id))
-	row.custom_minimum_size = Vector2(0.0, 116.0)
-	var row_style := StyleBoxFlat.new()
-	row_style.bg_color = Color("#F4EBD8") if not is_selected else Color("#F8F0DD")
-	row_style.border_color = GOLD_COLOR if is_selected else Color("#C8B99E")
-	row_style.set_border_width_all(2 if is_selected else 1)
-	row_style.set_corner_radius_all(9)
-	row_style.content_margin_left = 10.0
-	row_style.content_margin_right = 10.0
-	row_style.content_margin_top = 8.0
-	row_style.content_margin_bottom = 8.0
-	row.add_theme_stylebox_override("panel", row_style)
-
-	var row_layout := HBoxContainer.new()
-	row_layout.add_theme_constant_override("separation", 12)
-	row.add_child(row_layout)
-
-	var icon := TextureRect.new()
-	icon.custom_minimum_size = Vector2(64.0, 64.0)
-	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.texture = spell.icon_idle
-	row_layout.add_child(icon)
-
-	var details := VBoxContainer.new()
-	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	details.add_theme_constant_override("separation", 3)
-	row_layout.add_child(details)
-
-	var name_button := Button.new()
-	name_button.name = "SelectButton"
-	name_button.text = spell.display_name
-	name_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	name_button.flat = true
-	name_button.add_theme_font_size_override("font_size", 18)
-	name_button.add_theme_color_override("font_color", INK_COLOR)
-	name_button.pressed.connect(_select_spell.bind(spell.spell_id))
-	details.add_child(name_button)
-
-	var description := Label.new()
-	description.text = spell.short_description
-	description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	description.add_theme_font_size_override("font_size", 12)
-	description.add_theme_color_override("font_color", INK_COLOR)
-	details.add_child(description)
-
-	var effect_summary := Label.new()
-	effect_summary.text = "Combat: " + spell.combat_explanation
-	effect_summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	effect_summary.add_theme_font_size_override("font_size", 11)
-	effect_summary.add_theme_color_override("font_color", MUTED_INK_COLOR)
-	details.add_child(effect_summary)
-
-	var assigned_slots := _loadout.get_assigned_slots(spell.spell_id)
-	var assigned_text := "Not equipped"
-	if not assigned_slots.is_empty():
-		var slot_numbers: Array[String] = []
-		for slot_index in assigned_slots:
-			slot_numbers.append(str(slot_index + 1))
-		var slot_text := ""
-		for slot_number in slot_numbers:
-			if not slot_text.is_empty():
-				slot_text += ", "
-			slot_text += slot_number
-		assigned_text = "Equipped in slot(s): " + slot_text
-	var equipped_label := Label.new()
-	equipped_label.text = assigned_text
-	equipped_label.add_theme_font_size_override("font_size", 10)
-	equipped_label.add_theme_color_override("font_color", MUTED_INK_COLOR)
-	details.add_child(equipped_label)
-
-	var actions := VBoxContainer.new()
-	actions.custom_minimum_size = Vector2(132.0, 0.0)
-	actions.add_theme_constant_override("separation", 6)
-	row_layout.add_child(actions)
-
-	var discovered_label := Label.new()
-	discovered_label.text = "LEARNED"
-	discovered_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	discovered_label.add_theme_font_size_override("font_size", 10)
-	discovered_label.add_theme_color_override("font_color", Color("#4F7650"))
-	actions.add_child(discovered_label)
-
-	var slot_selector := OptionButton.new()
-	slot_selector.name = "SlotSelector"
-	slot_selector.custom_minimum_size = Vector2(126.0, 30.0)
-	slot_selector.add_item("Choose slot…", -1)
-	for slot_index in range(SpellLoadout.SLOT_COUNT):
-		slot_selector.add_item("Slot %d" % (slot_index + 1), slot_index)
-	slot_selector.select(0)
-	actions.add_child(slot_selector)
-
-	var equip_button := Button.new()
-	equip_button.name = "EquipButton"
-	equip_button.text = "EQUIP"
-	equip_button.custom_minimum_size = Vector2(126.0, 30.0)
-	equip_button.pressed.connect(_equip_spell.bind(spell.spell_id, slot_selector))
-	actions.add_child(equip_button)
+	var row: SpellBookRow = SpellBookRowScript.new()
+	row.configure(spell, _loadout.get_assigned_slots(spell.spell_id), is_selected)
+	row.selected.connect(_select_spell)
+	row.equip_requested.connect(_equip_spell)
 	return row
-
-
-func _on_spell_row_gui_input(event: InputEvent, spell_id: StringName) -> void:
-	if event is InputEventMouseButton:
-		var mouse_event := event as InputEventMouseButton
-		if mouse_event.button_index == MOUSE_BUTTON_LEFT and mouse_event.pressed:
-			_select_spell(spell_id)
-			accept_event()
 
 
 func _add_empty_state(is_collection_empty: bool) -> void:
