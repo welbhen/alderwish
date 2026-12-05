@@ -24,17 +24,20 @@ const CATEGORY_LABELS := {
 @export var loadout_path: NodePath = ^"../../Player/SpellLoadout"
 @export var casting_controller_path: NodePath = ^"../../Player/SpellCastingController"
 @export var interaction_controller_path: NodePath = ^"../../Player/PlayerInteractionController"
+@export var pointer_presenter_path: NodePath = ^"../PointerPresenter"
 
 var _progression: PlayerSpellProgression
 var _loadout: SpellLoadout
 var _casting_controller: SpellCastingController
 var _interaction_controller: PlayerInteractionController
+var _pointer_presenter: PointerPresenter
 
-var _category_buttons: Dictionary = {}
 var _spell_list: VBoxContainer
+var _type_filter: OptionButton
+var _learned_count_label: Label
 var _hotbar_container: HBoxContainer
 var _feedback_label: Label
-var _last_category: String = "fire"
+var _selected_type_filter: String = "all"
 var _selected_spell_id: StringName = &""
 var _previous_paused_state: bool = false
 
@@ -118,43 +121,42 @@ func _build_ui() -> void:
 	close_button.pressed.connect(_close_book)
 	header.add_child(close_button)
 
-	var body := HBoxContainer.new()
-	body.name = "BookContent"
-	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body.add_theme_constant_override("separation", 16)
-	layout.add_child(body)
+	var collection_toolbar := HBoxContainer.new()
+	collection_toolbar.name = "CollectionToolbar"
+	collection_toolbar.add_theme_constant_override("separation", 12)
+	layout.add_child(collection_toolbar)
 
-	var category_panel := PanelContainer.new()
-	category_panel.custom_minimum_size = Vector2(170.0, 0.0)
-	var category_style := StyleBoxFlat.new()
-	category_style.bg_color = Color("#DED1B7")
-	category_style.set_corner_radius_all(10)
-	category_style.content_margin_left = 10.0
-	category_style.content_margin_right = 10.0
-	category_style.content_margin_top = 12.0
-	category_style.content_margin_bottom = 12.0
-	category_panel.add_theme_stylebox_override("panel", category_style)
-	body.add_child(category_panel)
+	var collection_label := Label.new()
+	collection_label.text = "SPELL COLLECTION"
+	collection_label.add_theme_font_size_override("font_size", 12)
+	collection_label.add_theme_color_override("font_color", MUTED_INK_COLOR)
+	collection_toolbar.add_child(collection_label)
 
-	var category_column := VBoxContainer.new()
-	category_column.add_theme_constant_override("separation", 8)
-	category_panel.add_child(category_column)
+	_learned_count_label = Label.new()
+	_learned_count_label.name = "LearnedCount"
+	_learned_count_label.add_theme_font_size_override("font_size", 12)
+	_learned_count_label.add_theme_color_override("font_color", INK_COLOR)
+	collection_toolbar.add_child(_learned_count_label)
 
-	var category_heading := Label.new()
-	category_heading.text = "DISCIPLINES"
-	category_heading.add_theme_font_size_override("font_size", 12)
-	category_heading.add_theme_color_override("font_color", MUTED_INK_COLOR)
-	category_column.add_child(category_heading)
+	var toolbar_spacer := Control.new()
+	toolbar_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	collection_toolbar.add_child(toolbar_spacer)
 
-	for category in SpellCatalogue.CATEGORIES:
-		var category_button := Button.new()
-		category_button.name = "Category_%s" % String(category)
-		category_button.custom_minimum_size = Vector2(0.0, 46.0)
-		category_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		category_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		category_button.pressed.connect(_select_category.bind(category))
-		category_column.add_child(category_button)
-		_category_buttons[category] = category_button
+	var filter_label := Label.new()
+	filter_label.text = "TYPE"
+	filter_label.add_theme_font_size_override("font_size", 11)
+	filter_label.add_theme_color_override("font_color", MUTED_INK_COLOR)
+	collection_toolbar.add_child(filter_label)
+
+	_type_filter = OptionButton.new()
+	_type_filter.name = "TypeFilter"
+	_type_filter.custom_minimum_size = Vector2(150.0, 34.0)
+	_type_filter.add_item("All Types", 0)
+	for index in range(SpellCatalogue.CATEGORIES.size()):
+		var category: String = SpellCatalogue.CATEGORIES[index]
+		_type_filter.add_item(_category_name(category), index + 1)
+	_type_filter.item_selected.connect(_on_type_filter_selected)
+	collection_toolbar.add_child(_type_filter)
 
 	var scroll := ScrollContainer.new()
 	scroll.name = "SpellScroll"
@@ -162,7 +164,7 @@ func _build_ui() -> void:
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
-	body.add_child(scroll)
+	layout.add_child(scroll)
 
 	_spell_list = VBoxContainer.new()
 	_spell_list.name = "SpellList"
@@ -193,6 +195,7 @@ func _connect_player_systems() -> void:
 	_loadout = get_node_or_null(loadout_path) as SpellLoadout
 	_casting_controller = get_node_or_null(casting_controller_path) as SpellCastingController
 	_interaction_controller = get_node_or_null(interaction_controller_path) as PlayerInteractionController
+	_pointer_presenter = get_node_or_null(pointer_presenter_path) as PointerPresenter
 
 	if _progression == null or _loadout == null or _interaction_controller == null:
 		push_error("SpellBookUI requires player spell progression, loadout, and interaction components.")
@@ -210,6 +213,8 @@ func _open_book() -> void:
 		return
 	_previous_paused_state = get_tree().paused
 	visible = true
+	if _pointer_presenter != null:
+		_pointer_presenter.set_ui_interaction_active(true)
 	get_tree().paused = true
 	_feedback_label.text = ""
 	_refresh()
@@ -219,6 +224,8 @@ func _close_book() -> void:
 	if not visible:
 		return
 	visible = false
+	if _pointer_presenter != null:
+		_pointer_presenter.set_ui_interaction_active(false)
 	get_tree().paused = _previous_paused_state
 
 
@@ -229,15 +236,13 @@ func _on_inventory_toggle_requested() -> void:
 		_open_book()
 
 
-func _select_category(category: String) -> void:
-	if not SpellCatalogue.CATEGORIES.has(category):
+func _on_type_filter_selected(selected_index: int) -> void:
+	if selected_index < 0 or selected_index > SpellCatalogue.CATEGORIES.size():
 		return
-	if _last_category == category:
-		return
-	_last_category = category
+	_selected_type_filter = "all" if selected_index == 0 else SpellCatalogue.CATEGORIES[selected_index - 1]
 	_selected_spell_id = &""
 	_feedback_label.text = ""
-	_refresh()
+	_refresh_spell_list()
 
 
 func _select_spell(spell_id: StringName) -> void:
@@ -255,7 +260,7 @@ func _equip_spell(spell_id: StringName, slot_index: int) -> void:
 		_feedback_label.text = "Choose a hotbar slot first."
 		return
 	if not _loadout.assign_spell(slot_index, spell_id):
-		_feedback_label.text = "That spell cannot be equipped in the selected slot."
+		_feedback_label.text = "That spell cannot be equipped. Discover it first."
 		return
 	var spell := SpellCatalogue.get_spell(spell_id)
 	_feedback_label.text = "Equipped %s in slot %d." % [spell.display_name, slot_index + 1]
@@ -266,23 +271,14 @@ func _equip_spell(spell_id: StringName, slot_index: int) -> void:
 func _refresh() -> void:
 	if _progression == null or _loadout == null:
 		return
-	_refresh_categories()
+	_refresh_collection_summary()
 	_refresh_spell_list()
 	_refresh_hotbar()
 
 
-func _refresh_categories() -> void:
-	var discovered := _progression.get_discovered_spells()
-	for category in SpellCatalogue.CATEGORIES:
-		var count := 0
-		for spell in discovered:
-			if spell.category == category:
-				count += 1
-		var button := _category_buttons.get(category) as Button
-		if button == null:
-			continue
-		button.text = "%s  (%d)" % [_category_name(category), count]
-		_apply_category_style(button, category == _last_category)
+func _refresh_collection_summary() -> void:
+	var learned_count := _progression.get_discovered_spell_ids().size()
+	_learned_count_label.text = "%d / %d learned" % [learned_count, SpellCatalogue.get_all_spells().size()]
 
 
 func _refresh_spell_list() -> void:
@@ -290,59 +286,49 @@ func _refresh_spell_list() -> void:
 		_spell_list.remove_child(child)
 		child.queue_free()
 
-	var category_spells: Array[SpellDefinition] = []
-	for spell in _progression.get_discovered_spells():
-		if spell.category == _last_category:
-			category_spells.append(spell)
+	var visible_spells: Array[SpellDefinition] = []
+	for spell in SpellCatalogue.get_all_spells():
+		if _selected_type_filter != "all" and spell.category != _selected_type_filter:
+			continue
+		visible_spells.append(spell)
 
-	if category_spells.is_empty():
-		_add_empty_state(_progression.get_discovered_spell_ids().is_empty())
+	if visible_spells.is_empty():
+		_add_empty_state()
 		return
 
 	var selected_exists := false
-	for spell in category_spells:
+	for spell in visible_spells:
 		if spell.spell_id == _selected_spell_id:
 			selected_exists = true
-		_spell_list.add_child(_build_spell_row(spell, spell.spell_id == _selected_spell_id))
+		var is_learned := _progression.has_spell(spell.spell_id)
+		_spell_list.add_child(_build_spell_row(spell, is_learned, spell.spell_id == _selected_spell_id))
 	if not selected_exists:
 		_selected_spell_id = &""
 
 
-func _build_spell_row(spell: SpellDefinition, is_selected: bool) -> Control:
+func _build_spell_row(spell: SpellDefinition, is_learned: bool, is_selected: bool) -> Control:
 	var row: SpellBookRow = SpellBookRowScript.new()
-	row.configure(spell, _loadout.get_assigned_slots(spell.spell_id), is_selected)
+	row.configure(spell, _loadout.get_assigned_slots(spell.spell_id), is_learned, is_selected)
 	row.selected.connect(_select_spell)
 	row.equip_requested.connect(_equip_spell)
 	return row
 
 
-func _add_empty_state(is_collection_empty: bool) -> void:
+func _add_empty_state() -> void:
 	var empty_state := VBoxContainer.new()
 	empty_state.name = "EmptyState"
-	empty_state.custom_minimum_size = Vector2(0.0, 260.0)
+	empty_state.custom_minimum_size = Vector2(0.0, 160.0)
 	empty_state.alignment = BoxContainer.ALIGNMENT_CENTER
 	empty_state.add_theme_constant_override("separation", 8)
 	_spell_list.add_child(empty_state)
 
 	var heading := Label.new()
 	heading.name = "EmptyStateTitle"
-	heading.text = "Your collection is empty" if is_collection_empty else "No %s spells discovered yet" % _category_name(_last_category)
+	heading.text = "No spells in this type"
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	heading.add_theme_font_size_override("font_size", 21)
 	heading.add_theme_color_override("font_color", INK_COLOR)
 	empty_state.add_child(heading)
-
-	var explanation := Label.new()
-	explanation.text = (
-		"Spells discovered throughout your journey will be recorded here."
-		if is_collection_empty
-		else "Discover spells during your journey to add them to this discipline."
-	)
-	explanation.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	explanation.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	explanation.add_theme_font_size_override("font_size", 13)
-	explanation.add_theme_color_override("font_color", MUTED_INK_COLOR)
-	empty_state.add_child(explanation)
 
 
 func _refresh_hotbar() -> void:
@@ -359,20 +345,6 @@ func _refresh_hotbar() -> void:
 		_hotbar_container.add_child(slot)
 
 
-func _apply_category_style(button: Button, is_selected: bool) -> void:
-	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color("#CFC1A6") if not is_selected else Color("#6A7651")
-	normal.border_color = PANEL_BORDER
-	normal.set_border_width_all(1)
-	normal.set_corner_radius_all(7)
-	button.add_theme_stylebox_override("normal", normal)
-	var hover := normal.duplicate() as StyleBoxFlat
-	hover.bg_color = Color("#D9CBAF") if not is_selected else Color("#78865C")
-	button.add_theme_stylebox_override("hover", hover)
-	button.add_theme_color_override("font_color", INK_COLOR if not is_selected else Color("#FFF6E4"))
-	button.add_theme_color_override("font_hover_color", INK_COLOR if not is_selected else Color("#FFF6E4"))
-
-
 func _category_name(category: String) -> String:
 	return String(CATEGORY_LABELS.get(category, String(category).capitalize()))
 
@@ -386,5 +358,8 @@ func _on_loadout_changed(_slot_index: int, _spell_id: StringName) -> void:
 
 
 func _exit_tree() -> void:
-	if visible and get_tree() != null:
-		get_tree().paused = _previous_paused_state
+	if visible:
+		if _pointer_presenter != null:
+			_pointer_presenter.set_ui_interaction_active(false)
+		if get_tree() != null:
+			get_tree().paused = _previous_paused_state
